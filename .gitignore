@@ -1,0 +1,46 @@
+# Assets and large media files
+/Graphics/
+/Audio/
+
+# Images
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.bmp
+*.tif
+*.tiff
+*.webp
+*.ico
+*.heic
+*.heif
+*.svg
+
+# Audio
+*.mp3
+*.wav
+*.ogg
+*.oga
+*.opus
+*.flac
+*.aac
+*.m4a
+*.wma
+*.mid
+*.midi
+
+# Compressed archives
+*.zip
+*.rar
+*.7z
+*.tar
+*.gz
+*.bz2
+*.xz
+*.zst
+*.tgz
+*.tbz
+*.tbz2
+*.txz
+
+

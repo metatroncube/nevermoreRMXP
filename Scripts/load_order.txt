@@ -1,0 +1,172 @@
+伟大的数组.rb
+怪物属性.rb
+装备属性.rb
+Game_Temp.rb
+Game_System.rb
+Game_Switches.rb
+Game_Variables.rb
+Game_SelfSwitches.rb
+Game_Screen.rb
+Game_Picture.rb
+▲Game_Battler 1.rb
+Game_Battler 2.rb
+Game_Battler 3.rb
+Game_BattleAction.rb
+▲Game_Actor.rb
+Game_Enemy.rb
+Game_Actors.rb
+●Game_Party.rb
+Game_Troop.rb
+▲●Game_Map.rb
+Game_CommonEvent.rb
+▲Game_Character 1.rb
+Game_Character 2.rb
+Game_Character 3.rb
+▲●Game_Event.rb
+▲●Game_Player.rb
+Sprite_Character.rb
+Sprite_Battler.rb
+Sprite_Picture.rb
+Sprite_Timer.rb
+Spriteset_Map.rb
+Sprite_Tilemap(重构）.rb
+Sprite_Tilemap(循环卷轴）.rb
+Spriteset_Battle.rb
+Sprite扩展.rb
+▲Window_Base.rb
+Window_Selectable.rb
+Window_Command.rb
+Window_Help.rb
+Window_Gold.rb
+Window_PlayTime.rb
+Window_Steps.rb
+Window_MenuStatus.rb
+▲Window_Item.rb
+★Window_Flytofloor.rb
+★Window_CP.rb
+Window_Skill.rb
+Window_SkillStatus.rb
+Window_Target.rb
+▲Window_EquipLeft.rb
+Window_EquipRight.rb
+▲Window_EquipItem.rb
+Window_EquipHelp.rb
+Window_Status.rb
+Window_ShopCommand.rb
+Window_ShopBuy.rb
+Window_ShopSell.rb
+Window_ShopNumber.rb
+Window_ShopStatus.rb
+Window_NameEdit.rb
+Window_NameInput.rb
+▲Window_InputNumber.rb
+▲Window_Message.rb
+Window_PartyCommand.rb
+Window_BattleStatus.rb
+Window_BattleResult.rb
+Window_DebugLeft.rb
+Window_DebugRight.rb
+Arrow_Base.rb
+Arrow_Enemy.rb
+Arrow_Actor.rb
+Interpreter 1.rb
+Interpreter 2.rb
+Interpreter 3.rb
+Interpreter 4.rb
+▲Interpreter 5.rb
+Interpreter 6.rb
+Interpreter 7.rb
+▲Scene_Title.rb
+▲Scene_Merit.rb
+▲Scene_MusicRoom.rb
+▲Window_MusicText.rb
+Achievement_Methods.rb
+▲Scene_Menu.rb
+▲Scene_Map.rb
+★Scene_Flytofloor.rb
+★Scene_CP.rb
+▲Scene_Item.rb
+Scene_Skill.rb
+▲Scene_Equip.rb
+Scene_Status.rb
+Scene_File.rb
+▲Scene_Save.rb
+▲Scene_Load.rb
+▲Scene_Load2.rb
+Scene_End.rb
+Scene_Battle 1.rb
+Scene_Battle 2.rb
+Scene_Battle 3.rb
+Scene_Battle 4.rb
+Scene_Shop.rb
+Scene_Name.rb
+Scene_Gameover.rb
+Scene_Debug.rb
+★Main_Skill.rb
+★EnemyReady.rb
+●Window_EnemyDate.rb
+★Item caculator.rb
+enemy property.rb
+Battle_init.rb
+EnemyPassive.rb
+New property.rb
+Enemy_skill.rb
+Actor_skill.rb
+Speical_Skill.rb
+Window_Version.rb
+full kboard.rb
+speedup.rb
+●Window_LeftDate.rb
+●Window_RightDate.rb
+sort item.rb
+Screenshot.rb
+窗口句柄.rb
+窗口追加定义.rb
+▲Window_SaveBitmap.rb
+▲Window_SaveFile.rb
+protect savefile.rb
+level point.rb
+GPRA_TextStream.rb
+GPRA_Window_NameInput.rb
+GPRA_Scene_Name.rb
+●RGSSruby.rb
+Untitled script at 132.rb
+战斗结算.rb
+伤害显示.rb
+fuki对话.rb
+选项突破.rb
+真实商店.rb
+强化设置.rb
+查看套装.rb
+角色天赋.rb
+传奇附魔.rb
+挑战模式.rb
+Staff表.rb
+★物品合成.rb
+★任务系统.rb
+游戏说明.rb
+跟随.rb
+猎手怪处理.rb
+灯光.rb
+自动寻路.rb
+地图拼接.rb
+Bitmap转图片.rb
+检查漏怪.rb
+镜头.rb
+VA_WindowBase.rb
+特殊BOSS状态栏.rb
+弹幕系统.rb
+动画和特殊攻击.rb
+特殊BOSS流程.rb
+游戏版本检查.rb
+判断是否开了多余门.rb
+提取放置物脚本（强化）.rb
+天气强化.rb
+弹出文字.rb
+撤回.rb
+机关门提示.rb
+自动拾取.rb
+自动拾取通行判定.rb
+跳剧情.rb
+点击怪物弹窗.rb
+Main.rb
