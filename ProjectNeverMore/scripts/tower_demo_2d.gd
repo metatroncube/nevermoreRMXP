@@ -37,16 +37,17 @@ var chest_opened := false
 var enemy_defeated := false
 var game_won := false
 
-var player_draw_position := Vector2.ZERO
+var player_sprite: AnimatedSprite2D
+var enemy_sprite: AnimatedSprite2D
 var stats_label: Label
 var message_label: Label
 
 
 func _ready() -> void:
 	_make_hud()
-	player_draw_position = _cell_center(player_cell)
+	_make_character_sprites()
 	_update_hud()
-	message_label.text = "找到通往下一层的阶梯。击败守关魔像后即可离开。"
+	message_label.text = "找到通往下一层的阶梯。击败守关石像人后即可离开。"
 	queue_redraw()
 
 
@@ -120,29 +121,17 @@ func _draw_pillar(rect: Rect2) -> void:
 
 
 func _draw_player() -> void:
-	var center := player_draw_position
-	draw_circle(center + Vector2(0, 18), 20, Color(0.0, 0.0, 0.0, 0.28))
-	draw_rect(Rect2(center + Vector2(-15, -1), Vector2(30, 30)), Color("287a83"))
-	draw_circle(center + Vector2(0, -9), 13, Color("d9e9e8"))
-	draw_circle(center + Vector2(-4, -11), 2.5, Color("10202c"))
-	draw_circle(center + Vector2(4, -11), 2.5, Color("10202c"))
-	draw_line(center + Vector2(16, 5), center + Vector2(28, -14), COLOR_GOLD, 4.0)
-	draw_circle(center + Vector2(28, -14), 3.0, Color("fff0b5"))
-	draw_string(ThemeDB.fallback_font, center + Vector2(-31, -35), "贾斯汀", HORIZONTAL_ALIGNMENT_CENTER, 62, 14, Color("b5fff3"))
+	var center := _cell_center(player_cell)
+	if is_instance_valid(player_sprite):
+		center = player_sprite.position
+	draw_string(ThemeDB.fallback_font, center + Vector2(-34, -34), "贾斯汀", HORIZONTAL_ALIGNMENT_CENTER, 68, 14, Color("b5fff3"))
 
 
 func _draw_enemy() -> void:
 	var center := _cell_center(enemy_cell)
-	draw_circle(center + Vector2(0, 18), 24, Color(0.0, 0.0, 0.0, 0.32))
-	draw_rect(Rect2(center + Vector2(-22, -5), Vector2(44, 42)), Color("74243a"))
-	draw_circle(center + Vector2(0, -13), 21, Color("8f344c"))
-	draw_colored_polygon(PackedVector2Array([center + Vector2(-17, -25), center + Vector2(-23, -43), center + Vector2(-6, -29)]), COLOR_GOLD)
-	draw_colored_polygon(PackedVector2Array([center + Vector2(17, -25), center + Vector2(23, -43), center + Vector2(6, -29)]), COLOR_GOLD)
-	draw_circle(center + Vector2(-8, -14), 3.2, COLOR_GLOW)
-	draw_circle(center + Vector2(8, -14), 3.2, COLOR_GLOW)
-	draw_string(ThemeDB.fallback_font, center + Vector2(-45, -48), "守关魔像", HORIZONTAL_ALIGNMENT_CENTER, 90, 14, Color("ffccd2"))
+	draw_string(ThemeDB.fallback_font, center + Vector2(-45, -48), "守关石像人", HORIZONTAL_ALIGNMENT_CENTER, 90, 14, Color("ffccd2"))
 
-	var bar_rect := Rect2(center + Vector2(-31, 27), Vector2(62, 8))
+	var bar_rect := Rect2(center + Vector2(-31, -38), Vector2(62, 8))
 	draw_rect(bar_rect, COLOR_WALL_DARK)
 	var health_ratio := clampf(float(enemy_hp) / float(enemy_max_hp), 0.0, 1.0)
 	draw_rect(Rect2(bar_rect.position, Vector2(bar_rect.size.x * health_ratio, bar_rect.size.y)), Color("e76572"))
@@ -192,7 +181,7 @@ func _make_hud() -> void:
 	var objective := Label.new()
 	objective.position = Vector2(770, 305)
 	objective.size = Vector2(450, 120)
-	objective.text = "目标\n击败守关魔像，解除阶梯封印。\n靠近补给箱可恢复生命。"
+	objective.text = "目标\n击败守关石像人，解除阶梯封印。\n靠近补给箱可恢复生命。"
 	objective.add_theme_font_size_override("font_size", 18)
 	objective.add_theme_color_override("font_color", Color("b9c9db"))
 	layer.add_child(objective)
@@ -214,6 +203,44 @@ func _make_hud() -> void:
 	layer.add_child(message_label)
 
 
+func _make_character_sprites() -> void:
+	player_sprite = _make_walking_sprite(
+		"Player_Justin", "res://assets/characters/justin_front_walk.png", Vector2i(48, 48)
+	)
+	player_sprite.position = _cell_center(player_cell)
+	add_child(player_sprite)
+
+	enemy_sprite = _make_walking_sprite(
+		"Enemy_StoneGuardian", "res://assets/characters/guardian_front_walk.png", Vector2i(48, 72)
+	)
+	enemy_sprite.position = _cell_center(enemy_cell) + Vector2(0.0, 8.0)
+	add_child(enemy_sprite)
+
+
+func _make_walking_sprite(node_name: String, texture_path: String, frame_size: Vector2i) -> AnimatedSprite2D:
+	var texture := load(texture_path) as Texture2D
+	var sprite_frames := SpriteFrames.new()
+	sprite_frames.remove_animation("default")
+	sprite_frames.add_animation("idle")
+	sprite_frames.set_animation_speed("idle", 1.0)
+	sprite_frames.set_animation_loop("idle", true)
+	sprite_frames.add_animation("walk")
+	sprite_frames.set_animation_speed("walk", 10.0)
+	sprite_frames.set_animation_loop("walk", true)
+	for frame_index in range(4):
+		var atlas := AtlasTexture.new()
+		atlas.atlas = texture
+		atlas.region = Rect2(frame_index * frame_size.x, 0, frame_size.x, frame_size.y)
+		sprite_frames.add_frame("walk", atlas)
+		if frame_index == 0:
+			sprite_frames.add_frame("idle", atlas)
+	var sprite := AnimatedSprite2D.new()
+	sprite.name = node_name
+	sprite.sprite_frames = sprite_frames
+	sprite.play("idle")
+	return sprite
+
+
 func _cell_center(cell: Vector2i) -> Vector2:
 	return BOARD_ORIGIN + (Vector2(cell) + Vector2(0.5, 0.5)) * TILE_SIZE
 
@@ -229,12 +256,14 @@ func _move_player(direction: Vector2i) -> void:
 
 	player_cell = destination
 	var tween := create_tween()
-	tween.tween_method(_set_player_draw_position, player_draw_position, _cell_center(player_cell), 0.11).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	player_sprite.play("walk")
+	tween.tween_method(_set_player_position, player_sprite.position, _cell_center(player_cell), 0.11).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tween.finished.connect(_finish_player_move)
 	if player_cell == stairs_cell:
 		if enemy_defeated:
 			_win_game()
 		else:
-			message_label.text = "阶梯封印尚未解除。先击败守关魔像。"
+			message_label.text = "阶梯封印尚未解除。先击败守关石像人。"
 
 
 func _interact() -> void:
@@ -253,28 +282,29 @@ func _interact() -> void:
 		if enemy_defeated:
 			_win_game()
 		else:
-			message_label.text = "阶梯被封印了。击败守关魔像才能继续。"
+			message_label.text = "阶梯被封印了。击败守关石像人才能继续。"
 		return
 	message_label.text = "附近没有可交互的目标。"
 
 
 func _attack_enemy() -> void:
 	if enemy_defeated:
-		message_label.text = "守关魔像已经倒下，阶梯封印解除了。"
+		message_label.text = "守关石像人已经倒下，阶梯封印解除了。"
 		return
 	turn_count += 1
 	var dealt := maxi(1, player_attack - enemy_defense)
 	enemy_hp = maxi(0, enemy_hp - dealt)
 	if enemy_hp == 0:
 		enemy_defeated = true
-		message_label.text = "第 %d 回合：你造成 %d 点伤害，击败守关魔像！阶梯已解锁。" % [turn_count, dealt]
+		enemy_sprite.visible = false
+		message_label.text = "第 %d 回合：你造成 %d 点伤害，击败守关石像人！阶梯已解锁。" % [turn_count, dealt]
 	else:
 		var taken := maxi(1, enemy_attack - player_defense)
 		player_hp = maxi(0, player_hp - taken)
 		if player_hp == 0:
-			message_label.text = "第 %d 回合：你造成 %d 点伤害，但被魔像击倒。按 R 重开。" % [turn_count, dealt]
+			message_label.text = "第 %d 回合：你造成 %d 点伤害，但被石像人击倒。按 R 重开。" % [turn_count, dealt]
 		else:
-			message_label.text = "第 %d 回合：你造成 %d 点伤害，魔像反击造成 %d 点伤害。" % [turn_count, dealt, taken]
+			message_label.text = "第 %d 回合：你造成 %d 点伤害，石像人反击造成 %d 点伤害。" % [turn_count, dealt, taken]
 	_update_hud()
 	queue_redraw()
 
@@ -283,8 +313,14 @@ func _distance(first: Vector2i, second: Vector2i) -> int:
 	return absi(first.x - second.x) + absi(first.y - second.y)
 
 
-func _set_player_draw_position(value: Vector2) -> void:
-	player_draw_position = value
+func _finish_player_move() -> void:
+	if is_instance_valid(player_sprite):
+		player_sprite.play("idle")
+	queue_redraw()
+
+
+func _set_player_position(value: Vector2) -> void:
+	player_sprite.position = value
 	queue_redraw()
 
 
@@ -292,7 +328,7 @@ func _update_hud() -> void:
 	if not is_instance_valid(stats_label):
 		return
 	var enemy_status := "已击败" if enemy_defeated else "%d / %d 生命" % [enemy_hp, enemy_max_hp]
-	stats_label.text = "生命  %d / %d\n攻击  %d     防御  %d\n守关魔像  %s\n战斗回合  %d" % [
+	stats_label.text = "生命  %d / %d\n攻击  %d     防御  %d\n守关石像人  %s\n战斗回合  %d" % [
 		player_hp, player_max_hp, player_attack, player_defense, enemy_status, turn_count
 	]
 

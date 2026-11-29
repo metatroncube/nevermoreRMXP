@@ -1,0 +1,49 @@
+{
+  "source_file": "Troops.rxdata",
+  "storage": "indexed_array",
+  "indexed_slots": 2,
+  "record_count": 1,
+  "records": [
+    {
+      "id": 0,
+      "value": null
+    },
+    {
+      "id": 1,
+      "value": {
+        "__class__": "RPG::Troop",
+        "@pages": [
+          {
+            "__class__": "RPG::Troop::Page",
+            "@list": [
+              {
+                "__class__": "RPG::EventCommand",
+                "@parameters": [],
+                "@indent": 0,
+                "@code": 0
+              }
+            ],
+            "@condition": {
+              "__class__": "RPG::Troop::Page::Condition",
+              "@actor_id": 1,
+              "@turn_a": 0,
+              "@turn_valid": false,
+              "@enemy_hp": 50,
+              "@switch_valid": false,
+              "@switch_id": 1,
+              "@enemy_index": 0,
+              "@actor_valid": false,
+              "@actor_hp": 50,
+              "@turn_b": 0,
+              "@enemy_valid": true
+            },
+            "@span": 0
+          }
+        ],
+        "@name": "1",
+        "@id": 1,
+        "@members": []
+      }
+    }
+  ]
+}

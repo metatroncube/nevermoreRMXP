@@ -1,0 +1,9 @@
+﻿chapter_map_id,chapter_title,map_count_in_subtree,direct_child_maps,leaf_maps,fixed_transfer_commands,dynamic_transfer_commands,distinct_static_destination_ids
+130,第一章：厄泽往事,54,7,42,122,0,55
+131,第二章：王都崛起,68,11,53,197,2,69
+132,第三章：地狱涅槃,44,5,36,141,11,46
+195,第四章：苍白之影,64,5,50,132,90,56
+240,第五章：魔王降临,49,2,33,150,0,52
+290,第六章：位面战场,70,8,52,193,1,70
+359,第七章：传奇岁月,126,9,94,270,0,104
+485,第八章：真理要塞,99,8,70,244,1,95

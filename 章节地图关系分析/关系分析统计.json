@@ -1,0 +1,137 @@
+{
+  "mapinfos_entries": 576,
+  "map_files": 576,
+  "hierarchy_parent_edges": 575,
+  "hierarchy_roots": [
+    2
+  ],
+  "chapter_roots": [
+    {
+      "id": 130,
+      "title": "第一章：厄泽往事",
+      "map_count": 54
+    },
+    {
+      "id": 131,
+      "title": "第二章：王都崛起",
+      "map_count": 68
+    },
+    {
+      "id": 132,
+      "title": "第三章：地狱涅槃",
+      "map_count": 44
+    },
+    {
+      "id": 195,
+      "title": "第四章：苍白之影",
+      "map_count": 64
+    },
+    {
+      "id": 240,
+      "title": "第五章：魔王降临",
+      "map_count": 49
+    },
+    {
+      "id": 290,
+      "title": "第六章：位面战场",
+      "map_count": 70
+    },
+    {
+      "id": 359,
+      "title": "第七章：传奇岁月",
+      "map_count": 126
+    },
+    {
+      "id": 485,
+      "title": "第八章：真理要塞",
+      "map_count": 99
+    }
+  ],
+  "map_transfers_201": {
+    "total": 1556,
+    "fixed": 1451,
+    "runtime_variable": 105
+  },
+  "map_calls_117": {
+    "total": 26571,
+    "distinct_common_events": 27,
+    "missing_targets": 0
+  },
+  "common_event_calls_117": 83,
+  "common_event_transfers_201": {
+    "total": 12,
+    "fixed": 1,
+    "runtime_variable": 11
+  },
+  "item_common_event_refs": 39,
+  "system_map_refs": [
+    {
+      "field": "start_map_id",
+      "map_id": 2,
+      "resolved": true
+    },
+    {
+      "field": "edit_map_id",
+      "map_id": 93,
+      "resolved": true
+    }
+  ],
+  "challenge_map_refs": [
+    {
+      "source": "Challenge1",
+      "map_id": 323,
+      "resolved": true
+    },
+    {
+      "source": "Challenge2",
+      "map_id": 324,
+      "resolved": true
+    },
+    {
+      "source": "Challenge3",
+      "map_id": 326,
+      "resolved": true
+    },
+    {
+      "source": "Challenge4",
+      "map_id": 328,
+      "resolved": true
+    },
+    {
+      "source": "Challenge5",
+      "map_id": 327,
+      "resolved": true
+    },
+    {
+      "source": "Challenge6",
+      "map_id": 332,
+      "resolved": true
+    },
+    {
+      "source": "Challenge7",
+      "map_id": 333,
+      "resolved": true
+    },
+    {
+      "source": "Challenge8",
+      "map_id": 362,
+      "resolved": true
+    }
+  ],
+  "unresolved_count": 118,
+  "unresolved_by_type": {
+    "fixed_target_missing": 2,
+    "runtime_map_id_variable": 105,
+    "common_event_runtime_map_id_variable": 11
+  },
+  "unresolved_fixed_map_ids": [
+    578,
+    580
+  ],
+  "dynamic_map_id_variables": [
+    37,
+    168,
+    187
+  ],
+  "relation_rows": 5546
+}

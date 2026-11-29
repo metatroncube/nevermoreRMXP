@@ -1,10 +1,10 @@
-[gd_scene load_steps=2 format=3 uid="uid://6ls4il2nw7fl"]
+[gd_scene format=3 uid="uid://6ls4il2nw7fl"]
 
-[ext_resource type="Script" path="res://scripts/tower_demo.gd" id="1_tower_demo"]
+[ext_resource type="Script" uid="uid://drvjgul61ekpy" path="res://scripts/tower_demo.gd" id="1_tower_demo"]
 
 [node name="Node3D" type="Node3D" unique_id=1485692355]
 script = ExtResource("1_tower_demo")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=2075715727]
-position = Vector3(4, 11, 12)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 11, 12)
 current = true

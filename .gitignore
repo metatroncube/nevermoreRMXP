@@ -16,6 +16,9 @@
 *.heif
 *.svg
 
+# Keep derived sprite sheets used by the Godot demo in version control.
+!ProjectNeverMore/assets/characters/*.png
+
 # Audio
 *.mp3
 *.wav

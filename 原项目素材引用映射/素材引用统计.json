@@ -1,0 +1,24 @@
+{
+  "reference_rows": 31906,
+  "status_counts": {
+    "matched": 29752,
+    "empty": 2116,
+    "missing": 23,
+    "other_folder": 15
+  },
+  "graphics_audio_file_count": 2021,
+  "map_tileset_links": 576,
+  "animation_id_links": 283,
+  "enemy_map_sprite_rows": 8294,
+  "enemy_ids_with_map_sprite_matches": 781,
+  "enemy_ids_with_empty_battler_and_map_sprite": 716,
+  "missing_rows": 23,
+  "ambiguous_rows": 0,
+  "empty_rows": 2116,
+  "notes": [
+    "匹配按数据库素材名与 Graphics/Audio 文件基名进行，不读取或识别图片内容。",
+    "图块表关联到地图使用的 Tileset 与 Autotile 文件；Tile ID 到图集具体子矩形未在此脚本解码。",
+    "事件脚本中的动态资源路径不在本次静态字段映射范围内。",
+    "Enemy 的 @battler_name 为空只代表未指定标准战斗图；地图事件 character sheet 关联见敌人地图角色形象映射.csv。"
+  ]
+}
