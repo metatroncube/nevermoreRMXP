@@ -1,0 +1,1465 @@
+# RMXP 地图 7、9、10、11 事件指令覆盖
+
+- 地图事件命令：**906** 条。
+- 直接调用公共事件：**1, 2, 4, 11, 17, 24, 25**。
+- 递归可达公共事件：**20** 个（ID：1, 2, 3, 4, 5, 11, 12, 13, 15, 16, 17, 18, 24, 25, 26, 29, 30, 33, 45, 52），共 **2865** 条命令。
+- 地图事件与可达公共事件命令合计：**3771** 条。
+- 脚本/脚本续行字符串（355/655）：**1369** 条；仅报告原文，不作为 Ruby 执行。
+- 缺失公共事件引用：**0** 个。
+
+## 指令覆盖
+
+| 范围 | 指令码 | 类型 | 次数 | 来源事件页 | 覆盖状态 | 脚本字符串 | 开关 | 变量 | 公共事件 | 固定地图 | 地图变量 | 动态传送变量 | 物品/武器/防具 ID |
+|---|---:|---|---:|---|---|---|---|---|---|---|---|---|---|
+| map_event | 0 | 结束/空指令 | 436 | 427 | implemented | 否 |  |  |  |  |  |  |  |
+| map_event | 101 | 显示文字 | 43 | 13 | implemented | 否 |  |  |  |  |  |  |  |
+| map_event | 106 | RMXP 指令 106 | 2 | 1 | logged_safe_skip | 否 |  |  |  |  |  |  |  |
+| map_event | 111 | 条件分歧 | 8 | 8 | switch_variable_conditions_only | 否 |  | 177 |  |  |  |  |  |
+| map_event | 116 | RMXP 指令 116 | 4 | 4 | logged_safe_skip | 否 |  |  |  |  |  |  |  |
+| map_event | 117 | 调用公共事件 | 203 | 203 | implemented | 否 |  |  | 1, 2, 4, 11, 17, 24, 25 |  |  |  |  |
+| map_event | 121 | 操作开关 | 1 | 1 | implemented | 否 | 1 |  |  |  |  |  |  |
+| map_event | 122 | 操作变量 | 77 | 63 | implemented | 否 |  | 9, 20, 78 |  |  |  |  |  |
+| map_event | 123 | 操作独立开关 | 9 | 9 | implemented | 否 |  |  |  |  |  |  |  |
+| map_event | 201 | 场所移动 | 11 | 11 | implemented | 否 |  |  |  | 7, 9, 10, 11, 12, 14, 15, 49 |  |  |  |
+| map_event | 223 | 更改画面色调 | 1 | 1 | logged_safe_skip | 否 |  |  |  |  |  |  |  |
+| map_event | 231 | 显示图片 | 1 | 1 | logged_safe_skip | 否 |  |  |  |  |  |  |  |
+| map_event | 241 | 播放BGM | 4 | 4 | logged_safe_skip | 否 |  |  |  |  |  |  |  |
+| map_event | 245 | 播放BGS | 1 | 1 | logged_safe_skip | 否 |  |  |  |  |  |  |  |
+| map_event | 246 | 淡出BGS | 1 | 1 | logged_safe_skip | 否 |  |  |  |  |  |  |  |
+| map_event | 355 | 脚本 | 8 | 8 | logged_safe_skip | 是 |  |  |  |  |  |  |  |
+| map_event | 401 | 文字内容 | 75 | 12 | implemented | 否 |  |  |  |  |  |  |  |
+| map_event | 411 | 否则 | 1 | 1 | implemented | 否 |  |  |  |  |  |  |  |
+| map_event | 412 | 条件分歧结束 | 8 | 8 | implemented | 否 |  |  |  |  |  |  |  |
+| map_event | 655 | 脚本续行 | 12 | 2 | logged_safe_skip | 是 |  |  |  |  |  |  |  |
+| reachable_common_event | 0 | 结束/空指令 | 296 | 20 | implemented | 否 |  |  |  |  |  |  |  |
+| reachable_common_event | 101 | 显示文字 | 97 | 6 | implemented | 否 |  |  |  |  |  |  |  |
+| reachable_common_event | 102 | 显示选项 | 4 | 3 | implemented | 否 |  |  |  |  |  |  |  |
+| reachable_common_event | 104 | 姓名输入 | 2 | 1 | logged_safe_skip | 否 |  |  |  |  |  |  |  |
+| reachable_common_event | 106 | 未知指令 106 | 9 | 7 | logged_safe_skip | 否 |  |  |  |  |  |  |  |
+| reachable_common_event | 108 | 注释 | 37 | 9 | implemented | 否 |  |  |  |  |  |  |  |
+| reachable_common_event | 111 | 条件分歧 | 239 | 18 | switch_variable_conditions_only | 否 | 4, 9, 11, 15, 20, 29, 32, 39, 41, 46, 53, 61, 65, 73, 99, 136, 144, 163, 171, 185, 199, 203, 206 | 5, 8, 9, 11, 12, 19, 20, 21, 34, 78, 159, 161, 162, 177, 271 |  |  |  |  |  |
+| reachable_common_event | 112 | 循环 | 2 | 2 | whole_loop_safe_skip | 否 |  |  |  |  |  |  |  |
+| reachable_common_event | 113 | 循环中断 | 2 | 2 | logged_safe_skip | 否 |  |  |  |  |  |  |  |
+| reachable_common_event | 115 | 事件中止 | 12 | 9 | implemented | 否 |  |  |  |  |  |  |  |
+| reachable_common_event | 117 | 调用公共事件 | 41 | 11 | implemented | 否 |  |  | 2, 3, 5, 11, 12, 13, 15, 16, 18, 26, 29, 30, 33, 45, 52 |  |  |  |  |
+| reachable_common_event | 121 | 操作开关 | 64 | 15 | implemented | 否 | 1, 4, 8, 9, 10, 12, 13, 15, 16, 32, 39, 48, 50, 53, 54, 56, 61, 63, 68, 73, 74, 97, 142, 144, 147, 148, 161, 171, 187, 199, 206 |  |  |  |  |  |  |
+| reachable_common_event | 122 | 操作变量 | 138 | 12 | implemented | 否 |  | 8, 9, 10, 11, 12, 19, 20, 32, 33, 34, 47, 78, 92, 93, 128, 151, 152, 153, 154, 155, 157, 158, 159, 161, 162, 168, 169, 170, 198, 199, 225, 227, 261, 271, 273 |  |  |  |  |  |
+| reachable_common_event | 123 | 操作独立开关 | 3 | 2 | implemented | 否 |  |  |  |  |  |  |  |
+| reachable_common_event | 124 | 未知指令 124 | 1 | 1 | logged_safe_skip | 否 |  |  |  |  |  |  |  |
+| reachable_common_event | 126 | 增减物品 | 1 | 1 | implemented | 否 |  |  |  |  |  |  | 14 |
+| reachable_common_event | 201 | 场所移动 | 2 | 2 | implemented | 否 |  | 168, 169, 170 |  |  | 168 | 168, 169, 170 |  |
+| reachable_common_event | 207 | 未知指令 207 | 5 | 3 | logged_safe_skip | 否 |  |  |  |  |  |  |  |
+| reachable_common_event | 209 | 未知指令 209 | 8 | 1 | logged_safe_skip | 否 |  |  |  |  |  |  |  |
+| reachable_common_event | 210 | 未知指令 210 | 8 | 1 | logged_safe_skip | 否 |  |  |  |  |  |  |  |
+| reachable_common_event | 225 | 未知指令 225 | 1 | 1 | logged_safe_skip | 否 |  |  |  |  |  |  |  |
+| reachable_common_event | 231 | 未知指令 231 | 2 | 1 | logged_safe_skip | 否 |  |  |  |  |  |  |  |
+| reachable_common_event | 235 | 未知指令 235 | 1 | 1 | logged_safe_skip | 否 |  |  |  |  |  |  |  |
+| reachable_common_event | 250 | 未知指令 250 | 14 | 6 | logged_safe_skip | 否 |  |  |  |  |  |  |  |
+| reachable_common_event | 315 | 未知指令 315 | 2 | 1 | logged_safe_skip | 否 |  |  |  |  |  |  |  |
+| reachable_common_event | 318 | 未知指令 318 | 3 | 1 | logged_safe_skip | 否 |  |  |  |  |  |  |  |
+| reachable_common_event | 354 | 未知指令 354 | 5 | 2 | logged_safe_skip | 否 |  |  |  |  |  |  |  |
+| reachable_common_event | 355 | 脚本 | 255 | 19 | logged_safe_skip | 是 |  |  |  |  |  |  |  |
+| reachable_common_event | 401 | 文字内容 | 132 | 5 | implemented | 否 |  |  |  |  |  |  |  |
+| reachable_common_event | 402 | 选项分支 | 7 | 3 | implemented | 否 |  |  |  |  |  |  |  |
+| reachable_common_event | 404 | 选项分歧结束 | 4 | 3 | implemented | 否 |  |  |  |  |  |  |  |
+| reachable_common_event | 408 | 注释续行 | 5 | 3 | implemented | 否 |  |  |  |  |  |  |  |
+| reachable_common_event | 411 | 否则 | 28 | 13 | implemented | 否 |  |  |  |  |  |  |  |
+| reachable_common_event | 412 | 条件分歧结束 | 239 | 18 | implemented | 否 |  |  |  |  |  |  |  |
+| reachable_common_event | 413 | 循环以上 | 2 | 2 | logged_safe_skip | 否 |  |  |  |  |  |  |  |
+| reachable_common_event | 509 | 未知指令 509 | 100 | 1 | logged_safe_skip | 否 |  |  |  |  |  |  |  |
+| reachable_common_event | 655 | 脚本续行 | 1094 | 19 | logged_safe_skip | 是 |  |  |  |  |  |  |  |
+
+覆盖状态中的 `logged_safe_skip` 表示保留来源位置并记录后跳过；Ruby 脚本和未知命令绝不求值。条件分歧仅执行开关/变量条件，其他条件跳过整个分支及其否则段；循环整段跳过。
+
+## 依赖汇总
+
+- 指令引用开关 ID：1, 4, 8, 9, 10, 11, 12, 13, 15, 16, 20, 29, 32, 39, 41, 46, 48, 50, 53, 54, 56, 61, 63, 65, 68, 73, 74, 97, 99, 136, 142, 144, 147, 148, 161, 163, 171, 185, 187, 199, 203, 206
+- 指令引用变量 ID：5, 8, 9, 10, 11, 12, 19, 20, 21, 32, 33, 34, 47, 78, 92, 93, 128, 151, 152, 153, 154, 155, 157, 158, 159, 161, 162, 168, 169, 170, 177, 198, 199, 225, 227, 261, 271, 273
+- 指令引用独立开关索引：A, B
+- 事件页条件开关 ID：10, 107
+- 事件页条件变量 ID：
+- 事件页条件独立开关：A, B
+- 公共事件：1, 2, 3, 4, 5, 11, 12, 13, 15, 16, 17, 18, 24, 25, 26, 29, 30, 33, 45, 52
+- 固定地图目标：7, 9, 10, 11, 12, 14, 15, 49
+- 传送地图 ID 变量：168
+- 动态传送地图/X/Y 变量：168, 169, 170
+
+## 脚本字符串
+
+以下代码 355/655 原文仅作为审计材料保存；运行器不会 eval 或猜测其效果。
+
+- `Map7/event11/page1/index35`：`get_achievement(201) #勇气可嘉`
+- `Map7/event44/page1/index22`：`get_achievement(202) #勤恳好学`
+- `Map7/event55/page1/index8`：`get_achievement(202) #勤恳好学`
+- `Map7/event56/page1/index8`：`get_achievement(202) #勤恳好学`
+- `Map7/event57/page1/index17`：`get_achievement(202) #勤恳好学`
+- `Map10/event19/page1/index0`：`x1=6;y1=7;x2=10;y2=11;@sw=true`
+- `Map10/event19/page1/index1`：`for y in y1...y2+1`
+- `Map10/event19/page1/index2`：`for x in x1...x2+1`
+- `Map10/event19/page1/index3`：`if $game_map.have_an_event?(x,y)`
+- `Map10/event19/page1/index4`：`@iid=$game_map.check_event(x,y)`
+- `Map10/event19/page1/index5`：`if $game_map.events[@iid]\`
+- `Map10/event19/page1/index6`：`.event.name[0,6]=="怪物"`
+- `Map10/event19/page1/index7`：`@sw=false;break`
+- `Map10/event19/page1/index8`：`end`
+- `Map10/event19/page1/index9`：`end`
+- `Map10/event19/page1/index10`：`end`
+- `Map10/event19/page1/index11`：`end`
+- `Map10/event66/page1/index0`：`key = [$game_map.map_id,65,"A"]`
+- `Map10/event66/page1/index1`：`$game_self_switches[key] = true`
+- `Map11/event56/page1/index16`：`get_achievement(202) #勤恳好学`
+- `CommonEvent1/index1`：`x=$game_map.events[@event_id].x`
+- `CommonEvent1/index2`：`y=$game_map.events[@event_id].y`
+- `CommonEvent1/index3`：`dis=($game_player.x-x).abs`
+- `CommonEvent1/index4`：`dis+=($game_player.y-y).abs`
+- `CommonEvent1/index5`：`if dis<=1`
+- `CommonEvent1/index6`：`if x!=$game_player.x || y!=$game_player.y`
+- `CommonEvent1/index7`：`d=$game_player.direction`
+- `CommonEvent1/index8`：`if !$game_map.passable?(x,y, 10-d)`
+- `CommonEvent1/index9`：`command_end`
+- `CommonEvent1/index10`：`end`
+- `CommonEvent1/index11`：`x = $game_map.x_with_direction(x, 10-d)`
+- `CommonEvent1/index12`：`y = $game_map.y_with_direction(y, 10-d)`
+- `CommonEvent1/index13`：`if !$game_map.passable?(x,y, d)`
+- `CommonEvent1/index14`：`command_end`
+- `CommonEvent1/index15`：`end`
+- `CommonEvent1/index16`：`end;end`
+- `CommonEvent1/index28`：`$game_variables[20]=$game_map.events[\`
+- `CommonEvent1/index29`：`    @event_id].event.name.split(":")[2].to_i`
+- `CommonEvent1/index30`：`$game_variables[78]=$game_map.events[\`
+- `CommonEvent1/index31`：`    @event_id].event.name.split(":")[1].to_i`
+- `CommonEvent1/index36`：`event=$game_map.events[\`
+- `CommonEvent1/index37`：`    @event_id].event`
+- `CommonEvent1/index38`：`$game_variables[4]=\`
+- `CommonEvent1/index39`：`event.name[6,event.name.length-6].to_i`
+- `CommonEvent1/index40`：`#直接从怪物事件名得到怪物编号`
+- `CommonEvent1/index41`：`if $game_variables[190].size>0`
+- `CommonEvent1/index42`：`EnemyReady.hunter(@event_id)`
+- `CommonEvent1/index43`：`end`
+- `CommonEvent1/index44`：`if $game_variables[142].include?(@event_id)`
+- `CommonEvent1/index45`：`EnemyReady.alert(@event_id)`
+- `CommonEvent1/index46`：`end`
+- `CommonEvent1/index47`：`@e=Enemy_property.new($game_variables[4],\`
+- `CommonEvent1/index48`：`@event_id,EnemyReady.check_area(@event_id))`
+- `CommonEvent1/index49`：`if $game_variables[4].is_a?(Integer)`
+- `CommonEvent1/index50`：`else`
+- `CommonEvent1/index51`：`$game_variables[4]=$game_variables[4][0]`
+- `CommonEvent1/index52`：`end`
+- `CommonEvent1/index53`：`$game_variables[184]=@e.got_list`
+- `CommonEvent1/index54`：`$game_variables[10]=-@e.got_damage`
+- `CommonEvent1/index55`：`$game_variables[188]=@e.got_animation`
+- `CommonEvent1/index56`：`$game_variables[193]=@e.got_event`
+- `CommonEvent1/index57`：`@cost=@e.got_spcost`
+- `CommonEvent1/index58`：`@scost=@e.got_soulcost`
+- `CommonEvent1/index61`：`av=27`
+- `CommonEvent1/index62`：`#根据角色装备的武器决定动画`
+- `CommonEvent1/index63`：`$game_map.events[@event_id].opacity=255`
+- `CommonEvent1/index64`：`$game_map.events[@event_id].animation_id=av`
+- `CommonEvent1/index66`：`NMBattle.Total(@event_id,@e) #战斗结算`
+- `CommonEvent1/index70`：`for i in $game_variables[41][@map_id]`
+- `CommonEvent1/index71`：`if !i.is_a?(Integer)`
+- `CommonEvent1/index72`：`if i[0]==@event_id && i[1][0,6]=="重生"`
+- `CommonEvent1/index73`：`$game_variables[41][@map_id].delete(i)`
+- `CommonEvent1/index74`：`end`
+- `CommonEvent1/index75`：`end`
+- `CommonEvent1/index76`：`end`
+- `CommonEvent1/index77`：`a=got_p_value($game_variables[4],38)`
+- `CommonEvent1/index78`：`str=a.split("-")[0]`
+- `CommonEvent1/index79`：`if $game_variables[41].include?(@map_id)==\`
+- `CommonEvent1/index80`：`    false`
+- `CommonEvent1/index81`：` $game_variables[41][@map_id]=[]`
+- `CommonEvent1/index82`：`end`
+- `CommonEvent1/index83`：`$game_variables[41][@map_id].\`
+- `CommonEvent1/index84`：`    insert 0,[@event_id,"重生"+a]`
+- `CommonEvent1/index85`：`$game_map.events[@event_id].name="怪物"+str`
+- `CommonEvent1/index86`：`a=a.split("-")[1]`
+- `CommonEvent1/index87`：`a=a.split("&")`
+- `CommonEvent1/index88`：`$game_map.events[@event_id].character_name=\`
+- `CommonEvent1/index89`：`a[0].sub("+") {"-"}`
+- `CommonEvent1/index90`：`$game_map.events[@event_id].direction=\`
+- `CommonEvent1/index91`：`a[1].to_i`
+- `CommonEvent1/index92`：`$game_map.events[@event_id].character_hue=\`
+- `CommonEvent1/index93`：`a[2].to_i`
+- `CommonEvent1/index94`：`$game_map.events[@event_id].pattern=0`
+- `CommonEvent1/index99`：`for i in $game_variables[41][@map_id]`
+- `CommonEvent1/index100`：`if !i.is_a?(Integer)`
+- `CommonEvent1/index101`：`if i[0]==@event_id && i[1][0,6]=="重生"`
+- `CommonEvent1/index102`：`$game_variables[41][@map_id].delete(i)`
+- `CommonEvent1/index103`：`end`
+- `CommonEvent1/index104`：`end`
+- `CommonEvent1/index105`：`end`
+- `CommonEvent1/index106`：`a=$revenge`
+- `CommonEvent1/index107`：`str=a.split("-")[0]`
+- `CommonEvent1/index108`：`if $game_variables[41].include?(@map_id)==\`
+- `CommonEvent1/index109`：`    false`
+- `CommonEvent1/index110`：` $game_variables[41][@map_id]=[]`
+- `CommonEvent1/index111`：`end`
+- `CommonEvent1/index112`：`$game_variables[41][@map_id].\`
+- `CommonEvent1/index113`：`    insert 0,[@event_id,"重生"+a]`
+- `CommonEvent1/index114`：`$game_map.events[@event_id].name="怪物"+str`
+- `CommonEvent1/index115`：`a=a.split("-")[1]`
+- `CommonEvent1/index116`：`a=a.split("&")`
+- `CommonEvent1/index117`：`$game_map.events[@event_id].character_name=\`
+- `CommonEvent1/index118`：`a[0].sub("+") {"-"}`
+- `CommonEvent1/index119`：`$game_map.events[@event_id].direction=\`
+- `CommonEvent1/index120`：`a[1].to_i`
+- `CommonEvent1/index121`：`$game_map.events[@event_id].character_hue=\`
+- `CommonEvent1/index122`：`a[2].to_i`
+- `CommonEvent1/index123`：`$game_map.events[@event_id].pattern=0`
+- `CommonEvent1/index129`：`get_achievement(102) #移动血瓶`
+- `CommonEvent1/index130`：`get_achievement(103) #一战到底`
+- `CommonEvent1/index131`：`for i in $game_variables[193]`
+- `CommonEvent1/index132`：`case i[0]`
+- `CommonEvent1/index133`：`when 5`
+- `CommonEvent1/index134`：`get_achievement(211) #魂飞魄散`
+- `CommonEvent1/index135`：`when 12 #触发真视领域`
+- `CommonEvent1/index136`：`get_achievement(222)`
+- `CommonEvent1/index137`：`end`
+- `CommonEvent1/index138`：`end`
+- `CommonEvent1/index140`：`if $game_variables[197]>0`
+- `CommonEvent1/index141`：`$game_variables[197]-=@scost`
+- `CommonEvent1/index142`：`end`
+- `CommonEvent1/index143`：`msp=$game_actors[$game_variables[1]+1].maxsp`
+- `CommonEvent1/index144`：`if msp>0`
+- `CommonEvent1/index145`：`$game_actors[$game_variables[1]+1].sp-=@cost`
+- `CommonEvent1/index146`：`sp=$game_actors[$game_variables[1]+1].sp`
+- `CommonEvent1/index147`：`a=sp.to_f/msp`
+- `CommonEvent1/index148`：`$game_actors[$game_variables[1]+1].sprate=a`
+- `CommonEvent1/index149`：`end`
+- `CommonEvent1/index151`：`if $game_variables[232]!=0`
+- `CommonEvent1/index152`：`for j in $game_variables[232]`
+- `CommonEvent1/index153`：`if j[0]==4 && @e.have_damage`
+- `CommonEvent1/index154`：`$game_variables[232].delete(j)`
+- `CommonEvent1/index155`：`break`
+- `CommonEvent1/index156`：`end`
+- `CommonEvent1/index157`：`end`
+- `CommonEvent1/index158`：`end`
+- `CommonEvent1/index159`：`$game_actors[$game_variables[1]+1].\`
+- `CommonEvent1/index160`：`del_buff(6) #解除潜行`
+- `CommonEvent1/index162`：`hp=$game_actors[$game_variables[1]+1].hp`
+- `CommonEvent1/index163`：`if $game_variables[10]<0 && \`
+- `CommonEvent1/index164`：`$game_variables[10].abs<hp`
+- `CommonEvent1/index165`：`$game_variables[10]=0`
+- `CommonEvent1/index166`：`end`
+- `CommonEvent1/index170`：`get_achievement(204) #手持神装`
+- `CommonEvent2/index2`：`x=$game_map.events[@event_id].x`
+- `CommonEvent2/index3`：`y=$game_map.events[@event_id].y`
+- `CommonEvent2/index4`：`d=$game_player.direction`
+- `CommonEvent2/index5`：`if !$game_map.passable?(x,y, 10-d)`
+- `CommonEvent2/index6`：`command_end`
+- `CommonEvent2/index7`：`end`
+- `CommonEvent2/index8`：`x = $game_map.x_with_direction(x, 10-d)`
+- `CommonEvent2/index9`：`y = $game_map.y_with_direction(y, 10-d)`
+- `CommonEvent2/index10`：`if !$game_map.passable?(x,y, d)`
+- `CommonEvent2/index11`：`command_end`
+- `CommonEvent2/index12`：`end`
+- `CommonEvent2/index25`：`$game_variables[10]=\`
+- `CommonEvent2/index26`：`$game_map.events[@event_id]\`
+- `CommonEvent2/index27`：`.event.name.split(":")[1].to_i`
+- `CommonEvent2/index29`：`$game_variables[10]=\`
+- `CommonEvent2/index30`：`($game_variables[10]*0.7).to_i`
+- `CommonEvent2/index34`：`$game_variables[10]=\`
+- `CommonEvent2/index35`：`($game_variables[10]*0.7).to_i`
+- `CommonEvent2/index41`：`addhp=$game_variables[10]`
+- `CommonEvent2/index42`：``
+- `CommonEvent2/index43`：`$game_actors[$game_variables[1]+1].hp+=addhp`
+- `CommonEvent2/index44`：`hp=$game_actors[$game_variables[1]+1].hp`
+- `CommonEvent2/index45`：`mhp=$game_actors[$game_variables[1]+1].maxhp`
+- `CommonEvent2/index46`：`a=hp.to_f/mhp`
+- `CommonEvent2/index47`：`$game_actors[$game_variables[1]+1].hprate=a`
+- `CommonEvent2/index48`：`if $game_actors[\`
+- `CommonEvent2/index49`：` $game_variables[1]+1].hp==0`
+- `CommonEvent2/index50`：`  $game_switches[11]=true`
+- `CommonEvent2/index51`：`end`
+- `CommonEvent2/index67`：`@level=$game_actors[$game_variables\`
+- `CommonEvent2/index68`：`[1]+1].level`
+- `CommonEvent3/index0`：`x=$game_map.events[@event_id].x`
+- `CommonEvent3/index1`：`y=$game_map.events[@event_id].y`
+- `CommonEvent3/index2`：`d=$game_player.direction`
+- `CommonEvent3/index3`：`if !$game_map.passable?(x,y, 10-d)`
+- `CommonEvent3/index4`：`command_end`
+- `CommonEvent3/index5`：`end`
+- `CommonEvent3/index6`：`x = $game_map.x_with_direction(x, 10-d)`
+- `CommonEvent3/index7`：`y = $game_map.y_with_direction(y, 10-d)`
+- `CommonEvent3/index8`：`if !$game_map.passable?(x,y, d)`
+- `CommonEvent3/index9`：`command_end`
+- `CommonEvent3/index10`：`end`
+- `CommonEvent3/index23`：`$game_variables[13]=\`
+- `CommonEvent3/index24`：`$game_map.events[@event_id]\`
+- `CommonEvent3/index25`：`.event.name.split(":")[1].to_i`
+- `CommonEvent3/index29`：`$game_variables[13]=\`
+- `CommonEvent3/index30`：`$game_map.events[@event_id]\`
+- `CommonEvent3/index31`：`.event.name.split(":")[1].to_i`
+- `CommonEvent3/index35`：`$game_variables[13]=\`
+- `CommonEvent3/index36`：`$game_map.events[@event_id]\`
+- `CommonEvent3/index37`：`.event.name.split(":")[1].to_i`
+- `CommonEvent3/index42`：`$game_variables[13]=\`
+- `CommonEvent3/index43`：`$game_map.events[@event_id]\`
+- `CommonEvent3/index44`：`.event.name.split(":")[1].to_i`
+- `CommonEvent3/index56`：`$game_variables[13]=\`
+- `CommonEvent3/index57`：`$game_map.events[@event_id]\`
+- `CommonEvent3/index58`：`.event.name.split(":")[1].to_i`
+- `CommonEvent3/index70`：`$game_actors[$game_variables[1]+1].str+=\`
+- `CommonEvent3/index71`：` $game_variables[13]`
+- `CommonEvent3/index77`：`$game_actors[$game_variables[1]+1].dex+=\`
+- `CommonEvent3/index78`：` $game_variables[13]`
+- `CommonEvent3/index86`：`$game_actors[$game_variables[1]+1].int+=\`
+- `CommonEvent3/index87`：` $game_variables[13]`
+- `CommonEvent3/index94`：`$game_actors[$game_variables[1]+1].level+=\`
+- `CommonEvent3/index95`：`    $game_variables[13]`
+- `CommonEvent3/index96`：`$game_variables[$game_variables[1]+81]+=\`
+- `CommonEvent3/index97`：`    $game_variables[80]*$game_variables[13]`
+- `CommonEvent3/index105`：`$game_actors[$game_variables[1]+1].str+=\`
+- `CommonEvent3/index106`：` $game_variables[13]`
+- `CommonEvent3/index112`：`$game_actors[$game_variables[1]+1].dex+=\`
+- `CommonEvent3/index113`：` $game_variables[13]`
+- `CommonEvent3/index121`：`$game_actors[$game_variables[1]+1].str+=\`
+- `CommonEvent3/index122`：` $game_variables[13]`
+- `CommonEvent3/index123`：`$game_actors[$game_variables[1]+1].dex+=\`
+- `CommonEvent3/index124`：` $game_variables[13]`
+- `CommonEvent4/index3`：`x=$game_map.events[@event_id].x`
+- `CommonEvent4/index4`：`y=$game_map.events[@event_id].y`
+- `CommonEvent4/index5`：`d=$game_player.direction`
+- `CommonEvent4/index6`：`if !$game_map.passable?(x,y, 10-d)`
+- `CommonEvent4/index7`：`command_end`
+- `CommonEvent4/index8`：`end`
+- `CommonEvent4/index9`：`x = $game_map.x_with_direction(x, 10-d)`
+- `CommonEvent4/index10`：`y = $game_map.y_with_direction(y, 10-d)`
+- `CommonEvent4/index11`：`if !$game_map.passable?(x,y, d)`
+- `CommonEvent4/index12`：`command_end`
+- `CommonEvent4/index13`：`end`
+- `CommonEvent4/index23`：`@a=$game_map.events[\`
+- `CommonEvent4/index24`：`    @event_id].event.name`
+- `CommonEvent4/index25`：`$game_variables[5]=0`
+- `CommonEvent4/index26`：`$game_variables[5]=1 if @a=="黄门"`
+- `CommonEvent4/index27`：`$game_variables[5]=2 if @a=="蓝门"`
+- `CommonEvent4/index28`：`$game_variables[5]=2 if @a=="特殊蓝门"`
+- `CommonEvent4/index29`：`$game_variables[5]=3 if @a=="红门"`
+- `CommonEvent4/index30`：`$game_variables[5]=4 if @a=="铁门"`
+- `CommonEvent4/index31`：`$game_variables[5]=5 if @a=="绿门"`
+- `CommonEvent4/index32`：`$game_variables[5]=6 if @a=="随意门专用墙"`
+- `CommonEvent4/index33`：`$game_variables[5]=7 if @a=="机关门"`
+- `CommonEvent4/index34`：`#直接从门的事件名得到门的编号`
+- `CommonEvent4/index39`：`@usenumber=1`
+- `CommonEvent4/index40`：`if $game_variables[242].include?(@event_id)`
+- `CommonEvent4/index41`：`@usenumber=2`
+- `CommonEvent4/index42`：`end`
+- `CommonEvent4/index46`：`@c=[0,1,2,3,14,41]`
+- `CommonEvent4/index48`：`@checkdoor=$game_map.Cheking_Door(@event_id)`
+- `CommonEvent4/index50`：`$word_color = 4  `
+- `CommonEvent4/index51`：`a = "提示：此门非必开门"              `
+- `CommonEvent4/index52`：`$game_player.word = a`
+- `CommonEvent4/index53`：`$game_player.talk = true   `
+- `CommonEvent4/index104`：`$game_party.gain_item(1,-@usenumber)`
+- `CommonEvent4/index135`：`$game_party.gain_item(2,-@usenumber)`
+- `CommonEvent4/index165`：`$game_party.gain_item(3,-@usenumber)`
+- `CommonEvent4/index246`：`$game_party.gain_item(41,-@usenumber)`
+- `CommonEvent11/index4`：`x=$game_map.events[@event_id].x`
+- `CommonEvent11/index5`：`y=$game_map.events[@event_id].y`
+- `CommonEvent11/index6`：`d=$game_player.direction`
+- `CommonEvent11/index7`：`if !$game_map.passable?(x,y, 10-d)`
+- `CommonEvent11/index8`：`command_end`
+- `CommonEvent11/index9`：`end`
+- `CommonEvent11/index10`：`x = $game_map.x_with_direction(x, 10-d)`
+- `CommonEvent11/index11`：`y = $game_map.y_with_direction(y, 10-d)`
+- `CommonEvent11/index12`：`if !$game_map.passable?(x,y, d)`
+- `CommonEvent11/index13`：`command_end`
+- `CommonEvent11/index14`：`end`
+- `CommonEvent11/index26`：`$game_party.gain_item($game_variables[20], `
+- `CommonEvent11/index27`：`  +1)`
+- `CommonEvent11/index28`：`$game_variables[13]=$data_items[ `
+- `CommonEvent11/index29`：`  $game_variables[20]].name`
+- `CommonEvent11/index30`：`#把物品的名称代入变量13`
+- `CommonEvent11/index31`：``
+- `CommonEvent11/index32`：`$game_variables[12]=$data_items[\`
+- `CommonEvent11/index33`：`    $game_variables[20]].description`
+- `CommonEvent11/index34`：`#物品描述代入变量12`
+- `CommonEvent11/index35`：`if $game_switches[65] && $game_party.\`
+- `CommonEvent11/index36`：`item_number($game_variables[20])>99`
+- `CommonEvent11/index37`：`$game_party.\`
+- `CommonEvent11/index38`：`gain_item($game_variables[20],-1)`
+- `CommonEvent11/index39`：`end`
+- `CommonEvent11/index42`：`i=$game_variables[40][$game_variables[78]]\`
+- `CommonEvent11/index43`：`    .size+1`
+- `CommonEvent11/index44`：`$game_variables[40][$game_variables[78]]\`
+- `CommonEvent11/index45`：`    [i]=$game_variables[20]`
+- `CommonEvent11/index75`：`$game_party.gain_weapon($game_variables[20], `
+- `CommonEvent11/index76`：`  +1)`
+- `CommonEvent11/index77`：`$game_variables[13]=$data_weapons[ `
+- `CommonEvent11/index78`：`  $game_variables[20]].name`
+- `CommonEvent11/index79`：`#把物品的名称代入变量13`
+- `CommonEvent11/index80`：``
+- `CommonEvent11/index81`：`$game_variables[12]=$data_weapons[\`
+- `CommonEvent11/index82`：`    $game_variables[20]].description`
+- `CommonEvent11/index83`：`#物品描述代入变量12`
+- `CommonEvent11/index86`：`i=$game_variables[40][$game_variables[78]]\`
+- `CommonEvent11/index87`：`    .size+1`
+- `CommonEvent11/index88`：`$game_variables[40][$game_variables[78]]\`
+- `CommonEvent11/index89`：`    [i]=$game_variables[20]`
+- `CommonEvent11/index104`：`$game_party.gain_armor($game_variables[20], `
+- `CommonEvent11/index105`：`  +1)`
+- `CommonEvent11/index106`：`$game_variables[13]=$data_armors[ `
+- `CommonEvent11/index107`：`  $game_variables[20]].name`
+- `CommonEvent11/index108`：`#把物品的名称代入变量13`
+- `CommonEvent11/index109`：``
+- `CommonEvent11/index110`：`$game_variables[12]=$data_armors[\`
+- `CommonEvent11/index111`：`    $game_variables[20]].description`
+- `CommonEvent11/index112`：`#物品描述代入变量12`
+- `CommonEvent11/index115`：`i=$game_variables[40][$game_variables[78]]\`
+- `CommonEvent11/index116`：`    .size+1`
+- `CommonEvent11/index117`：`$game_variables[40][$game_variables[78]]\`
+- `CommonEvent11/index118`：`    [i]=$game_variables[20]`
+- `CommonEvent12/index2`：`$game_variables[8]=$game_actors[\`
+- `CommonEvent12/index3`：`    $game_variables[1]+1].hp*10+\`
+- `CommonEvent12/index4`：`    $game_actors[\`
+- `CommonEvent12/index5`：`    $game_variables[1]+1].exp*5+\`
+- `CommonEvent12/index6`：`    $game_party.gold*5+\`
+- `CommonEvent12/index7`：`    $game_actors[$game_variables[1]+1].str+\`
+- `CommonEvent12/index8`：`    $game_actors[$game_variables[1]+1].dex+\`
+- `CommonEvent12/index9`：`    $game_actors[$game_variables[1]+1].int`
+- `CommonEvent12/index20`：`$scene = Scene_Load2.new`
+- `CommonEvent12/index34`：`$scene=AutoSave.new`
+- `CommonEvent13/index1`：`@a=1`
+- `CommonEvent13/index5`：`$game_actors[$game_variables[1]+1].\`
+- `CommonEvent13/index6`：`update_a_buff(7) #解除潜行`
+- `CommonEvent13/index15`：`#@map_id=$game_map.map_id`
+- `CommonEvent13/index16`：`for i in $game_variables[41][@map_id]`
+- `CommonEvent13/index17`：`if !i.is_a?(Integer)`
+- `CommonEvent13/index18`：`if i[0]==@event_id && i[1][0,6]=="重生"`
+- `CommonEvent13/index19`：`$game_variables[41][@map_id].delete(i)`
+- `CommonEvent13/index20`：`end`
+- `CommonEvent13/index21`：`end`
+- `CommonEvent13/index22`：`end`
+- `CommonEvent13/index23`：`##事件处理完后事件名改成"dead"，表示此格可以`
+- `CommonEvent13/index24`：`##通过或飞行`
+- `CommonEvent13/index25`：`if $game_variables[41].include?(@map_id)==\`
+- `CommonEvent13/index26`：`    false`
+- `CommonEvent13/index27`：` $game_variables[41][@map_id]=[]`
+- `CommonEvent13/index28`：`end`
+- `CommonEvent13/index29`：`str="dead"`
+- `CommonEvent13/index30`：`$game_variables[41][@map_id].\`
+- `CommonEvent13/index31`：`    insert 0,[@event_id,str]`
+- `CommonEvent13/index32`：`$game_map.events[@event_id].name=str`
+- `CommonEvent13/index43`：`$game_map.events[@event_id].erase`
+- `CommonEvent13/index47`：`@level=$game_actors[$game_variables\`
+- `CommonEvent13/index48`：`[1]+1].level`
+- `CommonEvent15/index7`：`$game_variables[74][$game_variables[1]][0]=1`
+- `CommonEvent15/index19`：`addhp=$game_variables[10]`
+- `CommonEvent15/index20`：``
+- `CommonEvent15/index21`：`$game_actors[$game_variables[1]+1].hp+=addhp`
+- `CommonEvent15/index22`：``
+- `CommonEvent15/index23`：``
+- `CommonEvent15/index24`：`if $game_actors[\`
+- `CommonEvent15/index25`：` $game_variables[1]+1].hp==0`
+- `CommonEvent15/index26`：`  $game_switches[11]=true`
+- `CommonEvent15/index27`：`end`
+- `CommonEvent15/index40`：`$game_variables[74][$game_variables[1]][2]=1`
+- `CommonEvent15/index45`：`$game_variables[74][$game_variables[1]][3]=1`
+- `CommonEvent16/index1`：`@v=$game_variables[91]`
+- `CommonEvent16/index4`：`$game_variables[44]=1`
+- `CommonEvent16/index5`：`$data_items[@v[0]].description=\`
+- `CommonEvent16/index6`：`"等级1：这只是一根普通的木头 @辅助类"`
+- `CommonEvent16/index10`：`$game_variables[45]=1`
+- `CommonEvent16/index11`：`$data_items[@v[1]].description=\`
+- `CommonEvent16/index12`：`"等级1：这只是一根普通的木头 @辅助类"`
+- `CommonEvent16/index16`：`$game_variables[46]=0`
+- `CommonEvent16/index17`：`$data_items[@v[2]].description=\`
+- `CommonEvent16/index18`：`"等级1：这只是一根普通的木头 @辅助类"`
+- `CommonEvent16/index23`：`$data_items[@v[3]].description=\`
+- `CommonEvent16/index24`：`"等级1：这只是一根普通的木头 @辅助类"`
+- `CommonEvent16/index28`：`$game_variables[42]=1`
+- `CommonEvent16/index29`：`$data_items[@v[4]].description=\`
+- `CommonEvent16/index30`：`"等级1：这只是一根普通的木头 @辅助类"`
+- `CommonEvent16/index39`：`$game_variables[44]=1.1`
+- `CommonEvent16/index40`：`$data_items[@v[0]].description=\`
+- `CommonEvent16/index41`：`"等级2：增加勇士10%攻击 @辅助类"`
+- `CommonEvent16/index46`：`$game_variables[45]=1.2`
+- `CommonEvent16/index47`：`$data_items[@v[1]].description=\`
+- `CommonEvent16/index48`：`"等级2：增加勇士20%的防御 @辅助类"`
+- `CommonEvent16/index53`：`$game_variables[46]=30`
+- `CommonEvent16/index54`：`$data_items[@v[2]].description=\`
+- `CommonEvent16/index55`：`"等级2：每次战斗胜利后增加生命30点 @辅助类"`
+- `CommonEvent16/index61`：`$data_items[@v[3]].description=\`
+- `CommonEvent16/index62`：`"等级2：勇士每回合攻击2次 @辅助类"`
+- `CommonEvent16/index67`：`$game_variables[42]=1.5`
+- `CommonEvent16/index68`：`$data_items[@v[4]].description=\`
+- `CommonEvent16/index69`：`"等级2：增加勇士50%的魔防 @辅助类"`
+- `CommonEvent17/index3`：`$game_variables[41][@map_id]=[] if\`
+- `CommonEvent17/index4`：`    $game_variables[41]\`
+- `CommonEvent17/index5`：`    .include?(@map_id)==false`
+- `CommonEvent17/index6`：`#每到新的楼层创建变量准备接受事件号`
+- `CommonEvent17/index7`：`$game_variables[36][$game_variables[3]]={}\`
+- `CommonEvent17/index8`：`    if $game_variables[36].include?\`
+- `CommonEvent17/index9`：`    ($game_variables[3])==false`
+- `CommonEvent17/index10`：`if $game_variables[36][0].include?\`
+- `CommonEvent17/index11`：`    ($game_variables[3])==false`
+- `CommonEvent17/index12`：`$game_variables[36][0][$game_variables[3]]=0`
+- `CommonEvent17/index13`：`end`
+- `CommonEvent17/index14`：`#为不同的魔塔编号创建不同的对话记录变量`
+- `CommonEvent17/index17`：`$game_party.unshift_actor(\`
+- `CommonEvent17/index18`：`$game_variables[95][$game_variables[1]])`
+- `CommonEvent17/index23`：`$game_variables[73]=[]`
+- `CommonEvent17/index24`：`for i in 0...$game_variables[75]`
+- `CommonEvent17/index25`：`if i!=\`
+- `CommonEvent17/index26`：`$game_variables[1] and $game_variables[95][\`
+- `CommonEvent17/index27`：`i]!=nil`
+- `CommonEvent17/index28`：``
+- `CommonEvent17/index29`：`if $game_variables[74][i][4]\`
+- `CommonEvent17/index30`：`==$game_map.map_id`
+- `CommonEvent17/index31`：`$game_variables[73][$game_variables[73].\`
+- `CommonEvent17/index32`：`      size]=[$game_variables[74][i][5],\`
+- `CommonEvent17/index33`：`      $game_variables[74][i][6]]`
+- `CommonEvent17/index34`：`  $game_variables[38]=$game_variables[74]\`
+- `CommonEvent17/index35`：`      [i][5]*32`
+- `CommonEvent17/index36`：`  $game_variables[39]=$game_variables[74]\`
+- `CommonEvent17/index37`：`      [i][6]*32`
+- `CommonEvent17/index38`：`  $game_screen.pictures[i+1].show\`
+- `CommonEvent17/index39`：`       (($game_variables[94][i]\`
+- `CommonEvent17/index40`：`       ), 0, $game_variables[38\`
+- `CommonEvent17/index41`：`       ], $game_variables[39], 100, \`
+- `CommonEvent17/index42`：`       100, 150, 0)`
+- `CommonEvent17/index43`：`else`
+- `CommonEvent17/index44`：`  $game_screen.pictures[i+1].erase`
+- `CommonEvent17/index45`：`end`
+- `CommonEvent17/index46`：`else`
+- `CommonEvent17/index47`：`  $game_screen.pictures[i+1].erase`
+- `CommonEvent17/index48`：`end`
+- `CommonEvent17/index49`：`end`
+- `CommonEvent17/index55`：`for i in $game_variables[41][@map_id]`
+- `CommonEvent17/index56`：`if i.is_a?(Integer)`
+- `CommonEvent17/index57`：`next if $game_map.events[i]==nil`
+- `CommonEvent17/index58`：` $game_map.events[i].event.name="dead"`
+- `CommonEvent17/index59`：`else`
+- `CommonEvent17/index60`：`next if $game_map.events[i[0]]==nil`
+- `CommonEvent17/index61`：` $game_map.events[i[0]].event.name=i[1]`
+- `CommonEvent17/index62`：`if i[1][0,6]=="重生"`
+- `CommonEvent17/index63`：`a=i[1][6,i[1].size-6].split("-")`
+- `CommonEvent17/index64`：`$game_map.events[i[0]].event.name=\`
+- `CommonEvent17/index65`：`"怪物"+sprintf("%03d",a[0]).to_s`
+- `CommonEvent17/index66`：`a=a[1].split("&")`
+- `CommonEvent17/index67`：`$game_map.events[i[0]].character_name=\`
+- `CommonEvent17/index68`：`a[0].sub("+") {"-"}`
+- `CommonEvent17/index69`：`$game_map.events[i[0]].direction=a[1].to_i`
+- `CommonEvent17/index70`：`$game_map.events[i[0]].character_hue=\`
+- `CommonEvent17/index71`：`a[2].to_i`
+- `CommonEvent17/index72`：`$game_map.events[i[0]].pattern=0`
+- `CommonEvent17/index73`：`end`
+- `CommonEvent17/index74`：`end`
+- `CommonEvent17/index75`：`end`
+- `CommonEvent17/index79`：`v77=$game_variables[77]`
+- `CommonEvent17/index80`：`for i in 0...v77[@map_id].size`
+- `CommonEvent17/index81`：` if $game_map.events[v77[@map_id][i]]\`
+- `CommonEvent17/index82`：`     .event.name!="dead"`
+- `CommonEvent17/index83`：`  $game_map.events[v77[@map_id][i]]\`
+- `CommonEvent17/index84`：`      .event.name=$game_variables[76][0]`
+- `CommonEvent17/index85`：`  $game_map.events[v77[@map_id][i]]\`
+- `CommonEvent17/index86`：`     .character_name=$game_variables[76][1]  `
+- `CommonEvent17/index87`：`  $game_map.events[v77[@map_id][i]]\`
+- `CommonEvent17/index88`：`      .direction=$game_variables[76][2]   `
+- `CommonEvent17/index89`：` end`
+- `CommonEvent17/index90`：`end`
+- `CommonEvent17/index94`：`v123=$game_variables[123]`
+- `CommonEvent17/index95`：`for i in 0...v123[@map_id].size`
+- `CommonEvent17/index96`：` if $game_map.events[v123[@map_id][i]]\`
+- `CommonEvent17/index97`：`     .event.name!="dead"`
+- `CommonEvent17/index98`：`  $game_map.events[v123[@map_id][i]]\`
+- `CommonEvent17/index99`：`      .event.name=$game_variables[122][0]`
+- `CommonEvent17/index100`：`  $game_map.events[v123[@map_id][i]]\`
+- `CommonEvent17/index101`：`     .character_name=$game_variables[122][1]`
+- `CommonEvent17/index102`：`  $game_map.events[v123[@map_id][i]]\`
+- `CommonEvent17/index103`：`   .pattern=$game_variables[122][2]   `
+- `CommonEvent17/index104`：`  $game_map.events[v123[@map_id][i]]\`
+- `CommonEvent17/index105`：`.original_pattern=$game_variables[122][2]   `
+- `CommonEvent17/index106`：`$game_map.events[v123[@map_id][i]]\`
+- `CommonEvent17/index107`：`      .direction=2`
+- `CommonEvent17/index108`：`$game_map.events[v123[@map_id][i]]\`
+- `CommonEvent17/index109`：`      .through=false`
+- `CommonEvent17/index110`：`$game_map.events[v123[@map_id][i]]\`
+- `CommonEvent17/index111`：`      .step_anime=false`
+- `CommonEvent17/index112`：` end`
+- `CommonEvent17/index113`：`end`
+- `CommonEvent17/index117`：`v125=$game_variables[125]`
+- `CommonEvent17/index118`：`for i in 0...v125[@map_id].size`
+- `CommonEvent17/index119`：` if $game_map.events[v125[@map_id][i]]\`
+- `CommonEvent17/index120`：`     .event.name!="dead"`
+- `CommonEvent17/index121`：`v124=$game_variables[124][@map_id]\`
+- `CommonEvent17/index122`：`[v125[@map_id][i]]`
+- `CommonEvent17/index123`：`$game_map.events[v125[@map_id][i]]\`
+- `CommonEvent17/index124`：`.event.name=v124[0]`
+- `CommonEvent17/index125`：`$game_map.events[v125[@map_id][i]]\`
+- `CommonEvent17/index126`：`.character_name=v124[1]`
+- `CommonEvent17/index127`：`$game_map.events[v125[@map_id][i]]\`
+- `CommonEvent17/index128`：`.direction=v124[2].to_i`
+- `CommonEvent17/index129`：`$game_map.events[v125[@map_id][i]]\`
+- `CommonEvent17/index130`：`.character_hue=v124[3].to_i`
+- `CommonEvent17/index131`：` end`
+- `CommonEvent17/index132`：`end`
+- `CommonEvent17/index136`：`v133=$game_variables[133]`
+- `CommonEvent17/index137`：`for i in 0...v133[@map_id].size`
+- `CommonEvent17/index138`：` if $game_map.events[v133[@map_id][i]]\`
+- `CommonEvent17/index139`：`     .event.name!="dead"`
+- `CommonEvent17/index140`：`  v134=$game_variables[134][@map_id]\`
+- `CommonEvent17/index141`：`     [v133[@map_id][i]]`
+- `CommonEvent17/index142`：`  @h=Item_calc.new(v134[0], v134[1])`
+- `CommonEvent17/index143`：`  $game_map.events[v133[@map_id][i]]\`
+- `CommonEvent17/index144`：`      .event.name=@h.name`
+- `CommonEvent17/index145`：`$game_map.events[v133[@map_id][i]]\`
+- `CommonEvent17/index146`：`   .character_name=@h.chname`
+- `CommonEvent17/index147`：`$game_map.events[v133[@map_id][i]]\`
+- `CommonEvent17/index148`：`   .pattern=@h.patt`
+- `CommonEvent17/index149`：`$game_map.events[v133[@map_id][i]]\`
+- `CommonEvent17/index150`：`   .original_pattern=@h.patt`
+- `CommonEvent17/index151`：`$game_map.events[v133[@map_id][i]]\`
+- `CommonEvent17/index152`：`      .direction=@h.direct`
+- `CommonEvent17/index153`：`$game_map.events[v133[@map_id][i]]\`
+- `CommonEvent17/index154`：`      .step_anime=false`
+- `CommonEvent17/index155`：` end`
+- `CommonEvent17/index156`：`end`
+- `CommonEvent17/index159`：`#地震卷轴清除地图第1层中的图块元素`
+- `CommonEvent17/index160`：`$第0层为背景，1层只画墙，2层画熔岩，砖等图块`
+- `CommonEvent17/index161`：`for i in 1...$game_variables[22].size+1`
+- `CommonEvent17/index162`：` if $game_variables[22][i]== @map_id`
+- `CommonEvent17/index163`：`  for x in 6...19`
+- `CommonEvent17/index164`：`   for y in 1...14`
+- `CommonEvent17/index165`：`    $game_map.data[x,y,\`
+- `CommonEvent17/index166`：`        $game_variables[87]]=0`
+- `CommonEvent17/index167`：`   end`
+- `CommonEvent17/index168`：`  end`
+- `CommonEvent17/index169`：` end`
+- `CommonEvent17/index170`：`end`
+- `CommonEvent17/index171`：`#来到破墙镐使用层后消去原来已经消去的墙`
+- `CommonEvent17/index172`：`id=$game_map.map_id`
+- `CommonEvent17/index173`：`if $game_variables[24][id]!=nil`
+- `CommonEvent17/index174`：` for i in $game_variables[24][id]`
+- `CommonEvent17/index175`：`  @x=i[0]`
+- `CommonEvent17/index176`：`  @y=i[1]`
+- `CommonEvent17/index177`：`  $game_map.data[@x,@y,\`
+- `CommonEvent17/index178`：`      $game_variables[87]]=0`
+- `CommonEvent17/index179`：` end`
+- `CommonEvent17/index180`：`end`
+- `CommonEvent17/index181`：`#来到冷冻徽章使用层后消去原来已经消去的熔岩`
+- `CommonEvent17/index182`：`#p $game_variables[30][1][0]`
+- `CommonEvent17/index183`：`for i in 1...$game_variables[30].size+1`
+- `CommonEvent17/index184`：` if $game_variables[30][i][0]==\`
+- `CommonEvent17/index185`：`     @map_id`
+- `CommonEvent17/index186`：`  @x=$game_variables[30][i][1]`
+- `CommonEvent17/index187`：`  @y=$game_variables[30][i][2]`
+- `CommonEvent17/index188`：`  $game_map.data[@x,@y,2]=0`
+- `CommonEvent17/index189`：` end`
+- `CommonEvent17/index190`：`#p $game_map.data[x,y,2]`
+- `CommonEvent17/index191`：`end`
+- `CommonEvent17/index192`：`#来到破冰镐使用层后消去原来已经消去的冰墙`
+- `CommonEvent17/index193`：`#p $game_variables[31][1][0]`
+- `CommonEvent17/index194`：`for i in 1...$game_variables[31].size+1`
+- `CommonEvent17/index195`：` if $game_variables[31][i][0]==\`
+- `CommonEvent17/index196`：`     @map_id`
+- `CommonEvent17/index197`：`  @x=$game_variables[31][i][1]`
+- `CommonEvent17/index198`：`  @y=$game_variables[31][i][2]`
+- `CommonEvent17/index199`：`  $game_map.data[@x,@y,2]=0`
+- `CommonEvent17/index200`：` end`
+- `CommonEvent17/index201`：`#p $game_map.data[x,y,2]`
+- `CommonEvent17/index202`：`end`
+- `CommonEvent18/index1`：`equ1= $game_actors[\`
+- `CommonEvent18/index2`：`    $game_variables[1]+1].weapon_id`
+- `CommonEvent18/index3`：`equ2=$game_actors[\`
+- `CommonEvent18/index4`：`    $game_variables[1]+1].armor1_id`
+- `CommonEvent18/index5`：`equ3=$game_actors[\`
+- `CommonEvent18/index6`：`    $game_variables[1]+1].armor2_id`
+- `CommonEvent18/index7`：`equ4=$game_actors[\`
+- `CommonEvent18/index8`：`    $game_variables[1]+1].armor3_id`
+- `CommonEvent18/index9`：`equ5=$game_actors[\`
+- `CommonEvent18/index10`：`    $game_variables[1]+1].armor4_id`
+- `CommonEvent18/index11`：`#将当前角色的装备记录下来`
+- `CommonEvent18/index12`：`$game_actors[\`
+- `CommonEvent18/index13`：`    $game_variables[1]+1].weapon_id=0`
+- `CommonEvent18/index14`：`$game_actors[\`
+- `CommonEvent18/index15`：`    $game_variables[1]+1].armor1_id=0`
+- `CommonEvent18/index16`：`$game_actors[\`
+- `CommonEvent18/index17`：`    $game_variables[1]+1].armor2_id=0`
+- `CommonEvent18/index18`：`$game_actors[\`
+- `CommonEvent18/index19`：`    $game_variables[1]+1].armor3_id=0`
+- `CommonEvent18/index20`：`$game_actors[\`
+- `CommonEvent18/index21`：`    $game_variables[1]+1].armor4_id=0`
+- `CommonEvent18/index22`：`#卸下当前勇士的装备`
+- `CommonEvent18/index23`：`$game_actors[$game_variables[1]+1].str=\`
+- `CommonEvent18/index24`：`  $game_variables[74][$game_variables[1]][7]`
+- `CommonEvent18/index25`：``
+- `CommonEvent18/index26`：`$game_actors[$game_variables[1]+1].dex=\`
+- `CommonEvent18/index27`：`  $game_variables[74][$game_variables[1]][8]`
+- `CommonEvent18/index28`：`#恢复当前勇士衰弱前的攻防`
+- `CommonEvent18/index29`：`$game_variables[74][$game_variables[1]][1]=0`
+- `CommonEvent18/index30`：`#去掉当前勇士的衰弱标志`
+- `CommonEvent18/index31`：`$game_actors[$game_variables[1]+1]\`
+- `CommonEvent18/index32`：`    .weapon_id=equ1`
+- `CommonEvent18/index33`：`$game_actors[$game_variables[1]+1]\`
+- `CommonEvent18/index34`：`    .armor1_id=equ2`
+- `CommonEvent18/index35`：`$game_actors[$game_variables[1]+1]\`
+- `CommonEvent18/index36`：`    .armor2_id=equ3`
+- `CommonEvent18/index37`：`$game_actors[$game_variables[1]+1]\`
+- `CommonEvent18/index38`：`    .armor3_id=equ4`
+- `CommonEvent18/index39`：`$game_actors[$game_variables[1]+1]\`
+- `CommonEvent18/index40`：`    .armor4_id=equ5`
+- `CommonEvent18/index41`：`#恢复当前勇士的装备`
+- `CommonEvent18/index45`：`equ1= $game_actors[\`
+- `CommonEvent18/index46`：`    $game_variables[1]+1].weapon_id`
+- `CommonEvent18/index47`：`equ2=$game_actors[\`
+- `CommonEvent18/index48`：`    $game_variables[1]+1].armor1_id`
+- `CommonEvent18/index49`：`equ3=$game_actors[\`
+- `CommonEvent18/index50`：`    $game_variables[1]+1].armor2_id`
+- `CommonEvent18/index51`：`equ4=$game_actors[\`
+- `CommonEvent18/index52`：`    $game_variables[1]+1].armor3_id`
+- `CommonEvent18/index53`：`equ5=$game_actors[\`
+- `CommonEvent18/index54`：`    $game_variables[1]+1].armor4_id`
+- `CommonEvent18/index55`：`#将当前角色的装备记录下来`
+- `CommonEvent18/index56`：`$game_actors[\`
+- `CommonEvent18/index57`：`    $game_variables[1]+1].weapon_id=0`
+- `CommonEvent18/index58`：`$game_actors[\`
+- `CommonEvent18/index59`：`    $game_variables[1]+1].armor1_id=0`
+- `CommonEvent18/index60`：`$game_actors[\`
+- `CommonEvent18/index61`：`    $game_variables[1]+1].armor2_id=0`
+- `CommonEvent18/index62`：`$game_actors[\`
+- `CommonEvent18/index63`：`    $game_variables[1]+1].armor3_id=0`
+- `CommonEvent18/index64`：`$game_actors[\`
+- `CommonEvent18/index65`：`    $game_variables[1]+1].armor4_id=0`
+- `CommonEvent18/index66`：`#卸下当前勇士的装备`
+- `CommonEvent18/index67`：`$game_variables[26]=\`
+- `CommonEvent18/index68`：`    $game_actors[$game_variables[1]+1].str`
+- `CommonEvent18/index69`：``
+- `CommonEvent18/index70`：`$game_variables[27]=\`
+- `CommonEvent18/index71`：`    $game_actors[$game_variables[1]+1].dex`
+- `CommonEvent18/index72`：`#记录当前勇士的攻防值`
+- `CommonEvent18/index73`：`$game_variables[74][$game_variables[1]]\`
+- `CommonEvent18/index74`：`    [7]=$game_variables[26]`
+- `CommonEvent18/index75`：`$game_variables[74][$game_variables[1]]\`
+- `CommonEvent18/index76`：`    [8]=$game_variables[27]`
+- `CommonEvent18/index77`：`($game_actors[$game_variables[\`
+- `CommonEvent18/index78`：` 1]+1].str*=$game_variables[52]).to_i`
+- `CommonEvent18/index79`：``
+- `CommonEvent18/index80`：``
+- `CommonEvent18/index81`：`($game_actors[$game_variables[\`
+- `CommonEvent18/index82`：` 1]+1].dex*=$game_variables[52]).to_i`
+- `CommonEvent18/index83`：`#将当前勇士的攻防值乘以衰弱系数`
+- `CommonEvent18/index84`：`$game_variables[74][$game_variables[1]][1]=1`
+- `CommonEvent18/index85`：`#打开当前勇士衰弱的标志`
+- `CommonEvent18/index86`：`$game_actors[$game_variables[1]+1]\`
+- `CommonEvent18/index87`：`    .weapon_id=equ1`
+- `CommonEvent18/index88`：`$game_actors[$game_variables[1]+1]\`
+- `CommonEvent18/index89`：`    .armor1_id=equ2`
+- `CommonEvent18/index90`：`$game_actors[$game_variables[1]+1]\`
+- `CommonEvent18/index91`：`    .armor2_id=equ3`
+- `CommonEvent18/index92`：`$game_actors[$game_variables[1]+1]\`
+- `CommonEvent18/index93`：`    .armor3_id=equ4`
+- `CommonEvent18/index94`：`$game_actors[$game_variables[1]+1]\`
+- `CommonEvent18/index95`：`    .armor4_id=equ5`
+- `CommonEvent18/index96`：`#恢复当前勇士的装备`
+- `CommonEvent24/index1`：`@a=$game_map.events[@event_id]\`
+- `CommonEvent24/index2`：`.event.name[0,9]`
+- `CommonEvent25/index0`：`x=$game_map.events[@event_id].x`
+- `CommonEvent25/index1`：`y=$game_map.events[@event_id].y`
+- `CommonEvent25/index2`：`d=$game_player.direction`
+- `CommonEvent25/index3`：`if !$game_map.passable?(x,y, 10-d)`
+- `CommonEvent25/index4`：`command_end`
+- `CommonEvent25/index5`：`end`
+- `CommonEvent25/index6`：`x = $game_map.x_with_direction(x, 10-d)`
+- `CommonEvent25/index7`：`y = $game_map.y_with_direction(y, 10-d)`
+- `CommonEvent25/index8`：`if !$game_map.passable?(x,y, d)`
+- `CommonEvent25/index9`：`command_end`
+- `CommonEvent25/index10`：`end`
+- `CommonEvent25/index12`：`get_achievement(101) #一滴不漏`
+- `CommonEvent25/index13`：`a=$game_map.events[@event_id]\`
+- `CommonEvent25/index14`：`.event.name.split(":")[1].to_i`
+- `CommonEvent25/index15`：`id=$game_variables[1]+1`
+- `CommonEvent25/index16`：`sa=$game_actors[id].maxhp`
+- `CommonEvent25/index17`：`$game_actors[id].maxhp+=a`
+- `CommonEvent25/index18`：`sa=$game_actors[id].maxhp-sa`
+- `CommonEvent25/index19`：`$game_actors[id].hp+=sa`
+- `CommonEvent25/index20`：`hp=$game_actors[id].hp`
+- `CommonEvent25/index21`：`mhp=$game_actors[id].maxhp`
+- `CommonEvent25/index22`：`a=hp.to_f/mhp`
+- `CommonEvent25/index23`：`$game_actors[id].hprate=a`
+- `CommonEvent26/index0`：`a=$game_actors[$game_variables[1]+1].level`
+- `CommonEvent26/index1`：`$game_actors[$game_variables[1]+1]\`
+- `CommonEvent26/index2`：`.exp-=$expmax[a]`
+- `CommonEvent26/index3`：`$game_actors[$game_variables[1]+1].level+=1`
+- `CommonEvent26/index4`：`a=$game_actors[$game_variables[1]+1].level`
+- `CommonEvent26/index5`：`$game_variables[12]=$lvstr[a]`
+- `CommonEvent26/index7`：`$game_actors[$game_variables[1]+1].level+=1`
+- `CommonEvent26/index8`：`a=$game_actors[$game_variables[1]+1].level`
+- `CommonEvent26/index9`：`$game_variables[12]=$lvstr[a]`
+- `CommonEvent26/index13`：`$game_actors[$game_variables[1]+1].level+=1`
+- `CommonEvent26/index14`：`a=$game_actors[$game_variables[1]+1].level`
+- `CommonEvent26/index15`：`$game_variables[12]=$lvstr[a]`
+- `CommonEvent26/index20`：`$game_actors[$game_variables[1]+1].level-=1`
+- `CommonEvent26/index28`：`get_achievement(24)`
+- `CommonEvent26/index44`：`mhp=$game_actors[$game_variables[1]+1].maxhp`
+- `CommonEvent26/index45`：`hprate=$game_actors[$game_variables[1]+1]\`
+- `CommonEvent26/index46`：`.hprate`
+- `CommonEvent26/index47`：`$game_actors[$game_variables[1]+1]\`
+- `CommonEvent26/index48`：`.hp=(mhp*hprate).to_i`
+- `CommonEvent26/index49`：`msp=$game_actors[$game_variables[1]+1].maxsp`
+- `CommonEvent26/index50`：`if msp>0`
+- `CommonEvent26/index51`：`sprate=$game_actors[$game_variables[1]+1]\`
+- `CommonEvent26/index52`：`.sprate`
+- `CommonEvent26/index53`：`$game_actors[$game_variables[1]+1]\`
+- `CommonEvent26/index54`：`.sp=(msp*sprate).to_i`
+- `CommonEvent26/index55`：`end`
+- `CommonEvent26/index56`：`$mapdamage_obj.refresh`
+- `CommonEvent26/index62`：`$game_actors[$game_variables[1]+1].level+=2`
+- `CommonEvent26/index71`：`$scene = Scene_Genius.new`
+- `CommonEvent26/index98`：`$game_actors[1].str+=50000`
+- `CommonEvent26/index99`：`$game_actors[1].dex+=50000`
+- `CommonEvent26/index100`：`$game_actors[1].maxhp+=1000000`
+- `CommonEvent26/index105`：`$game_variables[143]-=0.15`
+- `CommonEvent26/index110`：`$game_variables[143]-=0.06`
+- `CommonEvent26/index115`：`for i in 0...$game_actors[$game_variables\`
+- `CommonEvent26/index116`：`[1]+1].skills.size`
+- `CommonEvent26/index117`：`k=$game_actors[$game_variables\`
+- `CommonEvent26/index118`：`[1]+1].skills[i]`
+- `CommonEvent26/index119`：`if $data_skills[k].name[0,12]=="魂之挽歌"`
+- `CommonEvent26/index120`：`$game_variables[180][i]=\`
+- `CommonEvent26/index121`：`"500-3-2000000-5-200-2"`
+- `CommonEvent26/index122`：`end`
+- `CommonEvent26/index123`：`end`
+- `CommonEvent26/index140`：`$game_variables[12]=$game_variables[261]\`
+- `CommonEvent26/index141`：`*200`
+- `CommonEvent26/index146`：`$game_actors[1].maxhp+=$game_variables[12]`
+- `CommonEvent26/index147`：`$game_actors[1].hp+=$game_variables[12]`
+- `CommonEvent26/index148`：`$game_actors[1].hprate=$game_actors\`
+- `CommonEvent26/index149`：`[1].hp.to_f/$game_actors[1].maxhp`
+- `CommonEvent26/index150`：`$game_actors[1].str+=$game_variables[261]`
+- `CommonEvent26/index151`：`$game_actors[1].dex+=$game_variables[261]`
+- `CommonEvent26/index156`：`$game_variables[12]=$game_variables[261]\`
+- `CommonEvent26/index157`：`*200`
+- `CommonEvent26/index162`：`$game_actors[1].maxhp+=$game_variables[12]`
+- `CommonEvent26/index163`：`$game_actors[1].hp+=$game_variables[12]`
+- `CommonEvent26/index164`：`$game_actors[1].hprate=$game_actors\`
+- `CommonEvent26/index165`：`[1].hp.to_f/$game_actors[1].maxhp`
+- `CommonEvent26/index166`：`$game_actors[1].str+=$game_variables[261]`
+- `CommonEvent26/index167`：`$game_actors[1].dex+=$game_variables[261]`
+- `CommonEvent26/index237`：`for i in 0...$game_actors[$game_variables\`
+- `CommonEvent26/index238`：`[1]+1].skills.size`
+- `CommonEvent26/index239`：`k=$game_actors[$game_variables\`
+- `CommonEvent26/index240`：`[1]+1].skills[i]`
+- `CommonEvent26/index241`：`if $data_skills[k].name[0,12]=="灵魂支配"`
+- `CommonEvent26/index242`：`a=$game_variables[180][i].split("-")`
+- `CommonEvent26/index243`：`a[0]=(a[0].to_i).to_s`
+- `CommonEvent26/index244`：`a[1]=(a[1].to_i+4).to_s`
+- `CommonEvent26/index245`：`a[2]=(a[2].to_i+200).to_s`
+- `CommonEvent26/index246`：`$game_variables[180][i]=\`
+- `CommonEvent26/index247`：`a[0]+"-"+a[1]+"-"+a[2]`
+- `CommonEvent26/index248`：`end;end`
+- `CommonEvent26/index249`：`for i in 0...$game_actors[$game_variables\`
+- `CommonEvent26/index250`：`[1]+1].skills.size`
+- `CommonEvent26/index251`：`k=$game_actors[$game_variables\`
+- `CommonEvent26/index252`：`[1]+1].skills[i]`
+- `CommonEvent26/index253`：`if $data_skills[k].name[0,12]=="毁灭阴影"`
+- `CommonEvent26/index254`：`$game_actors[$game_variables\`
+- `CommonEvent26/index255`：`[1]+1].skills[i]=73`
+- `CommonEvent26/index256`：`a=$game_variables[180][i].split("-")`
+- `CommonEvent26/index257`：`a[0]=(a[0].to_i+1500).to_s`
+- `CommonEvent26/index258`：`$game_variables[180][i]=\`
+- `CommonEvent26/index259`：`a[0]+"-"+a[1]+"-"+a[2]+"-"+a[3]`
+- `CommonEvent26/index260`：`end;end`
+- `CommonEvent26/index276`：`for i in 0...$game_actors[$game_variables\`
+- `CommonEvent26/index277`：`[1]+1].skills.size`
+- `CommonEvent26/index278`：`k=$game_actors[$game_variables\`
+- `CommonEvent26/index279`：`[1]+1].skills[i]`
+- `CommonEvent26/index280`：`if $data_skills[k].name[0,12]=="灵魂支配"`
+- `CommonEvent26/index281`：`a=$game_variables[180][i].split("-")`
+- `CommonEvent26/index282`：`a[0]=(a[0].to_i+100).to_s`
+- `CommonEvent26/index283`：`a[1]=(a[1].to_i+5).to_s`
+- `CommonEvent26/index284`：`a[2]=(a[2].to_i+120).to_s`
+- `CommonEvent26/index285`：`$game_variables[180][i]=\`
+- `CommonEvent26/index286`：`a[0]+"-"+a[1]+"-"+a[2]`
+- `CommonEvent26/index287`：`end;end`
+- `CommonEvent26/index288`：`for i in 0...$game_actors[$game_variables\`
+- `CommonEvent26/index289`：`[1]+1].skills.size`
+- `CommonEvent26/index290`：`k=$game_actors[$game_variables\`
+- `CommonEvent26/index291`：`[1]+1].skills[i]`
+- `CommonEvent26/index292`：`if $data_skills[k].name[0,12]=="毁灭阴影"`
+- `CommonEvent26/index293`：`$game_actors[$game_variables\`
+- `CommonEvent26/index294`：`[1]+1].skills[i]=73`
+- `CommonEvent26/index295`：`a=$game_variables[180][i].split("-")`
+- `CommonEvent26/index296`：`a[0]=(a[0].to_i+2600).to_s`
+- `CommonEvent26/index297`：`$game_variables[180][i]=\`
+- `CommonEvent26/index298`：`a[0]+"-"+a[1]+"-"+a[2]+"-"+a[3]`
+- `CommonEvent26/index299`：`end;end`
+- `CommonEvent26/index311`：`for i in 0...$game_actors[$game_variables\`
+- `CommonEvent26/index312`：`[1]+1].skills.size`
+- `CommonEvent26/index313`：`k=$game_actors[$game_variables\`
+- `CommonEvent26/index314`：`[1]+1].skills[i]`
+- `CommonEvent26/index315`：`if $data_skills[k].name[0,12]=="灵魂支配"`
+- `CommonEvent26/index316`：`a=$game_variables[180][i].split("-")`
+- `CommonEvent26/index317`：`a[0]=(a[0].to_i+0).to_s`
+- `CommonEvent26/index318`：`a[1]=(a[1].to_i+6).to_s`
+- `CommonEvent26/index319`：`a[2]=(a[2].to_i+60).to_s`
+- `CommonEvent26/index320`：`$game_variables[180][i]=\`
+- `CommonEvent26/index321`：`a[0]+"-"+a[1]+"-"+a[2]`
+- `CommonEvent26/index322`：`end;end`
+- `CommonEvent26/index336`：`for i in 0...$game_actors[$game_variables\`
+- `CommonEvent26/index337`：`[1]+1].skills.size`
+- `CommonEvent26/index338`：`k=$game_actors[$game_variables\`
+- `CommonEvent26/index339`：`[1]+1].skills[i]`
+- `CommonEvent26/index340`：`if $data_skills[k].name[0,12]=="灵魂支配"`
+- `CommonEvent26/index341`：`a=$game_variables[180][i].split("-")`
+- `CommonEvent26/index342`：`a[0]=(a[0].to_i+0).to_s`
+- `CommonEvent26/index343`：`a[1]=(a[1].to_i+2).to_s`
+- `CommonEvent26/index344`：`a[2]=(a[2].to_i+20).to_s`
+- `CommonEvent26/index345`：`$game_variables[180][i]=\`
+- `CommonEvent26/index346`：`a[0]+"-"+a[1]+"-"+a[2]`
+- `CommonEvent26/index347`：`end;end`
+- `CommonEvent26/index348`：`for i in 0...$game_actors[$game_variables\`
+- `CommonEvent26/index349`：`[1]+1].skills.size`
+- `CommonEvent26/index350`：`k=$game_actors[$game_variables\`
+- `CommonEvent26/index351`：`[1]+1].skills[i]`
+- `CommonEvent26/index352`：`if $data_skills[k].name[0,12]=="毁灭阴影"`
+- `CommonEvent26/index353`：`$game_actors[$game_variables\`
+- `CommonEvent26/index354`：`[1]+1].skills[i]=73`
+- `CommonEvent26/index355`：`a=$game_variables[180][i].split("-")`
+- `CommonEvent26/index356`：`a[0]=(a[0].to_i+800).to_s`
+- `CommonEvent26/index357`：`$game_variables[180][i]=\`
+- `CommonEvent26/index358`：`a[0]+"-"+a[1]+"-"+a[2]+"-"+a[3]`
+- `CommonEvent26/index359`：`end;end`
+- `CommonEvent26/index390`：`hprate=$game_actors[$game_variables[1]+1]\`
+- `CommonEvent26/index391`：`.hprate=1`
+- `CommonEvent26/index396`：`$game_variables[155]+=10`
+- `CommonEvent26/index397`：`$game_variables[143]+=0.05`
+- `CommonEvent26/index398`：`for i in 0...$game_actors[$game_variables\`
+- `CommonEvent26/index399`：`[1]+1].skills.size`
+- `CommonEvent26/index400`：`k=$game_actors[$game_variables\`
+- `CommonEvent26/index401`：`[1]+1].skills[i]`
+- `CommonEvent26/index402`：`if $data_skills[k].name[0,12]=="灵魂支配"`
+- `CommonEvent26/index403`：`$game_actors[$game_variables\`
+- `CommonEvent26/index404`：`[1]+1].skills[i]=74`
+- `CommonEvent26/index405`：`a=$game_variables[180][i].split("-")`
+- `CommonEvent26/index406`：`a[0]=(a[0].to_i+30).to_s`
+- `CommonEvent26/index407`：`a[1]=(a[1].to_i+2).to_s`
+- `CommonEvent26/index408`：`$game_variables[180][i]=a[0]+"-"+a[1]+"-100"`
+- `CommonEvent26/index409`：`end;end`
+- `CommonEvent26/index412`：`for i in 0...$game_actors[$game_variables\`
+- `CommonEvent26/index413`：`[1]+1].skills.size`
+- `CommonEvent26/index414`：`k=$game_actors[$game_variables\`
+- `CommonEvent26/index415`：`[1]+1].skills[i]`
+- `CommonEvent26/index416`：`if $data_skills[k].name[0,12]=="毁灭阴影"`
+- `CommonEvent26/index417`：`$game_actors[$game_variables\`
+- `CommonEvent26/index418`：`[1]+1].skills[i]=73`
+- `CommonEvent26/index419`：`a=$game_variables[180][i].split("-")`
+- `CommonEvent26/index420`：`a[0]=(a[0].to_i+300).to_s`
+- `CommonEvent26/index421`：`$game_variables[180][i]=\`
+- `CommonEvent26/index422`：`a[0]+"-1-"+a[1]+"-"+(a[2].to_i-1).to_s`
+- `CommonEvent26/index423`：`end;end`
+- `CommonEvent26/index424`：`for i in $game_variables[182]`
+- `CommonEvent26/index425`：`  for j in 0...i.size`
+- `CommonEvent26/index426`：`    i[j]=73 if i[j]==51`
+- `CommonEvent26/index427`：`  end`
+- `CommonEvent26/index428`：`end`
+- `CommonEvent26/index429`：`for i in 0...$game_variables[183].size`
+- `CommonEvent26/index430`：`if $game_variables[183][i]==51`
+- `CommonEvent26/index431`：`$game_variables[183][i]=73`
+- `CommonEvent26/index432`：`end`
+- `CommonEvent26/index433`：`end`
+- `CommonEvent26/index434`：`get_achievement(10)`
+- `CommonEvent26/index448`：`$game_actors[$game_variables[1]+1].str+=60`
+- `CommonEvent26/index449`：`$game_actors[$game_variables[1]+1].dex+=60`
+- `CommonEvent26/index450`：`$game_actors[$game_variables[1]+1]\`
+- `CommonEvent26/index451`：`.maxhp+=6000`
+- `CommonEvent26/index452`：`$game_actors[$game_variables[1]+1].maxsp+=60`
+- `CommonEvent26/index453`：`for i in 0...$game_actors[$game_variables\`
+- `CommonEvent26/index454`：`[1]+1].skills.size`
+- `CommonEvent26/index455`：`k=$game_actors[$game_variables\`
+- `CommonEvent26/index456`：`[1]+1].skills[i]`
+- `CommonEvent26/index457`：`if $data_skills[k].name[0,12]=="灵魂支配"`
+- `CommonEvent26/index458`：`$game_variables[180][i]="120-5"`
+- `CommonEvent26/index459`：`end`
+- `CommonEvent26/index460`：`end`
+- `CommonEvent26/index462`：`for i in 0...$game_actors[$game_variables\`
+- `CommonEvent26/index463`：`[1]+1].skills.size`
+- `CommonEvent26/index464`：`k=$game_actors[$game_variables\`
+- `CommonEvent26/index465`：`[1]+1].skills[i]`
+- `CommonEvent26/index466`：`if $data_skills[k].name[0,12]=="毁灭阴影"`
+- `CommonEvent26/index467`：`a=$game_variables[180][i].split("-")`
+- `CommonEvent26/index468`：`a[0]=(a[0].to_i+300).to_s`
+- `CommonEvent26/index469`：`$game_variables[180][i]=\`
+- `CommonEvent26/index470`：`a[0]+"-"+a[1]+"-"+a[2]`
+- `CommonEvent26/index471`：`end`
+- `CommonEvent26/index472`：`end`
+- `CommonEvent26/index487`：`$game_actors[$game_variables[1]+1].str+=50`
+- `CommonEvent26/index488`：`$game_actors[$game_variables[1]+1].dex+=50`
+- `CommonEvent26/index489`：`$game_actors[$game_variables[1]+1]\`
+- `CommonEvent26/index490`：`.maxhp+=5000`
+- `CommonEvent26/index491`：`$game_actors[$game_variables[1]+1].maxsp+=60`
+- `CommonEvent26/index492`：`for i in 0...$game_actors[$game_variables\`
+- `CommonEvent26/index493`：`[1]+1].skills.size`
+- `CommonEvent26/index494`：`k=$game_actors[$game_variables\`
+- `CommonEvent26/index495`：`[1]+1].skills[i]`
+- `CommonEvent26/index496`：`if $data_skills[k].name[0,12]=="毁灭阴影"`
+- `CommonEvent26/index497`：`a=$game_variables[180][i].split("-")`
+- `CommonEvent26/index498`：`a[0]=(a[0].to_i+200).to_s`
+- `CommonEvent26/index499`：`a[1]=(a[1].to_i-5).to_s`
+- `CommonEvent26/index500`：`$game_variables[180][i]=\`
+- `CommonEvent26/index501`：`a[0]+"-"+a[1]+"-"+a[2]`
+- `CommonEvent26/index502`：`end`
+- `CommonEvent26/index503`：`end`
+- `CommonEvent26/index509`：`$game_actors[$game_variables[1]+1].str+=1`
+- `CommonEvent26/index510`：`$game_actors[$game_variables[1]+1].dex+=1`
+- `CommonEvent26/index511`：`$game_actors[$game_variables[1]+1].maxhp+=50`
+- `CommonEvent26/index517`：`$game_actors[$game_variables[1]+1].str+=2`
+- `CommonEvent26/index518`：`$game_actors[$game_variables[1]+1].dex+=2`
+- `CommonEvent26/index519`：`$game_actors[$game_variables[1]+1]\`
+- `CommonEvent26/index520`：`.maxhp+=100`
+- `CommonEvent26/index526`：`$game_actors[$game_variables[1]+1].str+=3`
+- `CommonEvent26/index527`：`$game_actors[$game_variables[1]+1].dex+=3`
+- `CommonEvent26/index528`：`$game_actors[$game_variables[1]+1]\`
+- `CommonEvent26/index529`：`.maxhp+=150`
+- `CommonEvent26/index535`：`$game_actors[$game_variables[1]+1].str+=2`
+- `CommonEvent26/index536`：`$game_actors[$game_variables[1]+1].dex+=2`
+- `CommonEvent26/index537`：`$game_actors[$game_variables[1]+1]\`
+- `CommonEvent26/index538`：`.maxhp+=200`
+- `CommonEvent26/index544`：`$game_actors[$game_variables[1]+1].str+=4`
+- `CommonEvent26/index545`：`$game_actors[$game_variables[1]+1].dex+=4`
+- `CommonEvent26/index546`：`$game_actors[$game_variables[1]+1]\`
+- `CommonEvent26/index547`：`.maxhp+=400`
+- `CommonEvent26/index553`：`$game_actors[$game_variables[1]+1].str+=5`
+- `CommonEvent26/index554`：`$game_actors[$game_variables[1]+1].dex+=5`
+- `CommonEvent26/index555`：`$game_actors[$game_variables[1]+1]\`
+- `CommonEvent26/index556`：`.maxhp+=300`
+- `CommonEvent26/index569`：`hprate=$game_actors[$game_variables[1]+1]\`
+- `CommonEvent26/index570`：`.hprate=1`
+- `CommonEvent26/index573`：`$game_actors[$game_variables[1]+1].str+=10`
+- `CommonEvent26/index574`：`$game_actors[$game_variables[1]+1].dex+=10`
+- `CommonEvent26/index575`：`$game_actors[$game_variables[1]+1]\`
+- `CommonEvent26/index576`：`.maxhp+=1000`
+- `CommonEvent26/index577`：`$game_actors[$game_variables[1]+1].maxsp=100`
+- `CommonEvent26/index578`：`$game_actors[$game_variables[1]+1].sp=100`
+- `CommonEvent26/index579`：`$game_actors[$game_variables[1]+1].sprate=1`
+- `CommonEvent26/index583`：`for i in 0...$game_actors[$game_variables\`
+- `CommonEvent26/index584`：`[1]+1].skills.size`
+- `CommonEvent26/index585`：`k=$game_actors[$game_variables\`
+- `CommonEvent26/index586`：`[1]+1].skills[i]`
+- `CommonEvent26/index587`：`if $data_skills[k].name[0,12]=="勇气之霎"`
+- `CommonEvent26/index588`：`$game_variables[180][i]="125"`
+- `CommonEvent26/index589`：`end`
+- `CommonEvent26/index590`：`end`
+- `CommonEvent26/index600`：`$game_actors[$game_variables[1]+1].str+=20`
+- `CommonEvent26/index601`：`$game_actors[$game_variables[1]+1].dex+=20`
+- `CommonEvent26/index602`：`$game_actors[$game_variables[1]+1]\`
+- `CommonEvent26/index603`：`.maxhp+=2000`
+- `CommonEvent26/index604`：`$game_actors[$game_variables[1]+1].maxsp+=20`
+- `CommonEvent26/index616`：`$game_actors[$game_variables[1]+1].str+=30`
+- `CommonEvent26/index617`：`$game_actors[$game_variables[1]+1].dex+=30`
+- `CommonEvent26/index618`：`$game_actors[$game_variables[1]+1]\`
+- `CommonEvent26/index619`：`.maxhp+=2000`
+- `CommonEvent26/index620`：`$game_actors[$game_variables[1]+1].maxsp+=20`
+- `CommonEvent26/index630`：`$game_actors[$game_variables[1]+1].str+=30`
+- `CommonEvent26/index631`：`$game_actors[$game_variables[1]+1].dex+=30`
+- `CommonEvent26/index632`：`$game_actors[$game_variables[1]+1]\`
+- `CommonEvent26/index633`：`.maxhp+=2500`
+- `CommonEvent26/index634`：`$game_actors[$game_variables[1]+1].maxsp+=20`
+- `CommonEvent26/index648`：`$game_actors[$game_variables[1]+1].str+=40`
+- `CommonEvent26/index649`：`$game_actors[$game_variables[1]+1].dex+=40`
+- `CommonEvent26/index650`：`$game_actors[$game_variables[1]+1]\`
+- `CommonEvent26/index651`：`.maxhp+=3000`
+- `CommonEvent26/index652`：`$game_actors[$game_variables[1]+1].maxsp+=20`
+- `CommonEvent26/index653`：`for i in 0...$game_actors[$game_variables\`
+- `CommonEvent26/index654`：`[1]+1].skills.size`
+- `CommonEvent26/index655`：`k=$game_actors[$game_variables\`
+- `CommonEvent26/index656`：`[1]+1].skills[i]`
+- `CommonEvent26/index657`：`if $data_skills[k].name[0,12]=="风暴之锤"`
+- `CommonEvent26/index658`：`$game_variables[180][i]="20-600-3"`
+- `CommonEvent26/index659`：`end`
+- `CommonEvent26/index660`：`end`
+- `CommonEvent26/index663`：`mhp=$game_actors[$game_variables[1]+1].maxhp`
+- `CommonEvent26/index664`：`hprate=$game_actors[$game_variables[1]+1]\`
+- `CommonEvent26/index665`：`.hprate`
+- `CommonEvent26/index666`：`$game_actors[$game_variables[1]+1]\`
+- `CommonEvent26/index667`：`.hp=(mhp*hprate).to_i`
+- `CommonEvent26/index668`：`msp=$game_actors[$game_variables[1]+1].maxsp`
+- `CommonEvent26/index669`：`if msp>0`
+- `CommonEvent26/index670`：`sprate=$game_actors[$game_variables[1]+1]\`
+- `CommonEvent26/index671`：`.sprate`
+- `CommonEvent26/index672`：`$game_actors[$game_variables[1]+1]\`
+- `CommonEvent26/index673`：`.sp=(msp*sprate).to_i`
+- `CommonEvent26/index674`：`end`
+- `CommonEvent26/index675`：`$mapdamage_obj.refresh`
+- `CommonEvent29/index0`：`@mid=$game_variables[4]`
+- `CommonEvent29/index2`：`for i in $game_variables[193]`
+- `CommonEvent29/index3`：`case i[0]`
+- `CommonEvent29/index4`：`when 9`
+- `CommonEvent29/index5`：`$game_map.events.each_value{ |ev2|`
+- `CommonEvent29/index6`：`if ev2.erased?`
+- `CommonEvent29/index7`：`if ev2.name[0,6]=="血瓶" \`
+- `CommonEvent29/index8`：`|| ev2.name[0,6]=="魔法" || ev2.name[\`
+- `CommonEvent29/index9`：`3,6]=="钥匙" || ev2.name[3,6]=="宝石" \`
+- `CommonEvent29/index10`：`|| ev2.name[0,6]=="生命"`
+- `CommonEvent29/index11`：`a=$game_variables[242]`
+- `CommonEvent29/index12`：`next if a.include?(ev2.id)`
+- `CommonEvent29/index13`：`ev2.unerase`
+- `CommonEvent29/index14`：`end`
+- `CommonEvent29/index15`：`end;}`
+- `CommonEvent29/index16`：`end`
+- `CommonEvent29/index17`：`end`
+- `CommonEvent29/index19`：`@ok=false`
+- `CommonEvent29/index20`：`for i in $game_variables[193]`
+- `CommonEvent29/index21`：`case i[0]`
+- `CommonEvent29/index22`：`when 4`
+- `CommonEvent29/index23`：`@ok=true`
+- `CommonEvent29/index24`：`end`
+- `CommonEvent29/index25`：`end`
+- `CommonEvent29/index27`：`x=$game_map.events[@event_id].event.x`
+- `CommonEvent29/index28`：`y=$game_map.events[@event_id].event.y`
+- `CommonEvent29/index29`：`xx=$game_player.x;yy=$game_player.y`
+- `CommonEvent29/index30`：`@nx=xx*2-x;@ny=yy*2-y`
+- `CommonEvent29/index32`：`@iid=$game_map.check_event(@nx,@ny)`
+- `CommonEvent29/index33`：`name=$game_map.events[@iid].event.name`
+- `CommonEvent29/index34`：`if name[0,6]=="怪物"`
+- `CommonEvent29/index35`：`a=name[6,name.length-6].to_i`
+- `CommonEvent29/index36`：`e=Enemy_property.new(a)`
+- `CommonEvent29/index37`：`list=e.got_list`
+- `CommonEvent29/index38`：`mirror=e.got_mirror;q=0`
+- `CommonEvent29/index39`：`for i in list`
+- `CommonEvent29/index40`：`if mirror[q]!=nil`
+- `CommonEvent29/index41`：`q+=1;next`
+- `CommonEvent29/index42`：`end`
+- `CommonEvent29/index43`：`ex=$data_enemies[i].exp`
+- `CommonEvent29/index44`：`gd=$data_enemies[i].gold`
+- `CommonEvent29/index45`：`$game_actors[$game_variables[1]+1].exp+=ex`
+- `CommonEvent29/index46`：`$game_party.gain_gold(gd)`
+- `CommonEvent29/index47`：`q+=1`
+- `CommonEvent29/index48`：`end`
+- `CommonEvent29/index49`：`end`
+- `CommonEvent29/index50`：`if $game_variables[41].include?(@map_id)==\`
+- `CommonEvent29/index51`：`    false`
+- `CommonEvent29/index52`：` $game_variables[41][@map_id]=[]`
+- `CommonEvent29/index53`：`end`
+- `CommonEvent29/index54`：`str="dead";`
+- `CommonEvent29/index55`：`$game_variables[41][@map_id].\`
+- `CommonEvent29/index56`：`    insert 0,[@iid,str]`
+- `CommonEvent29/index57`：`$game_map.events[@iid].name=str`
+- `CommonEvent29/index58`：`#$game_map.events[@iid].erase`
+- `CommonEvent29/index59`：`$game_self_switches\`
+- `CommonEvent29/index60`：`[[$game_map.map_id,@iid,"A"]]=true`
+- `CommonEvent29/index64`：`$game_map.data[@nx,@ny,\`
+- `CommonEvent29/index65`：`      1]=0`
+- `CommonEvent29/index66`：` $game_map.data[@nx,@ny,\`
+- `CommonEvent29/index67`：`      2]=0`
+- `CommonEvent29/index68`：`id=$game_map.map_id`
+- `CommonEvent29/index69`：`if $game_variables[24][id]==nil`
+- `CommonEvent29/index70`：`$game_variables[24][id]=[]`
+- `CommonEvent29/index71`：`end`
+- `CommonEvent29/index72`：`$game_variables[24][id].push(\`
+- `CommonEvent29/index73`：`[@nx,@ny])`
+- `CommonEvent29/index75`：`a=$game_map.events[@event_id]`
+- `CommonEvent29/index76`：`a.newmoveto(@nx,@ny)`
+- `CommonEvent29/index77`：`$movedevents[$game_map.map_id][@event_id]\`
+- `CommonEvent29/index78`：`=$game_map.he_at(@event_id)`
+- `CommonEvent29/index79`：``
+- `CommonEvent29/index80`：`str="沟壑";`
+- `CommonEvent29/index81`：`for i in $game_variables[41][@map_id]`
+- `CommonEvent29/index82`：`i[1]=str if i[0]==@event_id`
+- `CommonEvent29/index83`：`end`
+- `CommonEvent29/index84`：`$game_map.events[@event_id].name=str`
+- `CommonEvent29/index95`：`@check=false`
+- `CommonEvent29/index96`：`for i in $game_variables[193]`
+- `CommonEvent29/index97`：`case i[0]`
+- `CommonEvent29/index98`：`when 3`
+- `CommonEvent29/index99`：`@b=i[1]`
+- `CommonEvent29/index100`：`@check=true`
+- `CommonEvent29/index101`：`end`
+- `CommonEvent29/index102`：`end`
+- `CommonEvent29/index104`：`a=$game_variables[213]`
+- `CommonEvent29/index105`：`b=a[0]-@b-1`
+- `CommonEvent29/index106`：`b+=20 if b<1`
+- `CommonEvent29/index107`：`a[0]=b+1`
+- `CommonEvent29/index108`：`a[0]-=20 if a[0]>=21`
+- `CommonEvent29/index109`：`$game_variables[168]=a[b][0]`
+- `CommonEvent29/index110`：`$game_variables[169]=a[b][1]`
+- `CommonEvent29/index111`：`$game_variables[170]=a[b][2]`
+- `CommonEvent29/index112`：`$game_variables[171]=a[b][3]`
+- `CommonEvent29/index113`：`i=29`
+- `CommonEvent29/index114`：`$game_player.animation_id=i`
+- `CommonEvent29/index115`：`@wait_count=$data_animations[i].frame_max+5`
+- `CommonEvent29/index117`：`i=30`
+- `CommonEvent29/index118`：`$game_player.animation_id=i`
+- `CommonEvent29/index119`：`@wait_count=$data_animations[i].frame_max`
+- `CommonEvent29/index125`：`@ok=false`
+- `CommonEvent29/index126`：`for i in $game_variables[193]`
+- `CommonEvent29/index127`：`case i[0]`
+- `CommonEvent29/index128`：`when 4`
+- `CommonEvent29/index129`：`@ok=true`
+- `CommonEvent29/index130`：`end`
+- `CommonEvent29/index131`：`end`
+- `CommonEvent29/index133`：`x=$game_map.events[@event_id].event.x`
+- `CommonEvent29/index134`：`y=$game_map.events[@event_id].event.y`
+- `CommonEvent29/index135`：`xx=$game_player.x;yy=$game_player.y`
+- `CommonEvent29/index136`：`@nx=xx*2-x;@ny=yy*2-y`
+- `CommonEvent29/index138`：`@iid=$game_map.check_event(@nx,@ny)`
+- `CommonEvent29/index139`：`name=$game_map.events[@iid].event.name`
+- `CommonEvent29/index140`：`if name[0,6]=="怪物"`
+- `CommonEvent29/index141`：`a=name[6,name.length-6].to_i`
+- `CommonEvent29/index142`：`e=Enemy_property.new(a)`
+- `CommonEvent29/index143`：`list=e.got_list`
+- `CommonEvent29/index144`：`mirror=e.got_mirror;q=0`
+- `CommonEvent29/index145`：`for i in list`
+- `CommonEvent29/index146`：`if mirror[q]!=nil`
+- `CommonEvent29/index147`：`q+=1;next`
+- `CommonEvent29/index148`：`end`
+- `CommonEvent29/index149`：`ex=$data_enemies[i].exp`
+- `CommonEvent29/index150`：`gd=$data_enemies[i].gold`
+- `CommonEvent29/index151`：`$game_actors[$game_variables[1]+1].exp+=ex`
+- `CommonEvent29/index152`：`$game_party.gain_gold(gd)`
+- `CommonEvent29/index153`：`q+=1`
+- `CommonEvent29/index154`：`end`
+- `CommonEvent29/index155`：`if $game_switches[163]`
+- `CommonEvent29/index156`：`l=list.size`
+- `CommonEvent29/index157`：`for i in 0...l`
+- `CommonEvent29/index158`：`if mirror[i]==nil`
+- `CommonEvent29/index159`：`$game_variables[233]+=$data_enemies[\`
+- `CommonEvent29/index160`：`list[i]].maxsp`
+- `CommonEvent29/index161`：`end`
+- `CommonEvent29/index162`：`end`
+- `CommonEvent29/index163`：`end`
+- `CommonEvent29/index164`：``
+- `CommonEvent29/index165`：``
+- `CommonEvent29/index166`：`end`
+- `CommonEvent29/index167`：`if $game_variables[41].include?(@map_id)==\`
+- `CommonEvent29/index168`：`    false`
+- `CommonEvent29/index169`：` $game_variables[41][@map_id]=[]`
+- `CommonEvent29/index170`：`end`
+- `CommonEvent29/index171`：`str="dead";`
+- `CommonEvent29/index172`：`$game_variables[41][@map_id].\`
+- `CommonEvent29/index173`：`    insert 0,[@iid,str]`
+- `CommonEvent29/index174`：`$game_map.events[@iid].name=str`
+- `CommonEvent29/index175`：`#$game_map.events[@iid].erase`
+- `CommonEvent29/index176`：`$game_self_switches\`
+- `CommonEvent29/index177`：`[[$game_map.map_id,@iid,"A"]]=true`
+- `CommonEvent29/index181`：`$game_map.data[@nx,@ny,\`
+- `CommonEvent29/index182`：`      1]=0`
+- `CommonEvent29/index183`：` $game_map.data[@nx,@ny,\`
+- `CommonEvent29/index184`：`      2]=0`
+- `CommonEvent29/index185`：`  i= $game_variables[24].size+1`
+- `CommonEvent29/index186`：`  $game_variables[24][i]\`
+- `CommonEvent29/index187`：`=[$game_map.map_id,@nx,@ny]`
+- `CommonEvent29/index189`：`a=$game_map.events[@event_id]`
+- `CommonEvent29/index190`：`a.newmoveto(@nx,@ny)`
+- `CommonEvent29/index191`：`$movedevents[$game_map.map_id][@event_id]\`
+- `CommonEvent29/index192`：`=$game_map.he_at(@event_id)`
+- `CommonEvent29/index193`：``
+- `CommonEvent29/index194`：`str="路障";`
+- `CommonEvent29/index195`：`for i in $game_variables[41][@map_id]`
+- `CommonEvent29/index196`：`i[1]=str if i[0]==@event_id`
+- `CommonEvent29/index197`：`end`
+- `CommonEvent29/index198`：`$game_map.events[@event_id].name=str`
+- `CommonEvent30/index0`：`@mid=$game_variables[184]`
+- `CommonEvent30/index1`：`@j=0`
+- `CommonEvent30/index10`：`i=15`
+- `CommonEvent30/index11`：`if $game_variables[181][i]==nil`
+- `CommonEvent30/index12`：`$game_variables[181][i]=0`
+- `CommonEvent30/index13`：`end`
+- `CommonEvent30/index14`：`if $game_variables[181][i]<20`
+- `CommonEvent30/index15`：`$game_variables[181][i]+=1`
+- `CommonEvent30/index16`：`end`
+- `CommonEvent30/index21`：`@j+=1`
+- `CommonEvent30/index29`：`a=$game_actors[$game_variables\`
+- `CommonEvent30/index30`：`[1]+1].soul_max`
+- `CommonEvent30/index31`：`@j=0`
+- `CommonEvent30/index32`：`$game_variables[197]=[$game_variables\`
+- `CommonEvent30/index33`：`[197]+1,a].min`
+- `CommonEvent30/index34`：`for i in @mid`
+- `CommonEvent30/index35`：`a=0`
+- `CommonEvent30/index36`：`case $data_enemies[i].dex`
+- `CommonEvent30/index37`：`when 997`
+- `CommonEvent30/index38`：`a=1`
+- `CommonEvent30/index39`：`when 998`
+- `CommonEvent30/index40`：`a=3`
+- `CommonEvent30/index41`：`when 999`
+- `CommonEvent30/index42`：`a=5`
+- `CommonEvent30/index43`：`end`
+- `CommonEvent30/index44`：`if a>0 && $game_variables[224][@j]==nil`
+- `CommonEvent30/index45`：`i=49`
+- `CommonEvent30/index46`：`if $game_variables[181][i]==nil`
+- `CommonEvent30/index47`：`$game_variables[181][i]=0`
+- `CommonEvent30/index48`：`end`
+- `CommonEvent30/index49`：`$game_variables[181][i]=\`
+- `CommonEvent30/index50`：`[$game_variables[181][i]+a,16].min`
+- `CommonEvent30/index51`：`end`
+- `CommonEvent30/index52`：``
+- `CommonEvent30/index53`：`@j+=1`
+- `CommonEvent30/index54`：``
+- `CommonEvent30/index55`：`end`
+- `CommonEvent30/index59`：`a=$game_actors[$game_variables\`
+- `CommonEvent30/index60`：`[1]+1].soul_max`
+- `CommonEvent30/index61`：`$game_variables[197]=[$game_variables\`
+- `CommonEvent30/index62`：`[197]+2,a].min`
+- `CommonEvent30/index66`：`i=122;j=-1`
+- `CommonEvent30/index67`：`for q in $game_variables[184]`
+- `CommonEvent30/index68`：`j+=1`
+- `CommonEvent30/index69`：`next if $game_variables[224][j]!=nil`
+- `CommonEvent30/index70`：`if $data_enemies[q].str==30 || \`
+- `CommonEvent30/index71`：`$data_enemies[q].dex>=1001`
+- `CommonEvent30/index72`：`if $game_variables[181][i]==nil`
+- `CommonEvent30/index73`：`$game_variables[181][i]=0`
+- `CommonEvent30/index74`：`end`
+- `CommonEvent30/index75`：`$game_variables[181][i]=\`
+- `CommonEvent30/index76`：`[$game_variables[181][i]+1,10].min`
+- `CommonEvent30/index77`：`end`
+- `CommonEvent30/index78`：`end`
+- `CommonEvent30/index82`：`NMBattle.battleAfterEvent(@event_id)`
+- `CommonEvent30/index83`：`for i in $game_variables[193]`
+- `CommonEvent30/index84`：`case i[0]`
+- `CommonEvent30/index85`：`when 11 #分则能成`
+- `CommonEvent30/index86`：`@fl=i[1]`
+- `CommonEvent30/index87`：`end`
+- `CommonEvent30/index88`：`end`
+- `CommonEvent30/index90`：`NMBattle.soulTotal`
+- `CommonEvent30/index93`：`l=$game_variables[184].size`
+- `CommonEvent30/index94`：`for i in 0...l`
+- `CommonEvent30/index95`：`if $game_variables[224][i]==nil`
+- `CommonEvent30/index96`：`$game_variables[233]+=$data_enemies[\`
+- `CommonEvent30/index97`：`$game_variables[184][i]].maxsp`
+- `CommonEvent30/index98`：`end`
+- `CommonEvent30/index99`：`end`
+- `CommonEvent30/index104`：`actor=$game_actors[$game_variables[1]+1]`
+- `CommonEvent30/index105`：`actor.update_buff`
+- `CommonEvent30/index107`：`X=$game_map.events[@event_id].x`
+- `CommonEvent30/index108`：`Y=$game_map.events[@event_id].y`
+- `CommonEvent30/index109`：`for i in @fl.split("&")`
+- `CommonEvent30/index110`：`str=i.split("-")`
+- `CommonEvent30/index111`：`d=str[0].to_i`
+- `CommonEvent30/index112`：`id=str[1].to_i`
+- `CommonEvent30/index113`：`case id`
+- `CommonEvent30/index114`：`when 602`
+- `CommonEvent30/index115`：`eid=22`
+- `CommonEvent30/index116`：`when 603`
+- `CommonEvent30/index117`：`eid=23`
+- `CommonEvent30/index118`：`end`
+- `CommonEvent30/index119`：`case d`
+- `CommonEvent30/index120`：`when 2`
+- `CommonEvent30/index121`：`Drop_Item.make_events(133,eid,X,Y-1,true) `
+- `CommonEvent30/index122`：`when 4`
+- `CommonEvent30/index123`：`Drop_Item.make_events(133,eid,X-1,Y,true) `
+- `CommonEvent30/index124`：`when 6`
+- `CommonEvent30/index125`：`Drop_Item.make_events(133,eid,X+1,Y,true) `
+- `CommonEvent30/index126`：`when 8`
+- `CommonEvent30/index127`：`Drop_Item.make_events(133,eid,X,Y+1,true) `
+- `CommonEvent30/index128`：`end`
+- `CommonEvent30/index129`：``
+- `CommonEvent30/index130`：`end`
+- `CommonEvent30/index132`：`$game_variables[171]=$game_player.direction `
+- `CommonEvent30/index137`：`$game_map.events[@event_id].animation_id=73`
+- `CommonEvent33/index0`：`@j=0`
+- `CommonEvent33/index12`：`i=$game_variables[188][@j]`
+- `CommonEvent33/index13`：`$game_map.events[@event_id].animation_id=i`
+- `CommonEvent33/index14`：`@wait_count=$data_animations[i].frame_max+5`
+- `CommonEvent33/index15`：`@j+=1`
+- `CommonEvent45/index31`：`a=$game_variables[24].clone`
+- `CommonEvent45/index32`：`$game_variables[24]={}`
+- `CommonEvent45/index33`：`for j in a`
+- `CommonEvent45/index34`：`i=j[1]`
+- `CommonEvent45/index35`：`if $game_variables[24][i[0]]==nil`
+- `CommonEvent45/index36`：`$game_variables[24][i[0]]=[]`
+- `CommonEvent45/index37`：`end`
+- `CommonEvent45/index38`：`$game_variables[24][i[0]].push([i[1],i[2]])`
+- `CommonEvent45/index39`：`end`
+- `CommonEvent45/index50`：`@level=$game_actors[$game_variables\`
+- `CommonEvent45/index51`：`[1]+1].level`
+- `CommonEvent45/index59`：`@level=$game_actors[$game_variables\`
+- `CommonEvent45/index60`：`[1]+1].level`
+- `CommonEvent45/index72`：`for i in $game_variables[237]`
+- `CommonEvent45/index73`：`if i[0]==104`
+- `CommonEvent45/index74`：`$game_variables[237][0]=\`
+- `CommonEvent45/index75`：`[104,"魔纹-奥术贤者：所有魔法伤害提升\`
+- `CommonEvent45/index76`：`12.5%，额外提升自身5%智力，并减少10%魔法\`
+- `CommonEvent45/index77`：`消耗"]`
+- `CommonEvent45/index78`：`$game_variables[230][0]=\`
+- `CommonEvent45/index79`：`[7,"魔纹-奥术：所有魔法伤害提升12.5%"]`
+- `CommonEvent45/index80`：`$game_variables[230][1]=\`
+- `CommonEvent45/index81`：`[10,"魔纹-智慧：提升自身4%智力"]`
+- `CommonEvent45/index82`：`break`
+- `CommonEvent45/index83`：`end;end`
+- `CommonEvent45/index90`：`@ch=$game_actors[$game_variables[1]+1].level`
+- `CommonEvent45/index93`：`$game_variables[143]-=0.15`
+- `CommonEvent45/index94`：`if $game_variables[143]<0`
+- `CommonEvent45/index95`：`$game_variables[143]=0`
+- `CommonEvent45/index96`：`$game_variables[196][8]-=0.15`
+- `CommonEvent45/index97`：`end`
+- `CommonEvent45/index101`：`$game_variables[143]-=0.06`
+- `CommonEvent45/index102`：`if $game_variables[143]<0`
+- `CommonEvent45/index103`：`$game_variables[143]=0`
+- `CommonEvent45/index104`：`$game_variables[196][8]-=0.06`
+- `CommonEvent45/index105`：`end`
+- `CommonEvent45/index115`：`a=$game_variables[226][17]`
+- `CommonEvent45/index116`：`$game_variables[225]+=a`
+- `CommonEvent45/index117`：`$game_variables[226][17]=0`
+- `CommonEvent45/index121`：`for i in 0...$game_actors[1].skills.size`
+- `CommonEvent45/index122`：`k=$game_actors[1].skills[i]`
+- `CommonEvent45/index123`：`if $data_skills[k].name[0,12]=="魂之挽歌"`
+- `CommonEvent45/index124`：`$game_variables[180][i]=\`
+- `CommonEvent45/index125`：`"500-3-2000000-5-200-2"`
+- `CommonEvent45/index126`：`end`
+- `CommonEvent45/index127`：`end`
+- `CommonEvent45/index133`：`$game_variables[226][14]=7`
+- `CommonEvent45/index134`：`$game_variables[225]+=1`
+- `CommonEvent45/index135`：`@check=true`
+- `CommonEvent45/index139`：`$game_variables[226][15]=5`
+- `CommonEvent45/index140`：`$game_variables[225]+=1`
+- `CommonEvent45/index141`：`@check=true`
+- `CommonEvent45/index145`：`$game_variables[226][16]=5`
+- `CommonEvent45/index146`：`$game_variables[225]+=1`
+- `CommonEvent45/index147`：`@check=true`
+- `CommonEvent45/index180`：`if $game_variables[41].include?(547)`
+- `CommonEvent45/index181`：`a=[2,4,17,31,32,33,34,35]`
+- `CommonEvent45/index182`：`k=0`
+- `CommonEvent45/index183`：`for i in $game_variables[41][547]`
+- `CommonEvent45/index184`：`if a.include?(i[0])`
+- `CommonEvent45/index185`：`k+=1`
+- `CommonEvent45/index186`：`end`
+- `CommonEvent45/index187`：`end`
+- `CommonEvent45/index188`：`$game_variables[233]-=k*100`
+- `CommonEvent45/index189`：`end`
+- `CommonEvent45/index195`：`@checksw=false`
+- `CommonEvent45/index196`：`for i in $game_variables[237]`
+- `CommonEvent45/index197`：`if i[0]==203`
+- `CommonEvent45/index198`：`@checksw=true`
+- `CommonEvent45/index199`：`end;end`
+- `CommonEvent45/index208`：`@ch=$game_actors[$game_variables[1]+1].level`
+- `CommonEvent45/index211`：`a=$game_actors[$game_variables\`
+- `CommonEvent45/index212`：`[1]+1].soul_max`
+- `CommonEvent45/index213`：`if $game_variables[197]>a`
+- `CommonEvent45/index214`：`$game_switches[56]=true`
+- `CommonEvent45/index215`：`$game_variables[197]=a`
+- `CommonEvent45/index216`：`end`
+- `CommonEvent45/index239`：`@a=($game_variables[226][999]-500)/100`
+- `CommonEvent45/index240`：`if @a<0`
+- `CommonEvent45/index241`：`@a=0`
+- `CommonEvent45/index242`：`end`
+- `CommonEvent45/index247`：`b=get_genius_max($game_actors[1].level)`
+- `CommonEvent45/index248`：`@c=@a-b`
+- `CommonEvent45/index249`：`$game_variables[226][999]-=@c*100`
+- `CommonEvent45/index250`：`if $game_variables[225]>@c`
+- `CommonEvent45/index251`：`$game_variables[225]-=@c`
+- `CommonEvent45/index252`：`@c=0`
+- `CommonEvent45/index253`：`else`
+- `CommonEvent45/index254`：`@c-=$game_variables[225]`
+- `CommonEvent45/index255`：`$game_variables[225]=0`
+- `CommonEvent45/index256`：`end`
+- `CommonEvent45/index258`：`$game_variables[273]=@c`
+- `CommonEvent45/index259`：`$game_variables[225]-=@c`
+- `CommonEvent45/index263`：`$scene = Scene_Genius.new`
+- `CommonEvent52/index0`：`a=$game_actors[$game_variables[1]+1].level`
+- `CommonEvent52/index1`：`$game_actors[$game_variables[1]+1]\`
+- `CommonEvent52/index2`：`.exp-=$expmax2[a]`
+- `CommonEvent52/index3`：`$game_actors[$game_variables[1]+1].level+=1`
+- `CommonEvent52/index4`：`a=$game_actors[$game_variables[1]+1].level`
+- `CommonEvent52/index5`：`$game_variables[12]=$lvstr2[a]`
+- `CommonEvent52/index7`：`$game_actors[$game_variables[1]+1].level+=1`
+- `CommonEvent52/index8`：`a=$game_actors[$game_variables[1]+1].level`
+- `CommonEvent52/index9`：`$game_variables[12]=$lvstr2[a]`
+- `CommonEvent52/index13`：`$game_actors[$game_variables[1]+1].level+=2`
+- `CommonEvent52/index14`：`a=$game_actors[$game_variables[1]+1].level`
+- `CommonEvent52/index15`：`$game_variables[12]=$lvstr2[a]`
+
+## 输出
+
+- `data/rmxp_event_slice.json`：保留地图/事件/页面/公共事件 ID、事件坐标、页面触发方式和条件，以及原始指令序号、缩进、参数及脚本文本的运行器输入。
+- `reports/rmxp_event_command_coverage.csv`：按范围和指令码聚合的覆盖表与依赖 ID。
+- `reports/rmxp_event_command_coverage.json`：机器可读覆盖报告、依赖汇总和脚本字符串定位。

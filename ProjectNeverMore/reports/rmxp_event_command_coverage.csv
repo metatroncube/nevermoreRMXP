@@ -1,0 +1,58 @@
+﻿scope,code,command_type,occurrences,source_event_pages,switch_ids,variable_ids,self_switch_ids,common_event_ids,fixed_map_ids,map_id_variable_ids,transfer_variable_ids,item_ids,weapon_ids,armor_ids,has_script_string,implementation_status
+map_event,0,结束/空指令,436,427,[],[],[],[],[],[],[],[],[],[],False,implemented
+map_event,101,显示文字,43,13,[],[],[],[],[],[],[],[],[],[],False,implemented
+map_event,106,RMXP 指令 106,2,1,[],[],[],[],[],[],[],[],[],[],False,logged_safe_skip
+map_event,111,条件分歧,8,8,[],[177],['A'],[],[],[],[],[],[],[],False,switch_variable_conditions_only
+map_event,116,RMXP 指令 116,4,4,[],[],[],[],[],[],[],[],[],[],False,logged_safe_skip
+map_event,117,调用公共事件,203,203,[],[],[],"[1, 2, 4, 11, 17, 24, 25]",[],[],[],[],[],[],False,implemented
+map_event,121,操作开关,1,1,[1],[],[],[],[],[],[],[],[],[],False,implemented
+map_event,122,操作变量,77,63,[],"[9, 20, 78]",[],[],[],[],[],[],[],[],False,implemented
+map_event,123,操作独立开关,9,9,[],[],"['A', 'B']",[],[],[],[],[],[],[],False,implemented
+map_event,201,场所移动,11,11,[],[],[],[],"[7, 9, 10, 11, 12, 14, 15, 49]",[],[],[],[],[],False,implemented
+map_event,223,更改画面色调,1,1,[],[],[],[],[],[],[],[],[],[],False,logged_safe_skip
+map_event,231,显示图片,1,1,[],[],[],[],[],[],[],[],[],[],False,logged_safe_skip
+map_event,241,播放BGM,4,4,[],[],[],[],[],[],[],[],[],[],False,logged_safe_skip
+map_event,245,播放BGS,1,1,[],[],[],[],[],[],[],[],[],[],False,logged_safe_skip
+map_event,246,淡出BGS,1,1,[],[],[],[],[],[],[],[],[],[],False,logged_safe_skip
+map_event,355,脚本,8,8,[],[],[],[],[],[],[],[],[],[],True,logged_safe_skip
+map_event,401,文字内容,75,12,[],[],[],[],[],[],[],[],[],[],False,implemented
+map_event,411,否则,1,1,[],[],[],[],[],[],[],[],[],[],False,implemented
+map_event,412,条件分歧结束,8,8,[],[],[],[],[],[],[],[],[],[],False,implemented
+map_event,655,脚本续行,12,2,[],[],[],[],[],[],[],[],[],[],True,logged_safe_skip
+reachable_common_event,0,结束/空指令,296,20,[],[],[],[],[],[],[],[],[],[],False,implemented
+reachable_common_event,101,显示文字,97,6,[],[],[],[],[],[],[],[],[],[],False,implemented
+reachable_common_event,102,显示选项,4,3,[],[],[],[],[],[],[],[],[],[],False,implemented
+reachable_common_event,104,姓名输入,2,1,[],[],[],[],[],[],[],[],[],[],False,logged_safe_skip
+reachable_common_event,106,未知指令 106,9,7,[],[],[],[],[],[],[],[],[],[],False,logged_safe_skip
+reachable_common_event,108,注释,37,9,[],[],[],[],[],[],[],[],[],[],False,implemented
+reachable_common_event,111,条件分歧,239,18,"[4, 9, 11, 15, 20, 29, 32, 39, 41, 46, 53, 61, 65, 73, 99, 136, 144, 163, 171, 185, 199, 203, 206]","[5, 8, 9, 11, 12, 19, 20, 21, 34, 78, 159, 161, 162, 177, 271]",[],[],[],[],[],[],[],[],False,switch_variable_conditions_only
+reachable_common_event,112,循环,2,2,[],[],[],[],[],[],[],[],[],[],False,whole_loop_safe_skip
+reachable_common_event,113,循环中断,2,2,[],[],[],[],[],[],[],[],[],[],False,logged_safe_skip
+reachable_common_event,115,事件中止,12,9,[],[],[],[],[],[],[],[],[],[],False,implemented
+reachable_common_event,117,调用公共事件,41,11,[],[],[],"[2, 3, 5, 11, 12, 13, 15, 16, 18, 26, 29, 30, 33, 45, 52]",[],[],[],[],[],[],False,implemented
+reachable_common_event,121,操作开关,64,15,"[1, 4, 8, 9, 10, 12, 13, 15, 16, 32, 39, 48, 50, 53, 54, 56, 61, 63, 68, 73, 74, 97, 142, 144, 147, 148, 161, 171, 187, 199, 206]",[],[],[],[],[],[],[],[],[],False,implemented
+reachable_common_event,122,操作变量,138,12,[],"[8, 9, 10, 11, 12, 19, 20, 32, 33, 34, 47, 78, 92, 93, 128, 151, 152, 153, 154, 155, 157, 158, 159, 161, 162, 168, 169, 170, 198, 199, 225, 227, 261, 271, 273]",[],[],[],[],[],[],[],[],False,implemented
+reachable_common_event,123,操作独立开关,3,2,[],[],"['A', 'B']",[],[],[],[],[],[],[],False,implemented
+reachable_common_event,124,未知指令 124,1,1,[],[],[],[],[],[],[],[],[],[],False,logged_safe_skip
+reachable_common_event,126,增减物品,1,1,[],[],[],[],[],[],[],[14],[],[],False,implemented
+reachable_common_event,201,场所移动,2,2,[],"[168, 169, 170]",[],[],[],[168],"[168, 169, 170]",[],[],[],False,implemented
+reachable_common_event,207,未知指令 207,5,3,[],[],[],[],[],[],[],[],[],[],False,logged_safe_skip
+reachable_common_event,209,未知指令 209,8,1,[],[],[],[],[],[],[],[],[],[],False,logged_safe_skip
+reachable_common_event,210,未知指令 210,8,1,[],[],[],[],[],[],[],[],[],[],False,logged_safe_skip
+reachable_common_event,225,未知指令 225,1,1,[],[],[],[],[],[],[],[],[],[],False,logged_safe_skip
+reachable_common_event,231,未知指令 231,2,1,[],[],[],[],[],[],[],[],[],[],False,logged_safe_skip
+reachable_common_event,235,未知指令 235,1,1,[],[],[],[],[],[],[],[],[],[],False,logged_safe_skip
+reachable_common_event,250,未知指令 250,14,6,[],[],[],[],[],[],[],[],[],[],False,logged_safe_skip
+reachable_common_event,315,未知指令 315,2,1,[],[],[],[],[],[],[],[],[],[],False,logged_safe_skip
+reachable_common_event,318,未知指令 318,3,1,[],[],[],[],[],[],[],[],[],[],False,logged_safe_skip
+reachable_common_event,354,未知指令 354,5,2,[],[],[],[],[],[],[],[],[],[],False,logged_safe_skip
+reachable_common_event,355,脚本,255,19,[],[],[],[],[],[],[],[],[],[],True,logged_safe_skip
+reachable_common_event,401,文字内容,132,5,[],[],[],[],[],[],[],[],[],[],False,implemented
+reachable_common_event,402,选项分支,7,3,[],[],[],[],[],[],[],[],[],[],False,implemented
+reachable_common_event,404,选项分歧结束,4,3,[],[],[],[],[],[],[],[],[],[],False,implemented
+reachable_common_event,408,注释续行,5,3,[],[],[],[],[],[],[],[],[],[],False,implemented
+reachable_common_event,411,否则,28,13,[],[],[],[],[],[],[],[],[],[],False,implemented
+reachable_common_event,412,条件分歧结束,239,18,[],[],[],[],[],[],[],[],[],[],False,implemented
+reachable_common_event,413,循环以上,2,2,[],[],[],[],[],[],[],[],[],[],False,logged_safe_skip
+reachable_common_event,509,未知指令 509,100,1,[],[],[],[],[],[],[],[],[],[],False,logged_safe_skip
+reachable_common_event,655,脚本续行,1094,19,[],[],[],[],[],[],[],[],[],[],True,logged_safe_skip

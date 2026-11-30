@@ -155,7 +155,8 @@ def main() -> None:
             "tileset_asset": "res://assets/Graphics/Tilesets/003-Forest01.png",
             "ground_asset": "res://assets/Graphics/Autotiles/010-G2_Ground01.png",
             "path_asset": "res://assets/Graphics/Autotiles/006-G_Road02.png",
-            "tree_asset": "res://assets/Graphics/Tilesets/003-Forest01.png",
+            "tree_asset": "res://assets/Graphics/Autotiles/038-Tree03.png",
+            "props_asset": "res://assets/Graphics/Tilesets/003-Forest01.png",
             "terrain_tiles": [
                 [x, y, tile_id]
                 for (x, y), tile_id in sorted(terrain_by_cell.items(), key=lambda item: (item[0][1], item[0][0]))
@@ -170,6 +171,16 @@ def main() -> None:
         "source": "RMXP exported CSV snapshot",
         "player": {"name": "贾斯汀", "hp": 100, "attack": 16, "defense": 4,
                    "sprite": "res://assets/Graphics/Characters/001-Fighter01.png"},
+        "skills": [
+            {
+                "id": "forest_pulse",
+                "legacy_id": None,
+                "name": "林息",
+                "target": "single_enemy",
+                "focus_cost": 1,
+                "effects": [{"type": "damage", "power": 6}],
+            }
+        ],
         "maps": output_maps,
         "slice_goal": {"type": "discover_map", "map_id": 11},
     }

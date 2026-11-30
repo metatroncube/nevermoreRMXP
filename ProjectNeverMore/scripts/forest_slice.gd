@@ -8,7 +8,8 @@ const DATA_PATH := "res://data/forest_slice.json"
 const TILE_SIZE := 32
 const MAP_ORIGIN := Vector2(32.0, 112.0)
 const PLAYER_CELL := Vector2i(12, 6)
-const TREE_REGION := Rect2(0.0, 300.0, 180.0, 145.0)
+const BUSH_REGION := Rect2(0.0, 0.0, 32.0, 32.0)
+const LARGE_TREE_REGION := Rect2(0.0, 300.0, 180.0, 145.0)
 const GROUND_REGION := Rect2(0.0, 0.0, 32.0, 32.0)
 const PATH_REGION := Rect2(32.0, 48.0, 32.0, 32.0)
 
@@ -139,6 +140,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	if key.keycode == KEY_R:
 		get_tree().reload_current_scene()
 		return
+	if player_unit != null and player_unit.is_defeated():
+		return
 	var direction := Vector2i.ZERO
 	match key.keycode:
 		KEY_UP, KEY_W:
@@ -177,6 +180,7 @@ func _draw_map() -> void:
 	var ground := _texture(str(current_map.get("ground_asset", "")))
 	var road := _texture(str(current_map.get("path_asset", "")))
 	var trees := _texture(str(current_map.get("tree_asset", "")))
+	var props := _texture(str(current_map.get("props_asset", "")))
 	var width := int(current_map.get("width", 20))
 	var height := int(current_map.get("height", 15))
 	var terrain: Dictionary = {}
@@ -197,12 +201,18 @@ func _draw_map() -> void:
 			if autotile_slot == 0:
 				draw_rect(rect, Color(0.28, 0.54, 0.68, 0.38))
 			draw_rect(rect, Color(0.08, 0.15, 0.08, 0.12), false, 1.0)
-	for cell: Vector2i in current_map.get("blocked_cells", []):
-		var tree_rect := Rect2(MAP_ORIGIN + Vector2(cell.x, cell.y) * TILE_SIZE - Vector2(16.0, 23.0), Vector2(64.0, 64.0))
+	var blocked_cells: Array = current_map.get("blocked_cells", [])
+	for index in range(blocked_cells.size()):
+		var cell_data: Array = blocked_cells[index]
+		var cell := Vector2i(int(cell_data[0]), int(cell_data[1]))
+		var tree_rect := Rect2(MAP_ORIGIN + Vector2(cell.x, cell.y) * TILE_SIZE, Vector2(TILE_SIZE, TILE_SIZE))
 		if trees != null:
-			draw_texture_rect_region(trees, tree_rect, TREE_REGION, Color.WHITE, false, true)
+			draw_texture_rect_region(trees, tree_rect, BUSH_REGION, Color.WHITE, false, true)
 		else:
 			draw_rect(tree_rect, Color("203c2b"))
+		if props != null and index % 17 == 0:
+			var large_tree_rect := Rect2(tree_rect.position - Vector2(18.0, 25.0), Vector2(68.0, 68.0))
+			draw_texture_rect_region(props, large_tree_rect, LARGE_TREE_REGION, Color.WHITE, false, true)
 	for exit_data: Dictionary in current_map.get("transfers", []):
 		var cell := Vector2i(int(exit_data["cell"][0]), int(exit_data["cell"][1]))
 		var center := _cell_center(cell)
@@ -235,7 +245,8 @@ func _draw_player() -> void:
 func _draw_character(asset_path: String, row: int, center: Vector2, tint: Color, frame: int = 0) -> void:
 	if asset_path.is_empty():
 		return
-	var texture := _texture("res://assets/Graphics/Characters/%s.png" % asset_path)
+	var texture_path := asset_path if asset_path.begins_with("res://") else "res://assets/Graphics/Characters/%s.png" % asset_path
+	var texture := _texture(texture_path)
 	if texture == null:
 		return
 	var frame_width := int(texture.get_width() / 4)
@@ -291,7 +302,7 @@ func _interact() -> void:
 	elif target.get("kind") == "pickup":
 		_collect_pickup(target)
 	elif target.get("kind") == "transfer":
-		_transfer_to(target)
+		_transfer_to(target["data"])
 
 
 func _nearest_interactable() -> Dictionary:
@@ -322,10 +333,14 @@ func _attack_enemy(entity: Dictionary, use_skill: bool) -> void:
 		current_enemy = BattleUnitScript.new()
 		current_enemy.configure(entity)
 		battle_bus.dispatch_event("BattleStarted", {"source": player_unit, "target": current_enemy, "entity": entity})
-	var effects: Array = [{"type": "damage", "power": 6 if use_skill else 0}]
-	var skill_name := "林息" if use_skill else "攻击"
+	var skill: Dictionary = _skill_by_id("forest_pulse") if use_skill else {
+		"id": "basic_attack", "name": "攻击", "focus_cost": 0,
+		"effects": [{"type": "damage", "power": 0}],
+	}
+	var effects: Array = skill.get("effects", [])
+	var skill_name := str(skill.get("name", "攻击"))
 	if use_skill:
-		focus_points -= 1
+		focus_points -= int(skill.get("focus_cost", 1))
 	var log := battle_resolver.resolve_effects(effects, player_unit, current_enemy, {"action": skill_name})
 	entity["current_hp"] = current_enemy.hp
 	if current_enemy.is_defeated():
@@ -349,10 +364,21 @@ func _use_skill() -> void:
 	if target.get("kind") != "enemy":
 		_set_message("林息需要一个相邻的敌人作为目标。")
 		return
-	if focus_points <= 0:
+	var skill := _skill_by_id("forest_pulse")
+	if skill.is_empty():
+		_set_message("没有配置可用技能。")
+		return
+	if focus_points < int(skill.get("focus_cost", 1)):
 		_set_message("林息的次数已经用完。")
 		return
 	_attack_enemy(target, true)
+
+
+func _skill_by_id(skill_id: String) -> Dictionary:
+	for skill: Dictionary in project_data.get("skills", []):
+		if str(skill.get("id", "")) == skill_id:
+			return skill
+	return {}
 
 
 func _collect_pickup(entity: Dictionary) -> void:

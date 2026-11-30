@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://wle2e11q53h5"
+
+[deps]
+
+files=["res://reports/rmxp_event_command_coverage.code.translation", "res://reports/rmxp_event_command_coverage.command.translation", "res://reports/rmxp_event_command_coverage.occurrences.translation", "res://reports/rmxp_event_command_coverage.source.translation", "res://reports/rmxp_event_command_coverage.switch.translation", "res://reports/rmxp_event_command_coverage.variable.translation", "res://reports/rmxp_event_command_coverage.self.translation", "res://reports/rmxp_event_command_coverage.common.translation", "res://reports/rmxp_event_command_coverage.fixed.translation", "res://reports/rmxp_event_command_coverage.map.translation", "res://reports/rmxp_event_command_coverage.transfer.translation", "res://reports/rmxp_event_command_coverage.item.translation", "res://reports/rmxp_event_command_coverage.weapon.translation", "res://reports/rmxp_event_command_coverage.armor.translation", "res://reports/rmxp_event_command_coverage.has.translation", "res://reports/rmxp_event_command_coverage.implementation.translation"]
+
+source_file="res://reports/rmxp_event_command_coverage.csv"
+dest_files=["res://reports/rmxp_event_command_coverage.code.translation", "res://reports/rmxp_event_command_coverage.command.translation", "res://reports/rmxp_event_command_coverage.occurrences.translation", "res://reports/rmxp_event_command_coverage.source.translation", "res://reports/rmxp_event_command_coverage.switch.translation", "res://reports/rmxp_event_command_coverage.variable.translation", "res://reports/rmxp_event_command_coverage.self.translation", "res://reports/rmxp_event_command_coverage.common.translation", "res://reports/rmxp_event_command_coverage.fixed.translation", "res://reports/rmxp_event_command_coverage.map.translation", "res://reports/rmxp_event_command_coverage.transfer.translation", "res://reports/rmxp_event_command_coverage.item.translation", "res://reports/rmxp_event_command_coverage.weapon.translation", "res://reports/rmxp_event_command_coverage.armor.translation", "res://reports/rmxp_event_command_coverage.has.translation", "res://reports/rmxp_event_command_coverage.implementation.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

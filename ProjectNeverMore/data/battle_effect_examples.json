@@ -1,0 +1,32 @@
+{
+  "effects": [
+    {
+      "type": "status",
+      "target_mode": "single",
+      "status_id": "burning",
+      "duration_turns": 2,
+      "potency": 1,
+      "turn_end_damage": 1
+    },
+    {
+      "type": "for_each_target",
+      "effect": {
+        "type": "damage",
+        "power": 0
+      }
+    }
+  ],
+  "passives": [
+    {
+      "event": "ActionResolved",
+      "effect_type": "heal_after_action",
+      "amount": 1
+    }
+  ],
+  "post_battle": {
+    "event": "BattleEnded",
+    "winner": "player",
+    "effect_type": "heal",
+    "amount": 5
+  }
+}

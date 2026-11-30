@@ -7,9 +7,11 @@ var max_hp: int = 1
 var hp: int = 1
 var attack: int = 1
 var defense: int = 0
+var status_effects: Array[Dictionary] = []
 
 
 func configure(definition: Dictionary) -> void:
+	status_effects.clear()
 	legacy_id = int(definition.get("enemy_id", definition.get("legacy_id", 0)))
 	display_name = str(definition.get("name", "Unknown"))
 	max_hp = maxi(1, int(definition.get("hp", 1)))
@@ -32,3 +34,38 @@ func apply_healing(amount: int) -> int:
 
 func is_defeated() -> bool:
 	return hp <= 0
+
+
+func add_status_effect(
+	status_id: String,
+	duration_turns: int,
+	potency: int = 0,
+	turn_end_damage: int = 0
+) -> bool:
+	if status_id.is_empty() or duration_turns <= 0:
+		return false
+	status_effects.append({
+		"id": status_id,
+		"remaining_turns": duration_turns,
+		"potency": potency,
+		"turn_end_damage": maxi(0, turn_end_damage),
+	})
+	return true
+
+
+func advance_status_effects() -> Array[Dictionary]:
+	var expired: Array[Dictionary] = []
+	for index in range(status_effects.size() - 1, -1, -1):
+		var status: Dictionary = status_effects[index]
+		status["remaining_turns"] = maxi(0, int(status.get("remaining_turns", 0)) - 1)
+		if int(status["remaining_turns"]) == 0:
+			expired.append(status.duplicate(true))
+			status_effects.remove_at(index)
+	return expired
+
+
+func has_status_effect(status_id: String) -> bool:
+	for status: Dictionary in status_effects:
+		if str(status.get("id", "")) == status_id:
+			return true
+	return false
