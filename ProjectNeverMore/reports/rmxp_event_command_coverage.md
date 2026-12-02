@@ -1,53 +1,76 @@
-# RMXP 地图 7、9、10、11 事件指令覆盖
+# RMXP 地图 7, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 130 事件指令覆盖
 
-- 地图事件命令：**906** 条。
-- 直接调用公共事件：**1, 2, 4, 11, 17, 24, 25**。
-- 递归可达公共事件：**20** 个（ID：1, 2, 3, 4, 5, 11, 12, 13, 15, 16, 17, 18, 24, 25, 26, 29, 30, 33, 45, 52），共 **2865** 条命令。
-- 地图事件与可达公共事件命令合计：**3771** 条。
-- 脚本/脚本续行字符串（355/655）：**1369** 条；仅报告原文，不作为 Ruby 执行。
+- 地图事件命令：**13846** 条。
+- 直接调用公共事件：**1, 2, 3, 4, 11, 13, 17, 24, 25, 27, 28**。
+- 递归可达公共事件：**23** 个（ID：1, 2, 3, 4, 5, 10, 11, 12, 13, 15, 16, 17, 18, 24, 25, 26, 27, 28, 29, 30, 33, 45, 52），共 **3024** 条命令。
+- 地图事件与可达公共事件命令合计：**16870** 条。
+- 脚本/脚本续行字符串（355/655）：**2605** 条；仅报告原文，不作为 Ruby 执行。
 - 缺失公共事件引用：**0** 个。
 
 ## 指令覆盖
 
 | 范围 | 指令码 | 类型 | 次数 | 来源事件页 | 覆盖状态 | 脚本字符串 | 开关 | 变量 | 公共事件 | 固定地图 | 地图变量 | 动态传送变量 | 物品/武器/防具 ID |
 |---|---:|---|---:|---|---|---|---|---|---|---|---|---|---|
-| map_event | 0 | 结束/空指令 | 436 | 427 | implemented | 否 |  |  |  |  |  |  |  |
-| map_event | 101 | 显示文字 | 43 | 13 | implemented | 否 |  |  |  |  |  |  |  |
-| map_event | 106 | RMXP 指令 106 | 2 | 1 | logged_safe_skip | 否 |  |  |  |  |  |  |  |
-| map_event | 111 | 条件分歧 | 8 | 8 | switch_variable_conditions_only | 否 |  | 177 |  |  |  |  |  |
-| map_event | 116 | RMXP 指令 116 | 4 | 4 | logged_safe_skip | 否 |  |  |  |  |  |  |  |
-| map_event | 117 | 调用公共事件 | 203 | 203 | implemented | 否 |  |  | 1, 2, 4, 11, 17, 24, 25 |  |  |  |  |
-| map_event | 121 | 操作开关 | 1 | 1 | implemented | 否 | 1 |  |  |  |  |  |  |
-| map_event | 122 | 操作变量 | 77 | 63 | implemented | 否 |  | 9, 20, 78 |  |  |  |  |  |
-| map_event | 123 | 操作独立开关 | 9 | 9 | implemented | 否 |  |  |  |  |  |  |  |
-| map_event | 201 | 场所移动 | 11 | 11 | implemented | 否 |  |  |  | 7, 9, 10, 11, 12, 14, 15, 49 |  |  |  |
-| map_event | 223 | 更改画面色调 | 1 | 1 | logged_safe_skip | 否 |  |  |  |  |  |  |  |
-| map_event | 231 | 显示图片 | 1 | 1 | logged_safe_skip | 否 |  |  |  |  |  |  |  |
-| map_event | 241 | 播放BGM | 4 | 4 | logged_safe_skip | 否 |  |  |  |  |  |  |  |
-| map_event | 245 | 播放BGS | 1 | 1 | logged_safe_skip | 否 |  |  |  |  |  |  |  |
-| map_event | 246 | 淡出BGS | 1 | 1 | logged_safe_skip | 否 |  |  |  |  |  |  |  |
-| map_event | 355 | 脚本 | 8 | 8 | logged_safe_skip | 是 |  |  |  |  |  |  |  |
-| map_event | 401 | 文字内容 | 75 | 12 | implemented | 否 |  |  |  |  |  |  |  |
-| map_event | 411 | 否则 | 1 | 1 | implemented | 否 |  |  |  |  |  |  |  |
-| map_event | 412 | 条件分歧结束 | 8 | 8 | implemented | 否 |  |  |  |  |  |  |  |
-| map_event | 655 | 脚本续行 | 12 | 2 | logged_safe_skip | 是 |  |  |  |  |  |  |  |
-| reachable_common_event | 0 | 结束/空指令 | 296 | 20 | implemented | 否 |  |  |  |  |  |  |  |
-| reachable_common_event | 101 | 显示文字 | 97 | 6 | implemented | 否 |  |  |  |  |  |  |  |
+| map_event | 0 | 结束/空指令 | 5009 | 4832 | implemented | 否 |  |  |  |  |  |  |  |
+| map_event | 101 | 显示文字 | 866 | 125 | implemented | 否 |  |  |  |  |  |  |  |
+| map_event | 102 | 显示选项 | 10 | 10 | implemented | 否 |  |  |  |  |  |  |  |
+| map_event | 104 | 姓名输入 | 2 | 1 | implemented | 否 |  |  |  |  |  |  |  |
+| map_event | 106 | 等待 | 146 | 46 | implemented | 否 |  |  |  |  |  |  |  |
+| map_event | 108 | 注释 | 3 | 3 | implemented | 否 |  |  |  |  |  |  |  |
+| map_event | 111 | 条件分歧 | 139 | 116 | switch_variable_self_switch_conditions | 否 | 9, 105, 107, 113 | 12, 177, 201, 202 |  |  |  |  |  |
+| map_event | 115 | 事件中止 | 11 | 10 | implemented | 否 |  |  |  |  |  |  |  |
+| map_event | 116 | 删除事件 | 53 | 53 | implemented | 否 |  |  |  |  |  |  |  |
+| map_event | 117 | 调用公共事件 | 2136 | 2136 | implemented | 否 |  |  | 1, 2, 3, 4, 11, 13, 17, 24, 25, 27, 28 |  |  |  |  |
+| map_event | 121 | 操作开关 | 49 | 29 | implemented | 否 | 1, 10, 12, 56, 58, 101, 102, 103, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115 |  |  |  |  |  |  |
+| map_event | 122 | 操作变量 | 1034 | 841 | implemented | 否 |  | 9, 11, 12, 20, 56, 78, 173, 176, 178, 179, 201 |  |  |  |  |  |
+| map_event | 123 | 操作独立开关 | 182 | 161 | implemented | 否 |  |  |  |  |  |  |  |
+| map_event | 125 | 增减金钱 | 6 | 6 | implemented | 否 |  |  |  |  |  |  |  |
+| map_event | 126 | 增减物品 | 4 | 4 | implemented | 否 |  |  |  |  |  |  | 1, 2 |
+| map_event | 127 | 增减武器 | 4 | 4 | implemented | 否 |  |  |  |  |  |  | 4, 5, 12 |
+| map_event | 201 | 场所移动 | 122 | 121 | implemented | 否 |  |  |  | 7, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 71 |  |  |  |
+| map_event | 202 | 设置事件位置 | 1 | 1 | logged_safe_skip | 否 |  |  |  |  |  |  |  |
+| map_event | 207 | 更改显示状态 | 36 | 22 | logged_safe_skip | 否 |  |  |  |  |  |  |  |
+| map_event | 209 | 移动路线设置 | 136 | 70 | logged_safe_skip | 否 |  |  |  |  |  |  |  |
+| map_event | 210 | 等待移动结束 | 98 | 65 | logged_safe_skip | 否 |  |  |  |  |  |  |  |
+| map_event | 223 | 更改画面色调 | 19 | 10 | logged_safe_skip | 否 |  |  |  |  |  |  |  |
+| map_event | 231 | 显示图片 | 3 | 3 | logged_safe_skip | 否 |  |  |  |  |  |  |  |
+| map_event | 235 | 图片消失 | 2 | 2 | logged_safe_skip | 否 |  |  |  |  |  |  |  |
+| map_event | 241 | 播放BGM | 68 | 67 | logged_safe_skip | 否 |  |  |  |  |  |  |  |
+| map_event | 242 | 淡出BGM | 21 | 20 | logged_safe_skip | 否 |  |  |  |  |  |  |  |
+| map_event | 245 | 播放BGS | 2 | 2 | logged_safe_skip | 否 |  |  |  |  |  |  |  |
+| map_event | 246 | 淡出BGS | 2 | 2 | logged_safe_skip | 否 |  |  |  |  |  |  |  |
+| map_event | 250 | 播放音效 | 8 | 4 | logged_safe_skip | 否 |  |  |  |  |  |  |  |
+| map_event | 302 | 商店处理 | 2 | 2 | logged_safe_skip | 否 |  |  |  |  |  |  |  |
+| map_event | 318 | 更改技能 | 1 | 1 | logged_safe_skip | 否 |  |  |  |  |  |  |  |
+| map_event | 322 | 更改角色图像 | 3 | 2 | logged_safe_skip | 否 |  |  |  |  |  |  |  |
+| map_event | 351 | 菜单画面 | 1 | 1 | logged_safe_skip | 否 |  |  |  |  |  |  |  |
+| map_event | 354 | 返回标题画面 | 1 | 1 | logged_safe_skip | 否 |  |  |  |  |  |  |  |
+| map_event | 355 | 脚本 | 344 | 126 | logged_safe_skip | 是 |  |  |  |  |  |  |  |
+| map_event | 401 | 文字内容 | 1478 | 114 | implemented | 否 |  |  |  |  |  |  |  |
+| map_event | 402 | 选项分支 | 21 | 10 | implemented | 否 |  |  |  |  |  |  |  |
+| map_event | 404 | 选项分歧结束 | 10 | 10 | implemented | 否 |  |  |  |  |  |  |  |
+| map_event | 411 | 否则 | 17 | 13 | implemented | 否 |  |  |  |  |  |  |  |
+| map_event | 412 | 条件分歧结束 | 139 | 116 | implemented | 否 |  |  |  |  |  |  |  |
+| map_event | 509 | RMXP 指令 509 | 798 | 70 | logged_safe_skip | 否 |  |  |  |  |  |  |  |
+| map_event | 605 | 商店商品续行 | 8 | 2 | logged_safe_skip | 否 |  |  |  |  |  |  |  |
+| map_event | 655 | 脚本续行 | 851 | 81 | logged_safe_skip | 是 |  |  |  |  |  |  |  |
+| reachable_common_event | 0 | 结束/空指令 | 323 | 23 | implemented | 否 |  |  |  |  |  |  |  |
+| reachable_common_event | 101 | 显示文字 | 102 | 8 | implemented | 否 |  |  |  |  |  |  |  |
 | reachable_common_event | 102 | 显示选项 | 4 | 3 | implemented | 否 |  |  |  |  |  |  |  |
-| reachable_common_event | 104 | 姓名输入 | 2 | 1 | logged_safe_skip | 否 |  |  |  |  |  |  |  |
-| reachable_common_event | 106 | 未知指令 106 | 9 | 7 | logged_safe_skip | 否 |  |  |  |  |  |  |  |
+| reachable_common_event | 104 | 姓名输入 | 4 | 2 | implemented | 否 |  |  |  |  |  |  |  |
+| reachable_common_event | 106 | 等待 | 9 | 7 | implemented | 否 |  |  |  |  |  |  |  |
 | reachable_common_event | 108 | 注释 | 37 | 9 | implemented | 否 |  |  |  |  |  |  |  |
-| reachable_common_event | 111 | 条件分歧 | 239 | 18 | switch_variable_conditions_only | 否 | 4, 9, 11, 15, 20, 29, 32, 39, 41, 46, 53, 61, 65, 73, 99, 136, 144, 163, 171, 185, 199, 203, 206 | 5, 8, 9, 11, 12, 19, 20, 21, 34, 78, 159, 161, 162, 177, 271 |  |  |  |  |  |
-| reachable_common_event | 112 | 循环 | 2 | 2 | whole_loop_safe_skip | 否 |  |  |  |  |  |  |  |
-| reachable_common_event | 113 | 循环中断 | 2 | 2 | logged_safe_skip | 否 |  |  |  |  |  |  |  |
-| reachable_common_event | 115 | 事件中止 | 12 | 9 | implemented | 否 |  |  |  |  |  |  |  |
-| reachable_common_event | 117 | 调用公共事件 | 41 | 11 | implemented | 否 |  |  | 2, 3, 5, 11, 12, 13, 15, 16, 18, 26, 29, 30, 33, 45, 52 |  |  |  |  |
-| reachable_common_event | 121 | 操作开关 | 64 | 15 | implemented | 否 | 1, 4, 8, 9, 10, 12, 13, 15, 16, 32, 39, 48, 50, 53, 54, 56, 61, 63, 68, 73, 74, 97, 142, 144, 147, 148, 161, 171, 187, 199, 206 |  |  |  |  |  |  |
-| reachable_common_event | 122 | 操作变量 | 138 | 12 | implemented | 否 |  | 8, 9, 10, 11, 12, 19, 20, 32, 33, 34, 47, 78, 92, 93, 128, 151, 152, 153, 154, 155, 157, 158, 159, 161, 162, 168, 169, 170, 198, 199, 225, 227, 261, 271, 273 |  |  |  |  |  |
+| reachable_common_event | 111 | 条件分歧 | 260 | 20 | switch_variable_self_switch_conditions | 否 | 4, 9, 11, 15, 20, 29, 32, 39, 41, 46, 53, 58, 61, 65, 73, 99, 136, 144, 163, 171, 185, 199, 203, 206 | 5, 8, 9, 11, 12, 19, 20, 21, 34, 78, 159, 161, 162, 177, 271 |  |  |  |  |  |
+| reachable_common_event | 112 | 循环 | 3 | 3 | implemented | 否 |  |  |  |  |  |  |  |
+| reachable_common_event | 113 | 循环中断 | 3 | 3 | implemented | 否 |  |  |  |  |  |  |  |
+| reachable_common_event | 115 | 事件中止 | 13 | 10 | implemented | 否 |  |  |  |  |  |  |  |
+| reachable_common_event | 117 | 调用公共事件 | 45 | 12 | implemented | 否 |  |  | 2, 3, 5, 10, 11, 12, 13, 15, 16, 18, 26, 29, 30, 33, 45, 52 |  |  |  |  |
+| reachable_common_event | 121 | 操作开关 | 65 | 16 | implemented | 否 | 1, 4, 8, 9, 10, 12, 13, 15, 16, 32, 39, 48, 50, 53, 54, 56, 61, 63, 68, 73, 74, 97, 142, 144, 147, 148, 161, 171, 187, 199, 206 |  |  |  |  |  |  |
+| reachable_common_event | 122 | 操作变量 | 140 | 13 | implemented | 否 |  | 8, 9, 10, 11, 12, 19, 20, 32, 33, 34, 47, 78, 92, 93, 128, 151, 152, 153, 154, 155, 157, 158, 159, 161, 162, 168, 169, 170, 198, 199, 225, 227, 261, 271, 273 |  |  |  |  |  |
 | reachable_common_event | 123 | 操作独立开关 | 3 | 2 | implemented | 否 |  |  |  |  |  |  |  |
 | reachable_common_event | 124 | 未知指令 124 | 1 | 1 | logged_safe_skip | 否 |  |  |  |  |  |  |  |
 | reachable_common_event | 126 | 增减物品 | 1 | 1 | implemented | 否 |  |  |  |  |  |  | 14 |
-| reachable_common_event | 201 | 场所移动 | 2 | 2 | implemented | 否 |  | 168, 169, 170 |  |  | 168 | 168, 169, 170 |  |
+| reachable_common_event | 201 | 场所移动 | 3 | 3 | implemented | 否 |  | 168, 169, 170 |  |  | 168 | 168, 169, 170 |  |
 | reachable_common_event | 207 | 未知指令 207 | 5 | 3 | logged_safe_skip | 否 |  |  |  |  |  |  |  |
 | reachable_common_event | 209 | 未知指令 209 | 8 | 1 | logged_safe_skip | 否 |  |  |  |  |  |  |  |
 | reachable_common_event | 210 | 未知指令 210 | 8 | 1 | logged_safe_skip | 否 |  |  |  |  |  |  |  |
@@ -58,29 +81,29 @@
 | reachable_common_event | 315 | 未知指令 315 | 2 | 1 | logged_safe_skip | 否 |  |  |  |  |  |  |  |
 | reachable_common_event | 318 | 未知指令 318 | 3 | 1 | logged_safe_skip | 否 |  |  |  |  |  |  |  |
 | reachable_common_event | 354 | 未知指令 354 | 5 | 2 | logged_safe_skip | 否 |  |  |  |  |  |  |  |
-| reachable_common_event | 355 | 脚本 | 255 | 19 | logged_safe_skip | 是 |  |  |  |  |  |  |  |
-| reachable_common_event | 401 | 文字内容 | 132 | 5 | implemented | 否 |  |  |  |  |  |  |  |
+| reachable_common_event | 355 | 脚本 | 268 | 21 | logged_safe_skip | 是 |  |  |  |  |  |  |  |
+| reachable_common_event | 401 | 文字内容 | 140 | 6 | implemented | 否 |  |  |  |  |  |  |  |
 | reachable_common_event | 402 | 选项分支 | 7 | 3 | implemented | 否 |  |  |  |  |  |  |  |
 | reachable_common_event | 404 | 选项分歧结束 | 4 | 3 | implemented | 否 |  |  |  |  |  |  |  |
 | reachable_common_event | 408 | 注释续行 | 5 | 3 | implemented | 否 |  |  |  |  |  |  |  |
-| reachable_common_event | 411 | 否则 | 28 | 13 | implemented | 否 |  |  |  |  |  |  |  |
-| reachable_common_event | 412 | 条件分歧结束 | 239 | 18 | implemented | 否 |  |  |  |  |  |  |  |
-| reachable_common_event | 413 | 循环以上 | 2 | 2 | logged_safe_skip | 否 |  |  |  |  |  |  |  |
+| reachable_common_event | 411 | 否则 | 30 | 14 | implemented | 否 |  |  |  |  |  |  |  |
+| reachable_common_event | 412 | 条件分歧结束 | 260 | 20 | implemented | 否 |  |  |  |  |  |  |  |
+| reachable_common_event | 413 | 循环以上 | 3 | 3 | implemented | 否 |  |  |  |  |  |  |  |
 | reachable_common_event | 509 | 未知指令 509 | 100 | 1 | logged_safe_skip | 否 |  |  |  |  |  |  |  |
-| reachable_common_event | 655 | 脚本续行 | 1094 | 19 | logged_safe_skip | 是 |  |  |  |  |  |  |  |
+| reachable_common_event | 655 | 脚本续行 | 1142 | 21 | logged_safe_skip | 是 |  |  |  |  |  |  |  |
 
-覆盖状态中的 `logged_safe_skip` 表示保留来源位置并记录后跳过；Ruby 脚本和未知命令绝不求值。条件分歧仅执行开关/变量条件，其他条件跳过整个分支及其否则段；循环整段跳过。
+覆盖状态中的 `logged_safe_skip` 表示保留来源位置并记录后跳过；Ruby 脚本和未知命令绝不求值。条件分歧支持开关、变量和独立开关；循环由步数上限保护，等待/输入由会话恢复。
 
 ## 依赖汇总
 
-- 指令引用开关 ID：1, 4, 8, 9, 10, 11, 12, 13, 15, 16, 20, 29, 32, 39, 41, 46, 48, 50, 53, 54, 56, 61, 63, 65, 68, 73, 74, 97, 99, 136, 142, 144, 147, 148, 161, 163, 171, 185, 187, 199, 203, 206
-- 指令引用变量 ID：5, 8, 9, 10, 11, 12, 19, 20, 21, 32, 33, 34, 47, 78, 92, 93, 128, 151, 152, 153, 154, 155, 157, 158, 159, 161, 162, 168, 169, 170, 177, 198, 199, 225, 227, 261, 271, 273
-- 指令引用独立开关索引：A, B
-- 事件页条件开关 ID：10, 107
-- 事件页条件变量 ID：
-- 事件页条件独立开关：A, B
-- 公共事件：1, 2, 3, 4, 5, 11, 12, 13, 15, 16, 17, 18, 24, 25, 26, 29, 30, 33, 45, 52
-- 固定地图目标：7, 9, 10, 11, 12, 14, 15, 49
+- 指令引用开关 ID：1, 4, 8, 9, 10, 11, 12, 13, 15, 16, 20, 29, 32, 39, 41, 46, 48, 50, 53, 54, 56, 58, 61, 63, 65, 68, 73, 74, 97, 99, 101, 102, 103, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 136, 142, 144, 147, 148, 161, 163, 171, 185, 187, 199, 203, 206
+- 指令引用变量 ID：5, 8, 9, 10, 11, 12, 19, 20, 21, 32, 33, 34, 47, 56, 78, 92, 93, 128, 151, 152, 153, 154, 155, 157, 158, 159, 161, 162, 168, 169, 170, 173, 176, 177, 178, 179, 198, 199, 201, 202, 225, 227, 261, 271, 273
+- 指令引用独立开关索引：A, B, C
+- 事件页条件开关 ID：10, 101, 102, 103, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115
+- 事件页条件变量 ID：177, 201
+- 事件页条件独立开关：A, B, C
+- 公共事件：1, 2, 3, 4, 5, 10, 11, 12, 13, 15, 16, 17, 18, 24, 25, 26, 27, 28, 29, 30, 33, 45, 52
+- 固定地图目标：7, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 71
 - 传送地图 ID 变量：168
 - 动态传送地图/X/Y 变量：168, 169, 170
 
@@ -108,6 +131,1181 @@
 - `Map10/event66/page1/index0`：`key = [$game_map.map_id,65,"A"]`
 - `Map10/event66/page1/index1`：`$game_self_switches[key] = true`
 - `Map11/event56/page1/index16`：`get_achievement(202) #勤恳好学`
+- `Map12/event33/page1/index0`：`x1=16;y1=12;x2=18;y2=13;@sw=true`
+- `Map12/event33/page1/index1`：`for y in y1...y2+1`
+- `Map12/event33/page1/index2`：`for x in x1...x2+1`
+- `Map12/event33/page1/index3`：`if $game_map.have_an_event?(x,y)`
+- `Map12/event33/page1/index4`：`@iid=$game_map.check_event(x,y)`
+- `Map12/event33/page1/index5`：`if $game_map.events[@iid]\`
+- `Map12/event33/page1/index6`：`.event.name[0,6]=="怪物"`
+- `Map12/event33/page1/index7`：`@sw=false;break`
+- `Map12/event33/page1/index8`：`end`
+- `Map12/event33/page1/index9`：`end`
+- `Map12/event33/page1/index10`：`end`
+- `Map12/event33/page1/index11`：`end`
+- `Map12/event37/page1/index0`：`x1=16;y1=12;x2=18;y2=13;@sw=true`
+- `Map12/event37/page1/index1`：`for y in y1...y2+1`
+- `Map12/event37/page1/index2`：`for x in x1...x2+1`
+- `Map12/event37/page1/index3`：`if $game_map.have_an_event?(x,y)`
+- `Map12/event37/page1/index4`：`@iid=$game_map.check_event(x,y)`
+- `Map12/event37/page1/index5`：`if $game_map.events[@iid]\`
+- `Map12/event37/page1/index6`：`.event.name[0,6]=="怪物"`
+- `Map12/event37/page1/index7`：`@sw=false;break`
+- `Map12/event37/page1/index8`：`end`
+- `Map12/event37/page1/index9`：`end`
+- `Map12/event37/page1/index10`：`end`
+- `Map12/event37/page1/index11`：`end`
+- `Map12/event38/page1/index0`：`x1=16;y1=12;x2=18;y2=13;@sw=true`
+- `Map12/event38/page1/index1`：`for y in y1...y2+1`
+- `Map12/event38/page1/index2`：`for x in x1...x2+1`
+- `Map12/event38/page1/index3`：`if $game_map.have_an_event?(x,y)`
+- `Map12/event38/page1/index4`：`@iid=$game_map.check_event(x,y)`
+- `Map12/event38/page1/index5`：`if $game_map.events[@iid]\`
+- `Map12/event38/page1/index6`：`.event.name[0,6]=="怪物"`
+- `Map12/event38/page1/index7`：`@sw=false;break`
+- `Map12/event38/page1/index8`：`end`
+- `Map12/event38/page1/index9`：`end`
+- `Map12/event38/page1/index10`：`end`
+- `Map12/event38/page1/index11`：`end`
+- `Map12/event67/page1/index10`：`get_achievement(202) #勤恳好学`
+- `Map12/event68/page1/index7`：`get_achievement(202) #勤恳好学`
+- `Map13/event24/page2/index13`：`get_achievement(205) #错误选择`
+- `Map13/event38/page1/index13`：`get_achievement(202) #勤恳好学`
+- `Map13/event39/page1/index0`：`get_achievement(1)`
+- `Map14/event3/page1/index0`：`if $game_map.events[@event_id].x<3`
+- `Map14/event3/page1/index1`：`y=$game_map.events[@event_id].y`
+- `Map14/event3/page1/index2`：`$game_map.events[@event_id].newmoveto(21,y)`
+- `Map14/event3/page1/index3`：`end`
+- `Map14/event3/page1/index4`：`$movedevents[$game_map.map_id][@event_id]\`
+- `Map14/event3/page1/index5`：`=$game_map.he_at(@event_id)`
+- `Map14/event8/page1/index0`：`if $game_map.events[@event_id].x>21`
+- `Map14/event8/page1/index1`：`y=$game_map.events[@event_id].y`
+- `Map14/event8/page1/index2`：`$game_map.events[@event_id].newmoveto(3,y)`
+- `Map14/event8/page1/index3`：`end`
+- `Map14/event8/page1/index4`：`$movedevents[$game_map.map_id][@event_id]\`
+- `Map14/event8/page1/index5`：`=$game_map.he_at(@event_id)`
+- `Map14/event11/page1/index0`：`if $game_map.events[@event_id].x<3`
+- `Map14/event11/page1/index1`：`y=$game_map.events[@event_id].y`
+- `Map14/event11/page1/index2`：`$game_map.events[@event_id].newmoveto(21,y)`
+- `Map14/event11/page1/index3`：`end`
+- `Map14/event11/page1/index4`：`$movedevents[$game_map.map_id][@event_id]\`
+- `Map14/event11/page1/index5`：`=$game_map.he_at(@event_id)`
+- `Map14/event14/page1/index11`：`get_achievement(202) #勤恳好学`
+- `Map15/event65/page1/index0`：`x1=8;y1=1;x2=8;y2=1;@sw=true`
+- `Map15/event65/page1/index1`：`for y in y1...y2+1`
+- `Map15/event65/page1/index2`：`for x in x1...x2+1`
+- `Map15/event65/page1/index3`：`if $game_map.have_an_event?(x,y)`
+- `Map15/event65/page1/index4`：`@iid=$game_map.check_event(x,y)`
+- `Map15/event65/page1/index5`：`if $game_map.events[@iid]\`
+- `Map15/event65/page1/index6`：`.event.name[0,6]=="怪物"`
+- `Map15/event65/page1/index7`：`@sw=false;break`
+- `Map15/event65/page1/index8`：`end`
+- `Map15/event65/page1/index9`：`end`
+- `Map15/event65/page1/index10`：`end`
+- `Map15/event65/page1/index11`：`end`
+- `Map16/event3/page1/index0`：`if $game_map.events[@event_id].x<3`
+- `Map16/event3/page1/index1`：`y=$game_map.events[@event_id].y`
+- `Map16/event3/page1/index2`：`$game_map.events[@event_id].newmoveto(21,y)`
+- `Map16/event3/page1/index3`：`end`
+- `Map16/event3/page1/index4`：`$movedevents[$game_map.map_id][@event_id]\`
+- `Map16/event3/page1/index5`：`=$game_map.he_at(@event_id)`
+- `Map16/event5/page1/index0`：`if $game_map.events[@event_id].x>21`
+- `Map16/event5/page1/index1`：`y=$game_map.events[@event_id].y`
+- `Map16/event5/page1/index2`：`$game_map.events[@event_id].newmoveto(3,y)`
+- `Map16/event5/page1/index3`：`end`
+- `Map16/event5/page1/index4`：`$movedevents[$game_map.map_id][@event_id]\`
+- `Map16/event5/page1/index5`：`=$game_map.he_at(@event_id)`
+- `Map16/event6/page1/index0`：`x1=11;y1=13;x2=13;y2=13;@sw=true`
+- `Map16/event6/page1/index1`：`for y in y1...y2+1`
+- `Map16/event6/page1/index2`：`for x in x1...x2+1`
+- `Map16/event6/page1/index3`：`if $game_map.have_an_event?(x,y)`
+- `Map16/event6/page1/index4`：`@iid=$game_map.check_event(x,y)`
+- `Map16/event6/page1/index5`：`if $game_map.events[@iid]\`
+- `Map16/event6/page1/index6`：`.event.name[0,6]=="怪物"`
+- `Map16/event6/page1/index7`：`@sw=false;break`
+- `Map16/event6/page1/index8`：`end`
+- `Map16/event6/page1/index9`：`end`
+- `Map16/event6/page1/index10`：`end`
+- `Map16/event6/page1/index11`：`end`
+- `Map16/event8/page1/index0`：`if $game_map.events[@event_id].x>21`
+- `Map16/event8/page1/index1`：`y=$game_map.events[@event_id].y`
+- `Map16/event8/page1/index2`：`$game_map.events[@event_id].newmoveto(3,y)`
+- `Map16/event8/page1/index3`：`end`
+- `Map16/event8/page1/index4`：`$movedevents[$game_map.map_id][@event_id]\`
+- `Map16/event8/page1/index5`：`=$game_map.he_at(@event_id)`
+- `Map18/event2/page1/index3`：`$scene = Scene_Shop_Va.new(1)   `
+- `Map18/event4/page1/index11`：`get_achievement(202) #勤恳好学`
+- `Map19/event2/page1/index0`：`x=$game_map.events[@event_id].x`
+- `Map19/event2/page1/index1`：`y=$game_map.events[@event_id].y+1`
+- `Map19/event2/page1/index2`：`id=$game_map.check_event(x,y)`
+- `Map19/event2/page1/index3`：`if id!=nil`
+- `Map19/event2/page1/index4`：`$game_map.events[id].start`
+- `Map19/event2/page1/index5`：`end`
+- `Map19/event3/page1/index0`：`x=$game_map.events[@event_id].x`
+- `Map19/event3/page1/index1`：`y=$game_map.events[@event_id].y-1`
+- `Map19/event3/page1/index2`：`id=$game_map.check_event(x,y)`
+- `Map19/event3/page1/index3`：`if id!=nil`
+- `Map19/event3/page1/index4`：`$game_map.events[id].start`
+- `Map19/event3/page1/index5`：`end`
+- `Map19/event10/page1/index0`：`x=$game_map.events[@event_id].x-1`
+- `Map19/event10/page1/index1`：`y=$game_map.events[@event_id].y`
+- `Map19/event10/page1/index2`：`id=$game_map.check_event(x,y)`
+- `Map19/event10/page1/index3`：`if id!=nil`
+- `Map19/event10/page1/index4`：`$game_map.events[id].start`
+- `Map19/event10/page1/index5`：`end`
+- `Map20/event6/page1/index0`：`x=$game_map.events[@event_id].x-1`
+- `Map20/event6/page1/index1`：`y=$game_map.events[@event_id].y`
+- `Map20/event6/page1/index2`：`id=$game_map.check_event(x,y)`
+- `Map20/event6/page1/index3`：`if id!=nil`
+- `Map20/event6/page1/index4`：`$game_map.events[id].start`
+- `Map20/event6/page1/index5`：`end`
+- `Map22/event1/page1/index0`：`if $game_map.events[@event_id].x<3`
+- `Map22/event1/page1/index1`：`y=$game_map.events[@event_id].y`
+- `Map22/event1/page1/index2`：`$game_map.events[@event_id].newmoveto(21,y)`
+- `Map22/event1/page1/index3`：`end`
+- `Map22/event1/page1/index4`：`$movedevents[$game_map.map_id][@event_id]\`
+- `Map22/event1/page1/index5`：`=$game_map.he_at(@event_id)`
+- `Map22/event5/page1/index0`：`if $game_map.events[@event_id].x>21`
+- `Map22/event5/page1/index1`：`y=$game_map.events[@event_id].y`
+- `Map22/event5/page1/index2`：`$game_map.events[@event_id].newmoveto(3,y)`
+- `Map22/event5/page1/index3`：`end`
+- `Map22/event5/page1/index4`：`$movedevents[$game_map.map_id][@event_id]\`
+- `Map22/event5/page1/index5`：`=$game_map.he_at(@event_id)`
+- `Map22/event8/page1/index0`：`if $game_map.events[@event_id].x>21`
+- `Map22/event8/page1/index1`：`y=$game_map.events[@event_id].y`
+- `Map22/event8/page1/index2`：`$game_map.events[@event_id].newmoveto(3,y)`
+- `Map22/event8/page1/index3`：`end`
+- `Map22/event8/page1/index4`：`$movedevents[$game_map.map_id][@event_id]\`
+- `Map22/event8/page1/index5`：`=$game_map.he_at(@event_id)`
+- `Map22/event15/page1/index12`：`get_achievement(202) #勤恳好学`
+- `Map24/event67/page1/index12`：`get_achievement(202) #勤恳好学`
+- `Map25/event70/page1/index16`：`chat(1, "霍尔托")`
+- `Map25/event70/page1/index20`：`chat(69, "训蛇士")`
+- `Map25/event70/page1/index24`：`chat(1, "霍尔托")`
+- `Map25/event70/page1/index29`：`chat(69, "训蛇士")`
+- `Map25/event70/page1/index31`：`chat(1, "霍尔托")`
+- `Map25/event70/page1/index36`：`chat(69, "训蛇士")`
+- `Map25/event70/page1/index41`：`chat(1, "霍尔托")`
+- `Map25/event70/page1/index43`：`chat(69, "训蛇士")`
+- `Map25/event70/page1/index54`：`chat(1, "霍尔托")`
+- `Map25/event70/page1/index56`：`chat(69, "训蛇士")`
+- `Map25/event70/page1/index65`：`chat(1, "霍尔托")`
+- `Map25/event70/page1/index67`：`chat(69, "训蛇士")`
+- `Map25/event70/page1/index70`：`chat(1, "霍尔托")`
+- `Map25/event70/page1/index74`：`chat(69, "训蛇士")`
+- `Map25/event70/page1/index76`：`chat(1, "霍尔托")`
+- `Map25/event70/page1/index89`：`$game_map.events[1].event.name="dead"`
+- `Map25/event70/page1/index90`：`if $game_variables[41].include?(@map_id)==\`
+- `Map25/event70/page1/index91`：`    false`
+- `Map25/event70/page1/index92`：` $game_variables[41][@map_id]=[]`
+- `Map25/event70/page1/index93`：`end`
+- `Map25/event70/page1/index94`：`$game_variables[41][@map_id].\`
+- `Map25/event70/page1/index95`：`    insert 0,1`
+- `Map25/event70/page1/index96`：`key = [$game_map.map_id,1,"A"]`
+- `Map25/event70/page1/index97`：`$game_self_switches[key] = true`
+- `Map25/event70/page1/index98`：`$mapdamage_obj.refresh`
+- `Map25/event70/page1/index99`：`chat(69, "训蛇士")`
+- `Map25/event70/page1/index102`：`chat(71, "重甲佣兵甲")`
+- `Map25/event70/page1/index111`：`chat`
+- `Map25/event70/page1/index122`：`chat(69, "训蛇士")`
+- `Map25/event70/page1/index124`：`chat(72, "重甲佣兵乙")`
+- `Map25/event70/page1/index126`：`chat(71, "重甲佣兵甲")`
+- `Map25/event70/page1/index129`：`chat(72, "重甲佣兵乙")`
+- `Map25/event70/page1/index131`：`chat(69, "训蛇士")`
+- `Map25/event70/page1/index134`：`chat(71, "重甲佣兵甲")`
+- `Map25/event70/page1/index136`：`chat(69, "训蛇士")`
+- `Map25/event70/page1/index139`：`chat`
+- `Map25/event70/page1/index143`：`chat(69, "训蛇士")`
+- `Map25/event70/page1/index147`：`chat`
+- `Map25/event70/page1/index151`：`chat(69, "训蛇士")`
+- `Map25/event70/page1/index160`：`chat`
+- `Map25/event70/page1/index164`：`chat(69, "训蛇士")`
+- `Map25/event70/page1/index168`：`chat`
+- `Map25/event70/page1/index171`：`chat(69, "训蛇士")`
+- `Map25/event70/page1/index175`：`chat`
+- `Map25/event70/page1/index182`：`chat(69, "训蛇士")`
+- `Map25/event70/page1/index185`：`chat`
+- `Map25/event70/page1/index189`：`chat(69, "训蛇士")`
+- `Map25/event70/page1/index197`：`chat`
+- `Map25/event70/page1/index200`：`chat(69, "训蛇士")`
+- `Map25/event70/page1/index216`：`chat(72, "重甲佣兵X2")`
+- `Map25/event70/page1/index218`：`chat(69, "训蛇士")`
+- `Map25/event70/page1/index225`：`chat`
+- `Map25/event70/page1/index254`：`$game_map.events[69].event.name="dead"`
+- `Map25/event70/page1/index255`：`if $game_variables[41].include?(@map_id)==\`
+- `Map25/event70/page1/index256`：`    false`
+- `Map25/event70/page1/index257`：` $game_variables[41][@map_id]=[]`
+- `Map25/event70/page1/index258`：`end`
+- `Map25/event70/page1/index259`：`$game_variables[41][@map_id].\`
+- `Map25/event70/page1/index260`：`    insert 0,69`
+- `Map25/event70/page1/index261`：`key = [$game_map.map_id,69,"A"]`
+- `Map25/event70/page1/index262`：`$game_self_switches[key] = true`
+- `Map25/event70/page1/index263`：`key = [$game_map.map_id,71,"A"]`
+- `Map25/event70/page1/index264`：`$game_self_switches[key] = true`
+- `Map25/event70/page1/index265`：`key = [$game_map.map_id,72,"A"]`
+- `Map25/event70/page1/index266`：`$game_self_switches[key] = true`
+- `Map25/event70/page1/index267`：`$mapdamage_obj.refresh`
+- `Map26/event14/page2/index0`：`x1=11;y1=7;x2=13;y2=7;@sw=true`
+- `Map26/event14/page2/index1`：`for y in y1...y2+1`
+- `Map26/event14/page2/index2`：`for x in x1...x2+1`
+- `Map26/event14/page2/index3`：`if $game_map.have_an_event?(x,y)`
+- `Map26/event14/page2/index4`：`@iid=$game_map.check_event(x,y)`
+- `Map26/event14/page2/index5`：`if $game_map.events[@iid]\`
+- `Map26/event14/page2/index6`：`.event.name[0,6]=="怪物"`
+- `Map26/event14/page2/index7`：`@sw=false;break`
+- `Map26/event14/page2/index8`：`end`
+- `Map26/event14/page2/index9`：`end`
+- `Map26/event14/page2/index10`：`end`
+- `Map26/event14/page2/index11`：`end`
+- `Map26/event15/page2/index0`：`x1=11;y1=7;x2=13;y2=7;@sw=true`
+- `Map26/event15/page2/index1`：`for y in y1...y2+1`
+- `Map26/event15/page2/index2`：`for x in x1...x2+1`
+- `Map26/event15/page2/index3`：`if $game_map.have_an_event?(x,y)`
+- `Map26/event15/page2/index4`：`@iid=$game_map.check_event(x,y)`
+- `Map26/event15/page2/index5`：`if $game_map.events[@iid]\`
+- `Map26/event15/page2/index6`：`.event.name[0,6]=="怪物"`
+- `Map26/event15/page2/index7`：`@sw=false;break`
+- `Map26/event15/page2/index8`：`end`
+- `Map26/event15/page2/index9`：`end`
+- `Map26/event15/page2/index10`：`end`
+- `Map26/event15/page2/index11`：`end`
+- `Map26/event29/page2/index0`：`x1=11;y1=7;x2=13;y2=7;@sw=true`
+- `Map26/event29/page2/index1`：`for y in y1...y2+1`
+- `Map26/event29/page2/index2`：`for x in x1...x2+1`
+- `Map26/event29/page2/index3`：`if $game_map.have_an_event?(x,y)`
+- `Map26/event29/page2/index4`：`@iid=$game_map.check_event(x,y)`
+- `Map26/event29/page2/index5`：`if $game_map.events[@iid]\`
+- `Map26/event29/page2/index6`：`.event.name[0,6]=="怪物"`
+- `Map26/event29/page2/index7`：`@sw=false;break`
+- `Map26/event29/page2/index8`：`end`
+- `Map26/event29/page2/index9`：`end`
+- `Map26/event29/page2/index10`：`end`
+- `Map26/event29/page2/index11`：`end`
+- `Map26/event30/page2/index0`：`x1=11;y1=7;x2=13;y2=7;@sw=true`
+- `Map26/event30/page2/index1`：`for y in y1...y2+1`
+- `Map26/event30/page2/index2`：`for x in x1...x2+1`
+- `Map26/event30/page2/index3`：`if $game_map.have_an_event?(x,y)`
+- `Map26/event30/page2/index4`：`@iid=$game_map.check_event(x,y)`
+- `Map26/event30/page2/index5`：`if $game_map.events[@iid]\`
+- `Map26/event30/page2/index6`：`.event.name[0,6]=="怪物"`
+- `Map26/event30/page2/index7`：`@sw=false;break`
+- `Map26/event30/page2/index8`：`end`
+- `Map26/event30/page2/index9`：`end`
+- `Map26/event30/page2/index10`：`end`
+- `Map26/event30/page2/index11`：`end`
+- `Map26/event31/page2/index0`：`x1=11;y1=7;x2=13;y2=7;@sw=true`
+- `Map26/event31/page2/index1`：`for y in y1...y2+1`
+- `Map26/event31/page2/index2`：`for x in x1...x2+1`
+- `Map26/event31/page2/index3`：`if $game_map.have_an_event?(x,y)`
+- `Map26/event31/page2/index4`：`@iid=$game_map.check_event(x,y)`
+- `Map26/event31/page2/index5`：`if $game_map.events[@iid]\`
+- `Map26/event31/page2/index6`：`.event.name[0,6]=="怪物"`
+- `Map26/event31/page2/index7`：`@sw=false;break`
+- `Map26/event31/page2/index8`：`end`
+- `Map26/event31/page2/index9`：`end`
+- `Map26/event31/page2/index10`：`end`
+- `Map26/event31/page2/index11`：`end`
+- `Map26/event32/page2/index0`：`x1=11;y1=7;x2=13;y2=7;@sw=true`
+- `Map26/event32/page2/index1`：`for y in y1...y2+1`
+- `Map26/event32/page2/index2`：`for x in x1...x2+1`
+- `Map26/event32/page2/index3`：`if $game_map.have_an_event?(x,y)`
+- `Map26/event32/page2/index4`：`@iid=$game_map.check_event(x,y)`
+- `Map26/event32/page2/index5`：`if $game_map.events[@iid]\`
+- `Map26/event32/page2/index6`：`.event.name[0,6]=="怪物"`
+- `Map26/event32/page2/index7`：`@sw=false;break`
+- `Map26/event32/page2/index8`：`end`
+- `Map26/event32/page2/index9`：`end`
+- `Map26/event32/page2/index10`：`end`
+- `Map26/event32/page2/index11`：`end`
+- `Map26/event33/page1/index5`：`chat`
+- `Map26/event33/page1/index10`：`chat(27, "运河盗匪精英甲")`
+- `Map26/event33/page1/index13`：`chat(13, "运河盗匪精英乙")`
+- `Map26/event33/page1/index15`：`chat`
+- `Map26/event33/page1/index20`：`chat(27, "运河盗匪精英甲")`
+- `Map26/event33/page1/index23`：`chat(13, "运河盗匪精英乙")`
+- `Map26/event33/page1/index31`：`chat`
+- `Map26/event33/page1/index38`：`chat(27, "运河盗匪精英甲")`
+- `Map26/event33/page1/index41`：`chat`
+- `Map26/event33/page3/index6`：`key = [$game_map.map_id,46,"A"]`
+- `Map26/event33/page3/index7`：`$game_self_switches[key] = true`
+- `Map26/event47/page2/index0`：`x1=11;y1=7;x2=13;y2=7;@sw=true`
+- `Map26/event47/page2/index1`：`for y in y1...y2+1`
+- `Map26/event47/page2/index2`：`for x in x1...x2+1`
+- `Map26/event47/page2/index3`：`if $game_map.have_an_event?(x,y)`
+- `Map26/event47/page2/index4`：`@iid=$game_map.check_event(x,y)`
+- `Map26/event47/page2/index5`：`if $game_map.events[@iid]\`
+- `Map26/event47/page2/index6`：`.event.name[0,6]=="怪物"`
+- `Map26/event47/page2/index7`：`@sw=false;break`
+- `Map26/event47/page2/index8`：`end`
+- `Map26/event47/page2/index9`：`end`
+- `Map26/event47/page2/index10`：`end`
+- `Map26/event47/page2/index11`：`end`
+- `Map26/event48/page2/index0`：`x1=11;y1=7;x2=13;y2=7;@sw=true`
+- `Map26/event48/page2/index1`：`for y in y1...y2+1`
+- `Map26/event48/page2/index2`：`for x in x1...x2+1`
+- `Map26/event48/page2/index3`：`if $game_map.have_an_event?(x,y)`
+- `Map26/event48/page2/index4`：`@iid=$game_map.check_event(x,y)`
+- `Map26/event48/page2/index5`：`if $game_map.events[@iid]\`
+- `Map26/event48/page2/index6`：`.event.name[0,6]=="怪物"`
+- `Map26/event48/page2/index7`：`@sw=false;break`
+- `Map26/event48/page2/index8`：`end`
+- `Map26/event48/page2/index9`：`end`
+- `Map26/event48/page2/index10`：`end`
+- `Map26/event48/page2/index11`：`end`
+- `Map26/event50/page1/index5`：`get_achievement(202) #勤恳好学`
+- `Map27/event25/page1/index0`：`chat(25, "训蛇士")`
+- `Map27/event25/page1/index2`：`chat`
+- `Map27/event25/page1/index6`：`chat(25, "训蛇士")`
+- `Map27/event25/page1/index18`：`chat(25, "训蛇士")`
+- `Map27/event25/page1/index30`：`chat(25, "训蛇士")`
+- `Map27/event25/page1/index45`：`chat`
+- `Map27/event26/page1/index4`：`$scene = Scene_Shop_Va.new(2)   `
+- `Map27/event28/page1/index6`：`chat(28, "训蛇士")`
+- `Map27/event28/page1/index16`：`chat`
+- `Map27/event28/page1/index20`：`chat(28, "训蛇士")`
+- `Map27/event28/page1/index25`：`chat`
+- `Map27/event28/page1/index29`：`chat(28, "训蛇士")`
+- `Map27/event28/page1/index45`：`chat`
+- `Map27/event28/page1/index48`：`chat(28, "训蛇士")`
+- `Map27/event28/page1/index55`：`chat`
+- `Map27/event28/page1/index58`：`chat(28, "训蛇士")`
+- `Map27/event28/page1/index63`：`chat`
+- `Map27/event28/page1/index67`：`chat(28, "训蛇士")`
+- `Map27/event28/page1/index77`：`chat`
+- `Map27/event28/page1/index81`：`chat(28, "训蛇士")`
+- `Map27/event28/page1/index85`：`chat`
+- `Map27/event28/page1/index88`：`chat(28, "训蛇士")`
+- `Map27/event28/page1/index91`：`chat`
+- `Map27/event29/page1/index0`：`@y=$game_player.y`
+- `Map27/event29/page2/index36`：`chat(29, "百战佣兵")`
+- `Map27/event29/page2/index38`：`chat`
+- `Map27/event29/page2/index40`：`chat(29, "百战佣兵")`
+- `Map27/event29/page2/index43`：`chat`
+- `Map27/event29/page2/index46`：`chat(29, "百战佣兵")`
+- `Map27/event29/page2/index49`：`chat`
+- `Map27/event29/page2/index52`：`chat(29, "百战佣兵")`
+- `Map27/event29/page2/index55`：`chat`
+- `Map27/event29/page2/index59`：`chat(29, "百战佣兵")`
+- `Map27/event29/page2/index64`：`chat`
+- `Map27/event29/page2/index67`：`chat(29, "百战佣兵")`
+- `Map27/event29/page2/index71`：`chat`
+- `Map27/event29/page2/index75`：`chat(29, "百战佣兵")`
+- `Map27/event29/page2/index80`：`chat`
+- `Map27/event29/page2/index90`：`i=$game_actors[$game_variables[1]+1]\`
+- `Map27/event29/page2/index91`：`.skills.size`
+- `Map27/event29/page2/index92`：`if $game_variables[180]==0`
+- `Map27/event29/page2/index93`：`$game_variables[180]=[]`
+- `Map27/event29/page2/index94`：`end`
+- `Map27/event29/page2/index95`：`$game_variables[180][i]="300"`
+- `Map29/event1/page1/index0`：`if $game_map.events[@event_id].x>21`
+- `Map29/event1/page1/index1`：`y=$game_map.events[@event_id].y`
+- `Map29/event1/page1/index2`：`$game_map.events[@event_id].newmoveto(3,y)`
+- `Map29/event1/page1/index3`：`end`
+- `Map29/event1/page1/index4`：`$movedevents[$game_map.map_id][@event_id]\`
+- `Map29/event1/page1/index5`：`=$game_map.he_at(@event_id)`
+- `Map29/event4/page1/index7`：`get_achievement(202) #勤恳好学`
+- `Map29/event21/page1/index0`：`if $game_map.events[@event_id].x>21`
+- `Map29/event21/page1/index1`：`y=$game_map.events[@event_id].y`
+- `Map29/event21/page1/index2`：`$game_map.events[@event_id].newmoveto(3,y)`
+- `Map29/event21/page1/index3`：`end`
+- `Map29/event21/page1/index4`：`$movedevents[$game_map.map_id][@event_id]\`
+- `Map29/event21/page1/index5`：`=$game_map.he_at(@event_id)`
+- `Map30/event19/page1/index0`：`if $game_map.events[@event_id].x<3`
+- `Map30/event19/page1/index1`：`y=$game_map.events[@event_id].y`
+- `Map30/event19/page1/index2`：`$game_map.events[@event_id].newmoveto(21,y)`
+- `Map30/event19/page1/index3`：`end`
+- `Map30/event19/page1/index4`：`$movedevents[$game_map.map_id][@event_id]\`
+- `Map30/event19/page1/index5`：`=$game_map.he_at(@event_id)`
+- `Map30/event20/page1/index0`：`if $game_map.events[@event_id].x<3`
+- `Map30/event20/page1/index1`：`y=$game_map.events[@event_id].y`
+- `Map30/event20/page1/index2`：`$game_map.events[@event_id].newmoveto(21,y)`
+- `Map30/event20/page1/index3`：`end`
+- `Map30/event20/page1/index4`：`$movedevents[$game_map.map_id][@event_id]\`
+- `Map30/event20/page1/index5`：`=$game_map.he_at(@event_id)`
+- `Map32/event17/page1/index0`：`x1=8;y1=1;x2=14;y2=1;@sw=true`
+- `Map32/event17/page1/index1`：`for y in y1...y2+1`
+- `Map32/event17/page1/index2`：`for x in x1...x2+1`
+- `Map32/event17/page1/index3`：`if $game_map.have_an_event?(x,y)`
+- `Map32/event17/page1/index4`：`@iid=$game_map.check_event(x,y)`
+- `Map32/event17/page1/index5`：`if $game_map.events[@iid]\`
+- `Map32/event17/page1/index6`：`.event.name[0,6]=="怪物"`
+- `Map32/event17/page1/index7`：`@sw=false;break`
+- `Map32/event17/page1/index8`：`end`
+- `Map32/event17/page1/index9`：`end`
+- `Map32/event17/page1/index10`：`end`
+- `Map32/event17/page1/index11`：`end`
+- `Map32/event23/page1/index0`：`x1=6;y1=12;x2=8;y2=12;@sw=true`
+- `Map32/event23/page1/index1`：`for y in y1...y2+1`
+- `Map32/event23/page1/index2`：`for x in x1...x2+1`
+- `Map32/event23/page1/index3`：`if $game_map.have_an_event?(x,y)`
+- `Map32/event23/page1/index4`：`@iid=$game_map.check_event(x,y)`
+- `Map32/event23/page1/index5`：`if $game_map.events[@iid]\`
+- `Map32/event23/page1/index6`：`.event.name[0,6]=="怪物"`
+- `Map32/event23/page1/index7`：`@sw=false;break`
+- `Map32/event23/page1/index8`：`end`
+- `Map32/event23/page1/index9`：`end`
+- `Map32/event23/page1/index10`：`end`
+- `Map32/event23/page1/index11`：`end`
+- `Map33/event4/page2/index0`：`x1=8;y1=3;x2=16;y2=11;@sw=true`
+- `Map33/event4/page2/index1`：`for y in y1...y2+1`
+- `Map33/event4/page2/index2`：`for x in x1...x2+1`
+- `Map33/event4/page2/index3`：`if $game_map.have_an_event?(x,y)`
+- `Map33/event4/page2/index4`：`@iid=$game_map.check_event(x,y)`
+- `Map33/event4/page2/index5`：`a=$game_map.events[@iid].event.name`
+- `Map33/event4/page2/index6`：`if a[0,6]=="怪物" && a[6,3].to_i!=33`
+- `Map33/event4/page2/index7`：`@sw=false;break`
+- `Map33/event4/page2/index8`：`end`
+- `Map33/event4/page2/index9`：`end`
+- `Map33/event4/page2/index10`：`end`
+- `Map33/event4/page2/index11`：`end`
+- `Map33/event5/page2/index0`：`x1=8;y1=3;x2=16;y2=11;@sw=true`
+- `Map33/event5/page2/index1`：`for y in y1...y2+1`
+- `Map33/event5/page2/index2`：`for x in x1...x2+1`
+- `Map33/event5/page2/index3`：`if $game_map.have_an_event?(x,y)`
+- `Map33/event5/page2/index4`：`@iid=$game_map.check_event(x,y)`
+- `Map33/event5/page2/index5`：`a=$game_map.events[@iid].event.name`
+- `Map33/event5/page2/index6`：`if a[0,6]=="怪物" && a[6,3].to_i!=33`
+- `Map33/event5/page2/index7`：`@sw=false;break`
+- `Map33/event5/page2/index8`：`end`
+- `Map33/event5/page2/index9`：`end`
+- `Map33/event5/page2/index10`：`end`
+- `Map33/event5/page2/index11`：`end`
+- `Map33/event6/page2/index0`：`x1=8;y1=3;x2=16;y2=11;@sw=true`
+- `Map33/event6/page2/index1`：`for y in y1...y2+1`
+- `Map33/event6/page2/index2`：`for x in x1...x2+1`
+- `Map33/event6/page2/index3`：`if $game_map.have_an_event?(x,y)`
+- `Map33/event6/page2/index4`：`@iid=$game_map.check_event(x,y)`
+- `Map33/event6/page2/index5`：`a=$game_map.events[@iid].event.name`
+- `Map33/event6/page2/index6`：`if a[0,6]=="怪物" && a[6,3].to_i!=33`
+- `Map33/event6/page2/index7`：`@sw=false;break`
+- `Map33/event6/page2/index8`：`end`
+- `Map33/event6/page2/index9`：`end`
+- `Map33/event6/page2/index10`：`end`
+- `Map33/event6/page2/index11`：`end`
+- `Map33/event7/page2/index0`：`x1=12;y1=10;x2=12;y2=10;@sw=true`
+- `Map33/event7/page2/index1`：`for y in y1...y2+1`
+- `Map33/event7/page2/index2`：`for x in x1...x2+1`
+- `Map33/event7/page2/index3`：`if $game_map.have_an_event?(x,y)`
+- `Map33/event7/page2/index4`：`@iid=$game_map.check_event(x,y)`
+- `Map33/event7/page2/index5`：`a=$game_map.events[@iid].event.name`
+- `Map33/event7/page2/index6`：`if a[0,6]=="怪物" && a[6,3].to_i!=33`
+- `Map33/event7/page2/index7`：`@sw=false;break`
+- `Map33/event7/page2/index8`：`end`
+- `Map33/event7/page2/index9`：`end`
+- `Map33/event7/page2/index10`：`end`
+- `Map33/event7/page2/index11`：`end`
+- `Map33/event7/page2/index16`：`x1=8;y1=9;x2=10;y2=11;@sw=true`
+- `Map33/event7/page2/index17`：`for y in y1...y2+1`
+- `Map33/event7/page2/index18`：`for x in x1...x2+1`
+- `Map33/event7/page2/index19`：`if $game_map.have_an_event?(x,y)`
+- `Map33/event7/page2/index20`：`@iid=$game_map.check_event(x,y)`
+- `Map33/event7/page2/index21`：`a=$game_map.events[@iid].event.name`
+- `Map33/event7/page2/index22`：`if a[0,6]=="怪物" && a[6,3].to_i!=33`
+- `Map33/event7/page2/index23`：`@sw=false;break`
+- `Map33/event7/page2/index24`：`end`
+- `Map33/event7/page2/index25`：`end`
+- `Map33/event7/page2/index26`：`end`
+- `Map33/event7/page2/index27`：`end`
+- `Map33/event9/page2/index0`：`x1=12;y1=10;x2=12;y2=10;@sw=true`
+- `Map33/event9/page2/index1`：`for y in y1...y2+1`
+- `Map33/event9/page2/index2`：`for x in x1...x2+1`
+- `Map33/event9/page2/index3`：`if $game_map.have_an_event?(x,y)`
+- `Map33/event9/page2/index4`：`@iid=$game_map.check_event(x,y)`
+- `Map33/event9/page2/index5`：`a=$game_map.events[@iid].event.name`
+- `Map33/event9/page2/index6`：`if a[0,6]=="怪物" && a[6,3].to_i!=33`
+- `Map33/event9/page2/index7`：`@sw=false;break`
+- `Map33/event9/page2/index8`：`end`
+- `Map33/event9/page2/index9`：`end`
+- `Map33/event9/page2/index10`：`end`
+- `Map33/event9/page2/index11`：`end`
+- `Map33/event9/page2/index16`：`x1=14;y1=9;x2=16;y2=11;@sw=true`
+- `Map33/event9/page2/index17`：`for y in y1...y2+1`
+- `Map33/event9/page2/index18`：`for x in x1...x2+1`
+- `Map33/event9/page2/index19`：`if $game_map.have_an_event?(x,y)`
+- `Map33/event9/page2/index20`：`@iid=$game_map.check_event(x,y)`
+- `Map33/event9/page2/index21`：`a=$game_map.events[@iid].event.name`
+- `Map33/event9/page2/index22`：`if a[0,6]=="怪物" && a[6,3].to_i!=33`
+- `Map33/event9/page2/index23`：`@sw=false;break`
+- `Map33/event9/page2/index24`：`end`
+- `Map33/event9/page2/index25`：`end`
+- `Map33/event9/page2/index26`：`end`
+- `Map33/event9/page2/index27`：`end`
+- `Map33/event11/page2/index0`：`x1=15;y1=7;x2=15;y2=7;@sw=true`
+- `Map33/event11/page2/index1`：`for y in y1...y2+1`
+- `Map33/event11/page2/index2`：`for x in x1...x2+1`
+- `Map33/event11/page2/index3`：`if $game_map.have_an_event?(x,y)`
+- `Map33/event11/page2/index4`：`@iid=$game_map.check_event(x,y)`
+- `Map33/event11/page2/index5`：`a=$game_map.events[@iid].event.name`
+- `Map33/event11/page2/index6`：`if a[0,6]=="怪物" && a[6,3].to_i!=33`
+- `Map33/event11/page2/index7`：`@sw=false;break`
+- `Map33/event11/page2/index8`：`end`
+- `Map33/event11/page2/index9`：`end`
+- `Map33/event11/page2/index10`：`end`
+- `Map33/event11/page2/index11`：`end`
+- `Map33/event11/page2/index16`：`x1=14;y1=9;x2=16;y2=11;@sw=true`
+- `Map33/event11/page2/index17`：`for y in y1...y2+1`
+- `Map33/event11/page2/index18`：`for x in x1...x2+1`
+- `Map33/event11/page2/index19`：`if $game_map.have_an_event?(x,y)`
+- `Map33/event11/page2/index20`：`@iid=$game_map.check_event(x,y)`
+- `Map33/event11/page2/index21`：`a=$game_map.events[@iid].event.name`
+- `Map33/event11/page2/index22`：`if a[0,6]=="怪物" && a[6,3].to_i!=33`
+- `Map33/event11/page2/index23`：`@sw=false;break`
+- `Map33/event11/page2/index24`：`end`
+- `Map33/event11/page2/index25`：`end`
+- `Map33/event11/page2/index26`：`end`
+- `Map33/event11/page2/index27`：`end`
+- `Map33/event12/page2/index0`：`x1=15;y1=7;x2=15;y2=7;@sw=true`
+- `Map33/event12/page2/index1`：`for y in y1...y2+1`
+- `Map33/event12/page2/index2`：`for x in x1...x2+1`
+- `Map33/event12/page2/index3`：`if $game_map.have_an_event?(x,y)`
+- `Map33/event12/page2/index4`：`@iid=$game_map.check_event(x,y)`
+- `Map33/event12/page2/index5`：`a=$game_map.events[@iid].event.name`
+- `Map33/event12/page2/index6`：`if a[0,6]=="怪物" && a[6,3].to_i!=33`
+- `Map33/event12/page2/index7`：`@sw=false;break`
+- `Map33/event12/page2/index8`：`end`
+- `Map33/event12/page2/index9`：`end`
+- `Map33/event12/page2/index10`：`end`
+- `Map33/event12/page2/index11`：`end`
+- `Map33/event12/page2/index16`：`x1=14;y1=3;x2=16;y2=5;@sw=true`
+- `Map33/event12/page2/index17`：`for y in y1...y2+1`
+- `Map33/event12/page2/index18`：`for x in x1...x2+1`
+- `Map33/event12/page2/index19`：`if $game_map.have_an_event?(x,y)`
+- `Map33/event12/page2/index20`：`@iid=$game_map.check_event(x,y)`
+- `Map33/event12/page2/index21`：`a=$game_map.events[@iid].event.name`
+- `Map33/event12/page2/index22`：`if a[0,6]=="怪物" && a[6,3].to_i!=33`
+- `Map33/event12/page2/index23`：`@sw=false;break`
+- `Map33/event12/page2/index24`：`end`
+- `Map33/event12/page2/index25`：`end`
+- `Map33/event12/page2/index26`：`end`
+- `Map33/event12/page2/index27`：`end`
+- `Map33/event13/page2/index0`：`x1=12;y1=4;x2=12;y2=4;@sw=true`
+- `Map33/event13/page2/index1`：`for y in y1...y2+1`
+- `Map33/event13/page2/index2`：`for x in x1...x2+1`
+- `Map33/event13/page2/index3`：`if $game_map.have_an_event?(x,y)`
+- `Map33/event13/page2/index4`：`@iid=$game_map.check_event(x,y)`
+- `Map33/event13/page2/index5`：`a=$game_map.events[@iid].event.name`
+- `Map33/event13/page2/index6`：`if a[0,6]=="怪物" && a[6,3].to_i!=33`
+- `Map33/event13/page2/index7`：`@sw=false;break`
+- `Map33/event13/page2/index8`：`end`
+- `Map33/event13/page2/index9`：`end`
+- `Map33/event13/page2/index10`：`end`
+- `Map33/event13/page2/index11`：`end`
+- `Map33/event13/page2/index16`：`x1=14;y1=3;x2=16;y2=5;@sw=true`
+- `Map33/event13/page2/index17`：`for y in y1...y2+1`
+- `Map33/event13/page2/index18`：`for x in x1...x2+1`
+- `Map33/event13/page2/index19`：`if $game_map.have_an_event?(x,y)`
+- `Map33/event13/page2/index20`：`@iid=$game_map.check_event(x,y)`
+- `Map33/event13/page2/index21`：`a=$game_map.events[@iid].event.name`
+- `Map33/event13/page2/index22`：`if a[0,6]=="怪物" && a[6,3].to_i!=33`
+- `Map33/event13/page2/index23`：`@sw=false;break`
+- `Map33/event13/page2/index24`：`end`
+- `Map33/event13/page2/index25`：`end`
+- `Map33/event13/page2/index26`：`end`
+- `Map33/event13/page2/index27`：`end`
+- `Map33/event14/page2/index0`：`x1=12;y1=7;x2=12;y2=7;@sw=true`
+- `Map33/event14/page2/index1`：`for y in y1...y2+1`
+- `Map33/event14/page2/index2`：`for x in x1...x2+1`
+- `Map33/event14/page2/index3`：`if $game_map.have_an_event?(x,y)`
+- `Map33/event14/page2/index4`：`@iid=$game_map.check_event(x,y)`
+- `Map33/event14/page2/index5`：`if $game_map.events[@iid]\`
+- `Map33/event14/page2/index6`：`.event.name[0,6]=="怪物"`
+- `Map33/event14/page2/index7`：`@sw=false;break`
+- `Map33/event14/page2/index8`：`end`
+- `Map33/event14/page2/index9`：`end`
+- `Map33/event14/page2/index10`：`end`
+- `Map33/event14/page2/index11`：`end`
+- `Map33/event15/page2/index0`：`x1=12;y1=7;x2=12;y2=7;@sw=true`
+- `Map33/event15/page2/index1`：`for y in y1...y2+1`
+- `Map33/event15/page2/index2`：`for x in x1...x2+1`
+- `Map33/event15/page2/index3`：`if $game_map.have_an_event?(x,y)`
+- `Map33/event15/page2/index4`：`@iid=$game_map.check_event(x,y)`
+- `Map33/event15/page2/index5`：`if $game_map.events[@iid]\`
+- `Map33/event15/page2/index6`：`.event.name[0,6]=="怪物"`
+- `Map33/event15/page2/index7`：`@sw=false;break`
+- `Map33/event15/page2/index8`：`end`
+- `Map33/event15/page2/index9`：`end`
+- `Map33/event15/page2/index10`：`end`
+- `Map33/event15/page2/index11`：`end`
+- `Map33/event16/page2/index0`：`x1=12;y1=7;x2=12;y2=7;@sw=true`
+- `Map33/event16/page2/index1`：`for y in y1...y2+1`
+- `Map33/event16/page2/index2`：`for x in x1...x2+1`
+- `Map33/event16/page2/index3`：`if $game_map.have_an_event?(x,y)`
+- `Map33/event16/page2/index4`：`@iid=$game_map.check_event(x,y)`
+- `Map33/event16/page2/index5`：`if $game_map.events[@iid]\`
+- `Map33/event16/page2/index6`：`.event.name[0,6]=="怪物"`
+- `Map33/event16/page2/index7`：`@sw=false;break`
+- `Map33/event16/page2/index8`：`end`
+- `Map33/event16/page2/index9`：`end`
+- `Map33/event16/page2/index10`：`end`
+- `Map33/event16/page2/index11`：`end`
+- `Map33/event17/page2/index0`：`x1=12;y1=7;x2=12;y2=7;@sw=true`
+- `Map33/event17/page2/index1`：`for y in y1...y2+1`
+- `Map33/event17/page2/index2`：`for x in x1...x2+1`
+- `Map33/event17/page2/index3`：`if $game_map.have_an_event?(x,y)`
+- `Map33/event17/page2/index4`：`@iid=$game_map.check_event(x,y)`
+- `Map33/event17/page2/index5`：`if $game_map.events[@iid]\`
+- `Map33/event17/page2/index6`：`.event.name[0,6]=="怪物"`
+- `Map33/event17/page2/index7`：`@sw=false;break`
+- `Map33/event17/page2/index8`：`end`
+- `Map33/event17/page2/index9`：`end`
+- `Map33/event17/page2/index10`：`end`
+- `Map33/event17/page2/index11`：`end`
+- `Map33/event23/page2/index0`：`x1=12;y1=4;x2=12;y2=4;@sw=true`
+- `Map33/event23/page2/index1`：`for y in y1...y2+1`
+- `Map33/event23/page2/index2`：`for x in x1...x2+1`
+- `Map33/event23/page2/index3`：`if $game_map.have_an_event?(x,y)`
+- `Map33/event23/page2/index4`：`@iid=$game_map.check_event(x,y)`
+- `Map33/event23/page2/index5`：`a=$game_map.events[@iid].event.name`
+- `Map33/event23/page2/index6`：`if a[0,6]=="怪物" && a[6,3].to_i!=33`
+- `Map33/event23/page2/index7`：`@sw=false;break`
+- `Map33/event23/page2/index8`：`end`
+- `Map33/event23/page2/index9`：`end`
+- `Map33/event23/page2/index10`：`end`
+- `Map33/event23/page2/index11`：`end`
+- `Map33/event23/page2/index16`：`x1=8;y1=3;x2=10;y2=5;@sw=true`
+- `Map33/event23/page2/index17`：`for y in y1...y2+1`
+- `Map33/event23/page2/index18`：`for x in x1...x2+1`
+- `Map33/event23/page2/index19`：`if $game_map.have_an_event?(x,y)`
+- `Map33/event23/page2/index20`：`@iid=$game_map.check_event(x,y)`
+- `Map33/event23/page2/index21`：`a=$game_map.events[@iid].event.name`
+- `Map33/event23/page2/index22`：`if a[0,6]=="怪物" && a[6,3].to_i!=33`
+- `Map33/event23/page2/index23`：`@sw=false;break`
+- `Map33/event23/page2/index24`：`end`
+- `Map33/event23/page2/index25`：`end`
+- `Map33/event23/page2/index26`：`end`
+- `Map33/event23/page2/index27`：`end`
+- `Map33/event24/page2/index0`：`x1=9;y1=7;x2=9;y2=7;@sw=true`
+- `Map33/event24/page2/index1`：`for y in y1...y2+1`
+- `Map33/event24/page2/index2`：`for x in x1...x2+1`
+- `Map33/event24/page2/index3`：`if $game_map.have_an_event?(x,y)`
+- `Map33/event24/page2/index4`：`@iid=$game_map.check_event(x,y)`
+- `Map33/event24/page2/index5`：`a=$game_map.events[@iid].event.name`
+- `Map33/event24/page2/index6`：`if a[0,6]=="怪物" && a[6,3].to_i!=33`
+- `Map33/event24/page2/index7`：`@sw=false;break`
+- `Map33/event24/page2/index8`：`end`
+- `Map33/event24/page2/index9`：`end`
+- `Map33/event24/page2/index10`：`end`
+- `Map33/event24/page2/index11`：`end`
+- `Map33/event24/page2/index16`：`x1=8;y1=3;x2=10;y2=5;@sw=true`
+- `Map33/event24/page2/index17`：`for y in y1...y2+1`
+- `Map33/event24/page2/index18`：`for x in x1...x2+1`
+- `Map33/event24/page2/index19`：`if $game_map.have_an_event?(x,y)`
+- `Map33/event24/page2/index20`：`@iid=$game_map.check_event(x,y)`
+- `Map33/event24/page2/index21`：`a=$game_map.events[@iid].event.name`
+- `Map33/event24/page2/index22`：`if a[0,6]=="怪物" && a[6,3].to_i!=33`
+- `Map33/event24/page2/index23`：`@sw=false;break`
+- `Map33/event24/page2/index24`：`end`
+- `Map33/event24/page2/index25`：`end`
+- `Map33/event24/page2/index26`：`end`
+- `Map33/event24/page2/index27`：`end`
+- `Map33/event25/page2/index0`：`x1=9;y1=7;x2=9;y2=7;@sw=true`
+- `Map33/event25/page2/index1`：`for y in y1...y2+1`
+- `Map33/event25/page2/index2`：`for x in x1...x2+1`
+- `Map33/event25/page2/index3`：`if $game_map.have_an_event?(x,y)`
+- `Map33/event25/page2/index4`：`@iid=$game_map.check_event(x,y)`
+- `Map33/event25/page2/index5`：`a=$game_map.events[@iid].event.name`
+- `Map33/event25/page2/index6`：`if a[0,6]=="怪物" && a[6,3].to_i!=33`
+- `Map33/event25/page2/index7`：`@sw=false;break`
+- `Map33/event25/page2/index8`：`end`
+- `Map33/event25/page2/index9`：`end`
+- `Map33/event25/page2/index10`：`end`
+- `Map33/event25/page2/index11`：`end`
+- `Map33/event25/page2/index16`：`x1=8;y1=9;x2=10;y2=11;@sw=true`
+- `Map33/event25/page2/index17`：`for y in y1...y2+1`
+- `Map33/event25/page2/index18`：`for x in x1...x2+1`
+- `Map33/event25/page2/index19`：`if $game_map.have_an_event?(x,y)`
+- `Map33/event25/page2/index20`：`@iid=$game_map.check_event(x,y)`
+- `Map33/event25/page2/index21`：`a=$game_map.events[@iid].event.name`
+- `Map33/event25/page2/index22`：`if a[0,6]=="怪物" && a[6,3].to_i!=33`
+- `Map33/event25/page2/index23`：`@sw=false;break`
+- `Map33/event25/page2/index24`：`end`
+- `Map33/event25/page2/index25`：`end`
+- `Map33/event25/page2/index26`：`end`
+- `Map33/event25/page2/index27`：`end`
+- `Map33/event26/page2/index0`：`x1=8;y1=3;x2=16;y2=11;@sw=true`
+- `Map33/event26/page2/index1`：`for y in y1...y2+1`
+- `Map33/event26/page2/index2`：`for x in x1...x2+1`
+- `Map33/event26/page2/index3`：`if $game_map.have_an_event?(x,y)`
+- `Map33/event26/page2/index4`：`@iid=$game_map.check_event(x,y)`
+- `Map33/event26/page2/index5`：`a=$game_map.events[@iid].event.name`
+- `Map33/event26/page2/index6`：`if a[0,6]=="怪物" && a[6,3].to_i!=33`
+- `Map33/event26/page2/index7`：`@sw=false;break`
+- `Map33/event26/page2/index8`：`end`
+- `Map33/event26/page2/index9`：`end`
+- `Map33/event26/page2/index10`：`end`
+- `Map33/event26/page2/index11`：`end`
+- `Map39/event32/page1/index0`：`$mapdamage_obj.clear`
+- `Map39/event32/page1/index134`：`get_achievement(2)`
+- `Map39/event33/page1/index0`：`actor=$game_actors[$game_variables[1]+1]`
+- `Map39/event33/page1/index1`：`for i in 0...6`
+- `Map39/event33/page1/index2`：`if actor.equip_id[i]==5`
+- `Map39/event33/page1/index3`：`actor.equip(i,0)`
+- `Map39/event33/page1/index4`：`end`
+- `Map39/event33/page1/index5`：`end`
+- `Map39/event33/page1/index9`：`$mapdamage_obj.clear`
+- `Map39/event33/page1/index150`：`a=15`
+- `Map39/event33/page1/index151`：`$game_map.events[a].event.name=\`
+- `Map39/event33/page1/index152`：`  "dead"`
+- `Map39/event33/page1/index153`：`if $game_variables[41].include?(@map_id)==\`
+- `Map39/event33/page1/index154`：`    false`
+- `Map39/event33/page1/index155`：` $game_variables[41][@map_id]=[]`
+- `Map39/event33/page1/index156`：`end`
+- `Map39/event33/page1/index157`：`$game_variables[41][@map_id].\`
+- `Map39/event33/page1/index158`：`    insert 0,a`
+- `Map39/event33/page1/index159`：`key = [$game_map.map_id,15,"A"]`
+- `Map39/event33/page1/index160`：`$game_self_switches[key] = true`
+- `Map39/event33/page1/index167`：`a=4`
+- `Map39/event33/page1/index168`：`$game_map.events[a].event.name=\`
+- `Map39/event33/page1/index169`：`  "dead"`
+- `Map39/event33/page1/index170`：`if $game_variables[41].include?(@map_id)==\`
+- `Map39/event33/page1/index171`：`    false`
+- `Map39/event33/page1/index172`：` $game_variables[41][@map_id]=[]`
+- `Map39/event33/page1/index173`：`end`
+- `Map39/event33/page1/index174`：`$game_variables[41][@map_id].\`
+- `Map39/event33/page1/index175`：`    insert 0,a`
+- `Map39/event33/page1/index176`：`key = [$game_map.map_id,4,"A"]`
+- `Map39/event33/page1/index177`：`$game_self_switches[key] = true`
+- `Map39/event33/page1/index183`：`a=14`
+- `Map39/event33/page1/index184`：`$game_map.events[a].event.name=\`
+- `Map39/event33/page1/index185`：`  "dead"`
+- `Map39/event33/page1/index186`：`if $game_variables[41].include?(@map_id)==\`
+- `Map39/event33/page1/index187`：`    false`
+- `Map39/event33/page1/index188`：` $game_variables[41][@map_id]=[]`
+- `Map39/event33/page1/index189`：`end`
+- `Map39/event33/page1/index190`：`$game_variables[41][@map_id].\`
+- `Map39/event33/page1/index191`：`    insert 0,a`
+- `Map39/event33/page1/index192`：`key = [$game_map.map_id,14,"A"]`
+- `Map39/event33/page1/index193`：`$game_self_switches[key] = true`
+- `Map39/event33/page1/index224`：`$mapdamage_obj.refresh`
+- `Map39/event41/page1/index2`：`$scene = Scene_Shop_Va.new(2)   `
+- `Map40/event1/page1/index5`：`@key = [27,28,"A"]`
+- `Map42/event1/page1/index0`：`x1=7;y1=7;x2=7;y2=7;@sw=true`
+- `Map42/event1/page1/index1`：`for y in y1...y2+1`
+- `Map42/event1/page1/index2`：`for x in x1...x2+1`
+- `Map42/event1/page1/index3`：`if $game_map.have_an_event?(x,y)`
+- `Map42/event1/page1/index4`：`@iid=$game_map.check_event(x,y)`
+- `Map42/event1/page1/index5`：`if $game_map.events[@iid]\`
+- `Map42/event1/page1/index6`：`.event.name[0,6]=="怪物"`
+- `Map42/event1/page1/index7`：`@sw=false;break`
+- `Map42/event1/page1/index8`：`end`
+- `Map42/event1/page1/index9`：`end`
+- `Map42/event1/page1/index10`：`end`
+- `Map42/event1/page1/index11`：`end`
+- `Map42/event2/page1/index0`：`x1=7;y1=7;x2=7;y2=7;@sw=true`
+- `Map42/event2/page1/index1`：`for y in y1...y2+1`
+- `Map42/event2/page1/index2`：`for x in x1...x2+1`
+- `Map42/event2/page1/index3`：`if $game_map.have_an_event?(x,y)`
+- `Map42/event2/page1/index4`：`@iid=$game_map.check_event(x,y)`
+- `Map42/event2/page1/index5`：`if $game_map.events[@iid]\`
+- `Map42/event2/page1/index6`：`.event.name[0,6]=="怪物"`
+- `Map42/event2/page1/index7`：`@sw=false;break`
+- `Map42/event2/page1/index8`：`end`
+- `Map42/event2/page1/index9`：`end`
+- `Map42/event2/page1/index10`：`end`
+- `Map42/event2/page1/index11`：`end`
+- `Map42/event4/page1/index0`：`x1=7;y1=7;x2=7;y2=7;@sw=true`
+- `Map42/event4/page1/index1`：`for y in y1...y2+1`
+- `Map42/event4/page1/index2`：`for x in x1...x2+1`
+- `Map42/event4/page1/index3`：`if $game_map.have_an_event?(x,y)`
+- `Map42/event4/page1/index4`：`@iid=$game_map.check_event(x,y)`
+- `Map42/event4/page1/index5`：`if $game_map.events[@iid]\`
+- `Map42/event4/page1/index6`：`.event.name[0,6]=="怪物"`
+- `Map42/event4/page1/index7`：`@sw=false;break`
+- `Map42/event4/page1/index8`：`end`
+- `Map42/event4/page1/index9`：`end`
+- `Map42/event4/page1/index10`：`end`
+- `Map42/event4/page1/index11`：`end`
+- `Map42/event5/page1/index0`：`x1=17;y1=7;x2=17;y2=7;@sw=true`
+- `Map42/event5/page1/index1`：`for y in y1...y2+1`
+- `Map42/event5/page1/index2`：`for x in x1...x2+1`
+- `Map42/event5/page1/index3`：`if $game_map.have_an_event?(x,y)`
+- `Map42/event5/page1/index4`：`@iid=$game_map.check_event(x,y)`
+- `Map42/event5/page1/index5`：`if $game_map.events[@iid]\`
+- `Map42/event5/page1/index6`：`.event.name[0,6]=="怪物"`
+- `Map42/event5/page1/index7`：`@sw=false;break`
+- `Map42/event5/page1/index8`：`end`
+- `Map42/event5/page1/index9`：`end`
+- `Map42/event5/page1/index10`：`end`
+- `Map42/event5/page1/index11`：`end`
+- `Map42/event6/page1/index0`：`x1=17;y1=7;x2=17;y2=7;@sw=true`
+- `Map42/event6/page1/index1`：`for y in y1...y2+1`
+- `Map42/event6/page1/index2`：`for x in x1...x2+1`
+- `Map42/event6/page1/index3`：`if $game_map.have_an_event?(x,y)`
+- `Map42/event6/page1/index4`：`@iid=$game_map.check_event(x,y)`
+- `Map42/event6/page1/index5`：`if $game_map.events[@iid]\`
+- `Map42/event6/page1/index6`：`.event.name[0,6]=="怪物"`
+- `Map42/event6/page1/index7`：`@sw=false;break`
+- `Map42/event6/page1/index8`：`end`
+- `Map42/event6/page1/index9`：`end`
+- `Map42/event6/page1/index10`：`end`
+- `Map42/event6/page1/index11`：`end`
+- `Map42/event9/page1/index0`：`x1=17;y1=7;x2=17;y2=7;@sw=true`
+- `Map42/event9/page1/index1`：`for y in y1...y2+1`
+- `Map42/event9/page1/index2`：`for x in x1...x2+1`
+- `Map42/event9/page1/index3`：`if $game_map.have_an_event?(x,y)`
+- `Map42/event9/page1/index4`：`@iid=$game_map.check_event(x,y)`
+- `Map42/event9/page1/index5`：`if $game_map.events[@iid]\`
+- `Map42/event9/page1/index6`：`.event.name[0,6]=="怪物"`
+- `Map42/event9/page1/index7`：`@sw=false;break`
+- `Map42/event9/page1/index8`：`end`
+- `Map42/event9/page1/index9`：`end`
+- `Map42/event9/page1/index10`：`end`
+- `Map42/event9/page1/index11`：`end`
+- `Map42/event11/page1/index0`：`x1=7;y1=7;x2=7;y2=7;@sw=true`
+- `Map42/event11/page1/index1`：`for y in y1...y2+1`
+- `Map42/event11/page1/index2`：`for x in x1...x2+1`
+- `Map42/event11/page1/index3`：`if $game_map.have_an_event?(x,y)`
+- `Map42/event11/page1/index4`：`@iid=$game_map.check_event(x,y)`
+- `Map42/event11/page1/index5`：`if $game_map.events[@iid]\`
+- `Map42/event11/page1/index6`：`.event.name[0,6]=="怪物"`
+- `Map42/event11/page1/index7`：`@sw=false;break`
+- `Map42/event11/page1/index8`：`end`
+- `Map42/event11/page1/index9`：`end`
+- `Map42/event11/page1/index10`：`end`
+- `Map42/event11/page1/index11`：`end`
+- `Map42/event12/page1/index0`：`x1=7;y1=7;x2=7;y2=7;@sw=true`
+- `Map42/event12/page1/index1`：`for y in y1...y2+1`
+- `Map42/event12/page1/index2`：`for x in x1...x2+1`
+- `Map42/event12/page1/index3`：`if $game_map.have_an_event?(x,y)`
+- `Map42/event12/page1/index4`：`@iid=$game_map.check_event(x,y)`
+- `Map42/event12/page1/index5`：`if $game_map.events[@iid]\`
+- `Map42/event12/page1/index6`：`.event.name[0,6]=="怪物"`
+- `Map42/event12/page1/index7`：`@sw=false;break`
+- `Map42/event12/page1/index8`：`end`
+- `Map42/event12/page1/index9`：`end`
+- `Map42/event12/page1/index10`：`end`
+- `Map42/event12/page1/index11`：`end`
+- `Map42/event13/page1/index0`：`x1=17;y1=7;x2=17;y2=7;@sw=true`
+- `Map42/event13/page1/index1`：`for y in y1...y2+1`
+- `Map42/event13/page1/index2`：`for x in x1...x2+1`
+- `Map42/event13/page1/index3`：`if $game_map.have_an_event?(x,y)`
+- `Map42/event13/page1/index4`：`@iid=$game_map.check_event(x,y)`
+- `Map42/event13/page1/index5`：`if $game_map.events[@iid]\`
+- `Map42/event13/page1/index6`：`.event.name[0,6]=="怪物"`
+- `Map42/event13/page1/index7`：`@sw=false;break`
+- `Map42/event13/page1/index8`：`end`
+- `Map42/event13/page1/index9`：`end`
+- `Map42/event13/page1/index10`：`end`
+- `Map42/event13/page1/index11`：`end`
+- `Map42/event16/page1/index12`：`a=15`
+- `Map42/event16/page1/index13`：`$game_map.events[a].event.name=\`
+- `Map42/event16/page1/index14`：`  "dead"`
+- `Map42/event16/page1/index15`：`if $game_variables[41].include?(@map_id)==\`
+- `Map42/event16/page1/index16`：`    false`
+- `Map42/event16/page1/index17`：` $game_variables[41][@map_id]=[]`
+- `Map42/event16/page1/index18`：`end`
+- `Map42/event16/page1/index19`：`$game_variables[41][@map_id].\`
+- `Map42/event16/page1/index20`：`    insert 0,a`
+- `Map42/event16/page1/index21`：`key = [$game_map.map_id,15,"A"]`
+- `Map42/event16/page1/index22`：`$game_self_switches[key] = true`
+- `Map42/event16/page1/index23`：`$mapdamage_obj.clear`
+- `Map42/event16/page1/index34`：`key = [$game_map.map_id,14,"A"]`
+- `Map42/event16/page1/index35`：`$game_self_switches[key] = true`
+- `Map42/event20/page1/index0`：`x1=17;y1=7;x2=17;y2=7;@sw=true`
+- `Map42/event20/page1/index1`：`for y in y1...y2+1`
+- `Map42/event20/page1/index2`：`for x in x1...x2+1`
+- `Map42/event20/page1/index3`：`if $game_map.have_an_event?(x,y)`
+- `Map42/event20/page1/index4`：`@iid=$game_map.check_event(x,y)`
+- `Map42/event20/page1/index5`：`if $game_map.events[@iid]\`
+- `Map42/event20/page1/index6`：`.event.name[0,6]=="怪物"`
+- `Map42/event20/page1/index7`：`@sw=false;break`
+- `Map42/event20/page1/index8`：`end`
+- `Map42/event20/page1/index9`：`end`
+- `Map42/event20/page1/index10`：`end`
+- `Map42/event20/page1/index11`：`end`
+- `Map43/event2/page1/index55`：`a=1`
+- `Map43/event2/page1/index56`：`$game_map.events[a].event.name=\`
+- `Map43/event2/page1/index57`：`  "dead"`
+- `Map43/event2/page1/index58`：`if $game_variables[41].include?(@map_id)==\`
+- `Map43/event2/page1/index59`：`    false`
+- `Map43/event2/page1/index60`：` $game_variables[41][@map_id]=[]`
+- `Map43/event2/page1/index61`：`end`
+- `Map43/event2/page1/index62`：`$game_variables[41][@map_id].\`
+- `Map43/event2/page1/index63`：`    insert 0,a`
+- `Map43/event2/page1/index64`：`key = [$game_map.map_id,1,"A"]`
+- `Map43/event2/page1/index65`：`$game_self_switches[key] = true`
+- `Map43/event2/page1/index66`：`$mapdamage_obj.clear`
+- `Map43/event2/page1/index111`：`chat(4, "未知存在")`
+- `Map43/event2/page1/index113`：`chat`
+- `Map43/event2/page1/index120`：`chat(4, "未知存在")`
+- `Map43/event2/page1/index125`：`chat`
+- `Map43/event2/page1/index129`：`chat(4, "未知存在")`
+- `Map43/event2/page1/index134`：`chat(2, "阿珐莉娅")`
+- `Map43/event2/page1/index141`：`chat(4, "未知存在")`
+- `Map43/event2/page1/index144`：`chat(2, "阿珐莉娅")`
+- `Map43/event2/page1/index148`：`chat(4, "未知存在")`
+- `Map43/event2/page1/index152`：`chat(2, "阿珐莉娅")`
+- `Map43/event2/page1/index158`：`chat(4, "戴蒙·莱尼克")`
+- `Map43/event2/page1/index161`：`chat(2, "阿珐莉娅")`
+- `Map43/event2/page1/index165`：`chat(4, "戴蒙·莱尼克")`
+- `Map43/event2/page1/index172`：`chat(2, "阿珐莉娅")`
+- `Map43/event2/page1/index178`：`chat(4, "戴蒙·莱尼克")`
+- `Map43/event2/page1/index182`：`chat(2, "阿珐莉娅")`
+- `Map43/event2/page1/index186`：`chat(4, "戴蒙·莱尼克")`
+- `Map43/event2/page1/index188`：`chat`
+- `Map43/event2/page1/index199`：`chat(4, "戴蒙·莱尼克")`
+- `Map43/event2/page1/index204`：`chat`
+- `Map43/event2/page1/index207`：`chat(4, "戴蒙·莱尼克")`
+- `Map43/event2/page1/index215`：`chat`
+- `Map43/event2/page1/index218`：`chat(4, "戴蒙·莱尼克")`
+- `Map43/event2/page1/index228`：`chat(2, "阿珐莉娅")`
+- `Map43/event2/page1/index231`：`chat(4, "戴蒙·莱尼克")`
+- `Map43/event2/page1/index238`：`chat`
+- `Map43/event2/page1/index242`：`chat(4, "戴蒙·莱尼克")`
+- `Map43/event2/page1/index251`：`chat(2, "阿珐莉娅")`
+- `Map43/event2/page1/index254`：`chat(4, "戴蒙·莱尼克")`
+- `Map43/event2/page1/index268`：`chat(2, "阿珐莉娅")`
+- `Map43/event2/page1/index278`：`chat`
+- `Map43/event2/page1/index285`：`chat(2, "阿珐莉娅")`
+- `Map43/event2/page1/index293`：`chat`
+- `Map43/event2/page1/index297`：`chat(2, "阿珐莉娅")`
+- `Map43/event2/page1/index302`：`chat`
+- `Map43/event2/page1/index305`：`chat(2, "阿珐莉娅")`
+- `Map43/event2/page1/index313`：`chat`
+- `Map44/event12/page1/index0`：`x1=12;y1=7;x2=12;y2=7;@sw=true`
+- `Map44/event12/page1/index1`：`for y in y1...y2+1`
+- `Map44/event12/page1/index2`：`for x in x1...x2+1`
+- `Map44/event12/page1/index3`：`if $game_map.have_an_event?(x,y)`
+- `Map44/event12/page1/index4`：`@iid=$game_map.check_event(x,y)`
+- `Map44/event12/page1/index5`：`if $game_map.events[@iid]\`
+- `Map44/event12/page1/index6`：`.event.name[0,6]=="怪物"`
+- `Map44/event12/page1/index7`：`@sw=false;break`
+- `Map44/event12/page1/index8`：`end`
+- `Map44/event12/page1/index9`：`end`
+- `Map44/event12/page1/index10`：`end`
+- `Map44/event12/page1/index11`：`end`
+- `Map48/event8/page2/index7`：`chat(6, "重甲佣兵")`
+- `Map48/event8/page2/index9`：`chat(7, "重甲佣兵")`
+- `Map48/event8/page2/index11`：`chat(6, "重甲佣兵")`
+- `Map48/event8/page2/index13`：`chat`
+- `Map48/event9/page1/index0`：`x1=12;y1=7;x2=12;y2=9;@sw=true`
+- `Map48/event9/page1/index1`：`for y in y1...y2+1`
+- `Map48/event9/page1/index2`：`for x in x1...x2+1`
+- `Map48/event9/page1/index3`：`if $game_map.have_an_event?(x,y)`
+- `Map48/event9/page1/index4`：`@iid=$game_map.check_event(x,y)`
+- `Map48/event9/page1/index5`：`if $game_map.events[@iid]\`
+- `Map48/event9/page1/index6`：`.event.name[0,6]=="怪物"`
+- `Map48/event9/page1/index7`：`@sw=false;break`
+- `Map48/event9/page1/index8`：`end`
+- `Map48/event9/page1/index9`：`end`
+- `Map48/event9/page1/index10`：`end`
+- `Map48/event9/page1/index11`：`end`
+- `Map48/event10/page1/index0`：`x1=12;y1=7;x2=12;y2=9;@sw=true`
+- `Map48/event10/page1/index1`：`for y in y1...y2+1`
+- `Map48/event10/page1/index2`：`for x in x1...x2+1`
+- `Map48/event10/page1/index3`：`if $game_map.have_an_event?(x,y)`
+- `Map48/event10/page1/index4`：`@iid=$game_map.check_event(x,y)`
+- `Map48/event10/page1/index5`：`if $game_map.events[@iid]\`
+- `Map48/event10/page1/index6`：`.event.name[0,6]=="怪物"`
+- `Map48/event10/page1/index7`：`@sw=false;break`
+- `Map48/event10/page1/index8`：`end`
+- `Map48/event10/page1/index9`：`end`
+- `Map48/event10/page1/index10`：`end`
+- `Map48/event10/page1/index11`：`end`
+- `Map48/event11/page1/index0`：`x1=12;y1=7;x2=12;y2=9;@sw=true`
+- `Map48/event11/page1/index1`：`for y in y1...y2+1`
+- `Map48/event11/page1/index2`：`for x in x1...x2+1`
+- `Map48/event11/page1/index3`：`if $game_map.have_an_event?(x,y)`
+- `Map48/event11/page1/index4`：`@iid=$game_map.check_event(x,y)`
+- `Map48/event11/page1/index5`：`if $game_map.events[@iid]\`
+- `Map48/event11/page1/index6`：`.event.name[0,6]=="怪物"`
+- `Map48/event11/page1/index7`：`@sw=false;break`
+- `Map48/event11/page1/index8`：`end`
+- `Map48/event11/page1/index9`：`end`
+- `Map48/event11/page1/index10`：`end`
+- `Map48/event11/page1/index11`：`end`
+- `Map48/event12/page1/index0`：`x1=12;y1=7;x2=12;y2=9;@sw=true`
+- `Map48/event12/page1/index1`：`for y in y1...y2+1`
+- `Map48/event12/page1/index2`：`for x in x1...x2+1`
+- `Map48/event12/page1/index3`：`if $game_map.have_an_event?(x,y)`
+- `Map48/event12/page1/index4`：`@iid=$game_map.check_event(x,y)`
+- `Map48/event12/page1/index5`：`if $game_map.events[@iid]\`
+- `Map48/event12/page1/index6`：`.event.name[0,6]=="怪物"`
+- `Map48/event12/page1/index7`：`@sw=false;break`
+- `Map48/event12/page1/index8`：`end`
+- `Map48/event12/page1/index9`：`end`
+- `Map48/event12/page1/index10`：`end`
+- `Map48/event12/page1/index11`：`end`
+- `Map49/event60/page1/index15`：`get_achievement(202) #勤恳好学`
+- `Map50/event65/page1/index0`：`x1=18;y1=12;x2=18;y2=12;@sw=true`
+- `Map50/event65/page1/index1`：`for y in y1...y2+1`
+- `Map50/event65/page1/index2`：`for x in x1...x2+1`
+- `Map50/event65/page1/index3`：`if $game_map.have_an_event?(x,y)`
+- `Map50/event65/page1/index4`：`@iid=$game_map.check_event(x,y)`
+- `Map50/event65/page1/index5`：`if $game_map.events[@iid]\`
+- `Map50/event65/page1/index6`：`.event.name[0,6]=="怪物"`
+- `Map50/event65/page1/index7`：`@sw=false;break`
+- `Map50/event65/page1/index8`：`end`
+- `Map50/event65/page1/index9`：`end`
+- `Map50/event65/page1/index10`：`end`
+- `Map50/event65/page1/index11`：`end`
+- `Map50/event68/page1/index0`：`x1=18;y1=12;x2=18;y2=12;@sw=true`
+- `Map50/event68/page1/index1`：`for y in y1...y2+1`
+- `Map50/event68/page1/index2`：`for x in x1...x2+1`
+- `Map50/event68/page1/index3`：`if $game_map.have_an_event?(x,y)`
+- `Map50/event68/page1/index4`：`@iid=$game_map.check_event(x,y)`
+- `Map50/event68/page1/index5`：`if $game_map.events[@iid]\`
+- `Map50/event68/page1/index6`：`.event.name[0,6]=="怪物"`
+- `Map50/event68/page1/index7`：`@sw=false;break`
+- `Map50/event68/page1/index8`：`end`
+- `Map50/event68/page1/index9`：`end`
+- `Map50/event68/page1/index10`：`end`
+- `Map50/event68/page1/index11`：`end`
+- `Map51/event62/page1/index0`：`x1=10;y1=12;x2=12;y2=13;@sw=true`
+- `Map51/event62/page1/index1`：`for y in y1...y2+1`
+- `Map51/event62/page1/index2`：`for x in x1...x2+1`
+- `Map51/event62/page1/index3`：`if $game_map.have_an_event?(x,y)`
+- `Map51/event62/page1/index4`：`@iid=$game_map.check_event(x,y)`
+- `Map51/event62/page1/index5`：`if $game_map.events[@iid]\`
+- `Map51/event62/page1/index6`：`.event.name[0,6]=="怪物"`
+- `Map51/event62/page1/index7`：`@sw=false;break`
+- `Map51/event62/page1/index8`：`end`
+- `Map51/event62/page1/index9`：`end`
+- `Map51/event62/page1/index10`：`end`
+- `Map51/event62/page1/index11`：`end`
+- `Map53/event31/page1/index3`：`chat(31, "霍尔托")`
+- `Map53/event31/page1/index13`：`chat`
+- `Map53/event31/page1/index17`：`chat(31, "霍尔托")`
+- `Map53/event31/page1/index19`：`chat`
+- `Map53/event32/page2/index0`：`x1=12;y1=10;x2=12;y2=10;@sw=true`
+- `Map53/event32/page2/index1`：`for y in y1...y2+1`
+- `Map53/event32/page2/index2`：`for x in x1...x2+1`
+- `Map53/event32/page2/index3`：`if $game_map.have_an_event?(x,y)`
+- `Map53/event32/page2/index4`：`@iid=$game_map.check_event(x,y)`
+- `Map53/event32/page2/index5`：`if $game_map.events[@iid]\`
+- `Map53/event32/page2/index6`：`.event.name[0,6]=="怪物"`
+- `Map53/event32/page2/index7`：`@sw=false;break`
+- `Map53/event32/page2/index8`：`end`
+- `Map53/event32/page2/index9`：`end`
+- `Map53/event32/page2/index10`：`end`
+- `Map53/event32/page2/index11`：`end`
+- `Map53/event33/page1/index4`：`chat(31, "霍尔托")`
+- `Map53/event33/page1/index7`：`chat`
+- `Map53/event33/page1/index11`：`chat(31, "霍尔托")`
+- `Map53/event33/page1/index15`：`chat`
+- `Map53/event33/page1/index20`：`chat(31, "霍尔托")`
+- `Map53/event33/page1/index22`：`chat`
+- `Map53/event33/page1/index33`：`chat(31, "霍尔托")`
+- `Map53/event33/page1/index36`：`chat`
+- `Map53/event33/page1/index41`：`chat(31, "霍尔托")`
+- `Map53/event33/page1/index46`：`chat`
+- `Map53/event33/page1/index54`：`chat(31, "霍尔托")`
+- `Map53/event33/page1/index59`：`chat`
+- `Map53/event33/page1/index63`：`chat(31, "霍尔托")`
+- `Map53/event33/page1/index68`：`chat`
+- `Map53/event33/page1/index71`：`chat(31, "霍尔托")`
+- `Map53/event33/page1/index77`：`chat`
+- `Map53/event46/page2/index0`：`x1=12;y1=10;x2=12;y2=10;@sw=true`
+- `Map53/event46/page2/index1`：`for y in y1...y2+1`
+- `Map53/event46/page2/index2`：`for x in x1...x2+1`
+- `Map53/event46/page2/index3`：`if $game_map.have_an_event?(x,y)`
+- `Map53/event46/page2/index4`：`@iid=$game_map.check_event(x,y)`
+- `Map53/event46/page2/index5`：`if $game_map.events[@iid]\`
+- `Map53/event46/page2/index6`：`.event.name[0,6]=="怪物"`
+- `Map53/event46/page2/index7`：`@sw=false;break`
+- `Map53/event46/page2/index8`：`end`
+- `Map53/event46/page2/index9`：`end`
+- `Map53/event46/page2/index10`：`end`
+- `Map53/event46/page2/index11`：`end`
+- `Map54/event2/page1/index0`：`y=$game_map.events[@event_id].y`
+- `Map54/event2/page1/index1`：`$game_map.events[@event_id].newmoveto(21,y)`
+- `Map54/event11/page1/index0`：`get_achievement(104) #碾压的开始`
+- `Map56/event12/page1/index15`：`get_achievement(202) #勤恳好学`
+- `Map56/event120/page1/index0`：`chat(120, "霍尔托")`
+- `Map56/event120/page1/index2`：`chat`
+- `Map56/event120/page2/index8`：`chat(120, "霍尔托")`
+- `Map56/event120/page2/index16`：`chat`
+- `Map56/event120/page2/index19`：`chat(120, "霍尔托")`
+- `Map56/event120/page2/index26`：`chat`
+- `Map56/event120/page2/index34`：`chat(120, "霍尔托")`
+- `Map56/event120/page2/index41`：`chat`
+- `Map56/event120/page2/index44`：`chat(120, "霍尔托")`
+- `Map56/event120/page2/index47`：`chat`
+- `Map56/event120/page2/index118`：`chat(120, "霍尔托")`
+- `Map56/event120/page2/index121`：`chat`
+- `Map56/event120/page2/index124`：`chat(120, "霍尔托")`
+- `Map56/event120/page2/index131`：`chat`
+- `Map56/event120/page2/index135`：`chat(120, "霍尔托")`
+- `Map56/event120/page2/index142`：`chat`
+- `Map56/event120/page2/index146`：`chat(120, "霍尔托")`
+- `Map56/event120/page2/index153`：`chat`
+- `Map56/event120/page2/index158`：`chat(120, "霍尔托")`
+- `Map56/event120/page2/index165`：`chat`
+- `Map56/event120/page2/index168`：`chat(120, "霍尔托")`
+- `Map56/event120/page2/index175`：`chat`
+- `Map56/event122/page1/index1`：`chat(121, "马格罗斯")`
+- `Map56/event122/page1/index4`：`chat(120, "霍尔托")`
+- `Map56/event122/page1/index7`：`chat(121, "马格罗斯")`
+- `Map56/event122/page1/index11`：`chat(120, "霍尔托")`
+- `Map56/event122/page1/index18`：`chat(121, "马格罗斯")`
+- `Map56/event122/page1/index22`：`chat(120, "霍尔托")`
+- `Map56/event122/page1/index26`：`chat(121, "马格罗斯")`
+- `Map56/event122/page1/index31`：`chat(120, "霍尔托")`
+- `Map56/event122/page1/index36`：`chat(121, "马格罗斯")`
+- `Map56/event122/page1/index40`：`chat`
+- `Map56/event123/page1/index0`：`chat(120, "霍尔托")`
+- `Map56/event123/page1/index2`：`chat`
+- `Map56/event124/page1/index0`：`chat(120, "霍尔托")`
+- `Map56/event124/page1/index2`：`chat`
+- `Map56/event125/page1/index0`：`chat(120, "霍尔托")`
+- `Map56/event125/page1/index2`：`chat`
+- `Map56/event126/page1/index0`：`chat(120, "霍尔托")`
+- `Map56/event126/page1/index2`：`chat`
+- `Map56/event130/page1/index6`：`get_achievement(202) #勤恳好学`
+- `Map57/event7/page1/index0`：`x1=8;y1=32;x2=16;y2=32;@sw=true`
+- `Map57/event7/page1/index1`：`for y in y1...y2+1`
+- `Map57/event7/page1/index2`：`for x in x1...x2+1`
+- `Map57/event7/page1/index3`：`if $game_map.have_an_event?(x,y)`
+- `Map57/event7/page1/index4`：`@iid=$game_map.check_event(x,y)`
+- `Map57/event7/page1/index5`：`if $game_map.events[@iid]\`
+- `Map57/event7/page1/index6`：`.event.name[0,6]=="怪物"`
+- `Map57/event7/page1/index7`：`@sw=false;break`
+- `Map57/event7/page1/index8`：`end`
+- `Map57/event7/page1/index9`：`end`
+- `Map57/event7/page1/index10`：`end`
+- `Map57/event7/page1/index11`：`end`
+- `Map57/event11/page1/index4`：`chat(11, "训蛇士")`
+- `Map57/event11/page1/index8`：`chat`
+- `Map57/event11/page1/index14`：`chat(11, "训蛇士")`
+- `Map57/event11/page1/index20`：`chat`
+- `Map57/event11/page1/index24`：`chat(11, "训蛇士")`
+- `Map57/event11/page1/index31`：`chat`
+- `Map57/event11/page1/index34`：`chat(11, "训蛇士")`
+- `Map57/event11/page1/index44`：`chat`
+- `Map57/event11/page1/index48`：`chat(11, "训蛇士")`
+- `Map57/event11/page1/index58`：`chat`
+- `Map57/event11/page1/index61`：`get_achievement(3)`
+- `Map57/event15/page1/index0`：`x1=8;y1=32;x2=16;y2=32;@sw=true`
+- `Map57/event15/page1/index1`：`for y in y1...y2+1`
+- `Map57/event15/page1/index2`：`for x in x1...x2+1`
+- `Map57/event15/page1/index3`：`if $game_map.have_an_event?(x,y)`
+- `Map57/event15/page1/index4`：`@iid=$game_map.check_event(x,y)`
+- `Map57/event15/page1/index5`：`if $game_map.events[@iid]\`
+- `Map57/event15/page1/index6`：`.event.name[0,6]=="怪物"`
+- `Map57/event15/page1/index7`：`@sw=false;break`
+- `Map57/event15/page1/index8`：`end`
+- `Map57/event15/page1/index9`：`end`
+- `Map57/event15/page1/index10`：`end`
+- `Map57/event15/page1/index11`：`end`
+- `Map57/event16/page1/index6`：`chat(11, "训蛇士")`
+- `Map57/event16/page1/index9`：`chat`
+- `Map57/event16/page1/index12`：`chat(11, "训蛇士")`
+- `Map57/event16/page1/index16`：`chat`
+- `Map57/event16/page1/index23`：`chat(11, "训蛇士")`
+- `Map57/event16/page1/index33`：`chat`
+- `Map58/event1/page1/index128`：`$movedevents[$game_map.map_id][@event_id]\`
+- `Map58/event1/page1/index129`：`=$game_map.he_at(@event_id)`
+- `Map60/event1/page1/index3`：`$staff=Staff.new(1)`
+- `Map60/event1/page2/index0`：`$staff.update`
+- `Map60/event1/page3/index0`：`$staff.dispose`
+- `Map60/event3/page1/index2`：`actor=$game_actors[$game_variables[1]+1]`
+- `Map60/event3/page1/index3`：`for i in 0...6`
+- `Map60/event3/page1/index4`：`if actor.equip_id[i]==4`
+- `Map60/event3/page1/index5`：`actor.equip(i,0)`
+- `Map60/event3/page1/index6`：`end`
+- `Map60/event3/page1/index7`：`end`
+- `Map60/event3/page1/index40`：`$snap_bitmap = Graphics.snap_to_bitmap`
+- `Map60/event3/page1/index41`：`$scene.game_auto_save("AutoSave1")`
 - `CommonEvent1/index1`：`x=$game_map.events[@event_id].x`
 - `CommonEvent1/index2`：`y=$game_map.events[@event_id].y`
 - `CommonEvent1/index3`：`dis=($game_player.x-x).abs`
@@ -1081,6 +2279,67 @@
 - `CommonEvent26/index673`：`.sp=(msp*sprate).to_i`
 - `CommonEvent26/index674`：`end`
 - `CommonEvent26/index675`：`$mapdamage_obj.refresh`
+- `CommonEvent27/index5`：`@a=$game_map.events[@event_id]\`
+- `CommonEvent27/index6`：`.name.split(":")[1].to_i`
+- `CommonEvent27/index10`：`s=sprintf("%s-%s-%s-%s",$game_map.map_id,\`
+- `CommonEvent27/index11`：`$game_player.x,$game_player.y,\`
+- `CommonEvent27/index12`：`$game_player.direction)`
+- `CommonEvent27/index13`：`$game_variables[166]\`
+- `CommonEvent27/index14`：`[$game_variables[165].size]=s`
+- `CommonEvent27/index15`：`$game_variables[165].push(@a)`
+- `CommonEvent27/index16`：`$game_variables[12]=$tpname[@a]`
+- `CommonEvent27/index20`：`@c=[]`
+- `CommonEvent27/index21`：`for i in $game_variables[165]`
+- `CommonEvent27/index22`：`@c.push($tpname[i])`
+- `CommonEvent27/index23`：`end`
+- `CommonEvent27/index24`：`@c.push("取消")`
+- `CommonEvent27/index25`：`Newchoice(@c,1)`
+- `CommonEvent27/index32`：`a=$game_variables[166][$game_variables[12]]`
+- `CommonEvent27/index33`：`a=a.split("-")`
+- `CommonEvent27/index34`：`$game_variables[168]=a[0].to_i`
+- `CommonEvent27/index35`：`$game_variables[169]=a[1].to_i`
+- `CommonEvent27/index36`：`$game_variables[170]=a[2].to_i`
+- `CommonEvent27/index37`：`$game_variables[171]=a[3].to_i`
+- `CommonEvent27/index38`：`get_achievement(203) #原地传送`
+- `CommonEvent28/index2`：`$game_party.gain_item($game_variables[20], `
+- `CommonEvent28/index3`：`  +1)`
+- `CommonEvent28/index4`：`$game_variables[13]=$data_items[ `
+- `CommonEvent28/index5`：`  $game_variables[20]].name`
+- `CommonEvent28/index6`：`#把物品的名称代入变量13`
+- `CommonEvent28/index7`：``
+- `CommonEvent28/index8`：`$game_variables[12]=$data_items[\`
+- `CommonEvent28/index9`：`    $game_variables[20]].description`
+- `CommonEvent28/index10`：`#物品描述代入变量12`
+- `CommonEvent28/index16`：`i=$game_variables[40][$game_variables[78]]\`
+- `CommonEvent28/index17`：`    .size+1`
+- `CommonEvent28/index18`：`$game_variables[40][$game_variables[78]]\`
+- `CommonEvent28/index19`：`    [i]=$game_variables[20]`
+- `CommonEvent28/index47`：`$game_party.gain_weapon($game_variables[20], `
+- `CommonEvent28/index48`：`  +1)`
+- `CommonEvent28/index49`：`$game_variables[13]=$data_weapons[ `
+- `CommonEvent28/index50`：`  $game_variables[20]].name`
+- `CommonEvent28/index51`：`#把物品的名称代入变量13`
+- `CommonEvent28/index52`：``
+- `CommonEvent28/index53`：`$game_variables[12]=$data_weapons[\`
+- `CommonEvent28/index54`：`    $game_variables[20]].description`
+- `CommonEvent28/index55`：`#物品描述代入变量12`
+- `CommonEvent28/index58`：`i=$game_variables[40][$game_variables[78]]\`
+- `CommonEvent28/index59`：`    .size+1`
+- `CommonEvent28/index60`：`$game_variables[40][$game_variables[78]]\`
+- `CommonEvent28/index61`：`    [i]=$game_variables[20]`
+- `CommonEvent28/index76`：`$game_party.gain_armor($game_variables[20], `
+- `CommonEvent28/index77`：`  +1)`
+- `CommonEvent28/index78`：`$game_variables[13]=$data_armors[ `
+- `CommonEvent28/index79`：`  $game_variables[20]].name`
+- `CommonEvent28/index80`：`#把物品的名称代入变量13`
+- `CommonEvent28/index81`：``
+- `CommonEvent28/index82`：`$game_variables[12]=$data_armors[\`
+- `CommonEvent28/index83`：`    $game_variables[20]].description`
+- `CommonEvent28/index84`：`#物品描述代入变量12`
+- `CommonEvent28/index87`：`i=$game_variables[40][$game_variables[78]]\`
+- `CommonEvent28/index88`：`    .size+1`
+- `CommonEvent28/index89`：`$game_variables[40][$game_variables[78]]\`
+- `CommonEvent28/index90`：`    [i]=$game_variables[20]`
 - `CommonEvent29/index0`：`@mid=$game_variables[4]`
 - `CommonEvent29/index2`：`for i in $game_variables[193]`
 - `CommonEvent29/index3`：`case i[0]`

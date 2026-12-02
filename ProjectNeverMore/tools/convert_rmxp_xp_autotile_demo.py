@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Convert RMXP XP autotile cells in maps 7, 9, 10, and 11 to Godot atlas regions."""
+"""Convert all maps under the first-chapter MapInfos subtree to Godot atlas regions."""
 
 from __future__ import annotations
 
@@ -8,11 +8,12 @@ import json
 import struct
 from collections import Counter
 from pathlib import Path
+from rmxp_chapter import chapter_map_ids
 
 
 ROOT = Path(__file__).resolve().parents[2]
 PROJECT = ROOT / "ProjectNeverMore"
-MAP_IDS = (7, 9, 10, 11)
+MAP_IDS = chapter_map_ids(ROOT / "地图数据导出" / "地图概览.csv")
 TILE_SIZE = 32
 QUADRANT_SIZE = 16
 AUTOTILE_BASE_ID = 48
@@ -123,8 +124,16 @@ def load_sources() -> tuple[list[dict[str, str]], list[dict[str, str]], list[dic
 
 def main() -> None:
     map_rows, tile_rows, tileset_rows = load_sources()
+    property_rows = read_csv(ROOT / "地图数据导出" / "图块属性.csv")
     maps_by_id = {int(row["地图ID"]): row for row in map_rows}
     tilesets_by_id = {int(row["图块集ID"]): row for row in tileset_rows}
+    properties_by_tileset: dict[int, dict[str, dict[str, int]]] = {}
+    for row in property_rows:
+        tileset_id = int(row["图块集ID"])
+        properties_by_tileset.setdefault(tileset_id, {})[row["图块ID"]] = {
+            "passage": int(row["通行标记"]),
+            "priority": int(row["优先级"]),
+        }
     shape_regions = build_shape_regions()
     output_maps: list[dict[str, object]] = []
     unresolved: list[dict[str, object]] = []
@@ -139,6 +148,9 @@ def main() -> None:
             raise ValueError(f"Tileset {tileset_id} for map {map_id} is missing")
         tileset = tilesets_by_id[tileset_id]
         width, height = int(source["宽"]), int(source["高"])
+        tileset_name = tileset["图块文件"]
+        tileset_path = PROJECT / "assets" / "Graphics" / "Tilesets" / f"{tileset_name}.png"
+        tileset_size = png_dimensions(tileset_path)
         autotile_names = json.loads(tileset["自动图块文件JSON"])
         if not isinstance(autotile_names, list):
             raise ValueError(f"Tileset {tileset_id} autotiles are not a list")
@@ -227,6 +239,32 @@ def main() -> None:
                     unresolved.append(issue)
                 shape_usage[(slot, shape)] += 1
                 total_shapes[(slot, shape)] += 1
+            elif tile_id >= 384:
+                local_id = tile_id - 384
+                atlas_x = (local_id % 8) * TILE_SIZE
+                atlas_y = (local_id // 8) * TILE_SIZE
+                if tileset_size is None:
+                    issue = {
+                        "map_id": map_id,
+                        "x": x,
+                        "y": y,
+                        "layer": layer,
+                        "tile_id": tile_id,
+                        "reason": f"Missing tileset atlas: {tileset_name}.png",
+                    }
+                    map_unresolved.append(issue)
+                    unresolved.append(issue)
+                elif atlas_x + TILE_SIZE > tileset_size[0] or atlas_y + TILE_SIZE > tileset_size[1]:
+                    issue = {
+                        "map_id": map_id,
+                        "x": x,
+                        "y": y,
+                        "layer": layer,
+                        "tile_id": tile_id,
+                        "reason": f"Static tileset atlas cell ({atlas_x // TILE_SIZE}, {atlas_y // TILE_SIZE}) exceeds {tileset_size[0]}x{tileset_size[1]} texture.",
+                    }
+                    map_unresolved.append(issue)
+                    unresolved.append(issue)
             elif tile_id != 0:
                 issue = {
                     "map_id": map_id,
@@ -246,7 +284,13 @@ def main() -> None:
             "tile_size_px": TILE_SIZE,
             "tileset_id": tileset_id,
             "tileset_name": tileset["名称"],
+            "tileset_asset": f"res://assets/Graphics/Tilesets/{tileset_name}.png",
+            "tileset_size_px": list(tileset_size) if tileset_size else None,
+            "tileset_tile_size_px": TILE_SIZE,
+            "tileset_columns": 8,
+            "tileset_static_base_id": 384,
             "autotile_slots": slots,
+            "tile_properties": properties_by_tileset.get(tileset_id, {}),
             "layers": layers,
             "statistics": {
                 "nonzero_tile_cells": tile_count,

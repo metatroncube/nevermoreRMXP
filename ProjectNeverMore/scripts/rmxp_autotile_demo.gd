@@ -1,6 +1,8 @@
 extends Node2D
 
 const DEMO_DATA_PATH := "res://data/rmxp_xp_autotile_demo.json"
+const SPRITE_CATALOG_PATH := "res://data/rmxp_asset_preview_catalog.json"
+const SpriteFramesFactory = preload("res://scripts/rmxp_sprite_frames.gd")
 const TILE_SIZE := 32
 const QUADRANT_SIZE := 16
 const AUTOTILE_FRAME_WIDTH := 96
@@ -14,6 +16,7 @@ const MAP_KEYS := {
 }
 
 var demo_data: Dictionary = {}
+var sprite_catalog: Dictionary = {}
 var maps_by_id: Dictionary = {}
 var shape_regions: Array = []
 var texture_cache: Dictionary = {}
@@ -22,13 +25,16 @@ var current_map: Dictionary = {}
 var animation_clock := 0.0
 var animation_frame := 0
 var has_animated_autotiles := false
+var preview_sprites: Array[AnimatedSprite2D] = []
 
 
 func _ready() -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	if not _load_demo_data():
 		return
+	_load_sprite_catalog()
 	_select_map(current_map_id)
+	_build_map_seven_sprite_preview()
 	queue_redraw()
 
 
@@ -63,12 +69,63 @@ func _load_demo_data() -> bool:
 	return true
 
 
+func _load_sprite_catalog() -> void:
+	var file := FileAccess.open(SPRITE_CATALOG_PATH, FileAccess.READ)
+	if file == null:
+		push_warning("Cannot open sprite catalog: " + SPRITE_CATALOG_PATH)
+		return
+	var parsed: Variant = JSON.parse_string(file.get_as_text())
+	if parsed is Dictionary:
+		sprite_catalog = parsed
+
+
+func _build_map_seven_sprite_preview() -> void:
+	if sprite_catalog.is_empty():
+		push_warning("Sprite preview catalog is missing.")
+		return
+
+	var player: Dictionary = sprite_catalog.get("player", {})
+	_add_preview_sprite(str(player.get("asset_path", "")), Vector2i(int(player["cell"][0]), int(player["cell"][1])), 0, str(player.get("name", "玩家")))
+	for enemy: Dictionary in sprite_catalog.get("enemies", []):
+		_add_preview_sprite(str(enemy.get("asset_path", "")), Vector2i(int(enemy["cell"][0]), int(enemy["cell"][1])), int(enemy.get("sprite_row", 0)), str(enemy.get("name", "怪物")))
+
+
+func _add_preview_sprite(asset_path: String, cell: Vector2i, direction_row: int, label: String) -> void:
+	var texture := _load_texture(asset_path)
+	if texture == null:
+		push_warning("Character preview texture missing: " + asset_path)
+		return
+	var sprite := AnimatedSprite2D.new()
+	sprite.name = "SpritePreview_%d" % preview_sprites.size()
+	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	sprite.sprite_frames = SpriteFramesFactory.build(texture)
+	sprite.animation = ["down", "left", "right", "up"][clampi(direction_row, 0, 3)]
+	sprite.position = MAP_ORIGIN + Vector2(cell.x * TILE_SIZE + TILE_SIZE / 2.0, cell.y * TILE_SIZE + 8.0)
+	sprite.z_index = 20
+	sprite.speed_scale = 0.75
+	var sprite_label := Label.new()
+	sprite_label.text = label
+	sprite_label.position = Vector2(-48.0, -float(texture.get_height() / 4) / 2.0 - 16.0)
+	sprite_label.size = Vector2(96.0, 18.0)
+	sprite_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	sprite_label.add_theme_font_size_override("font_size", 12)
+	sprite_label.add_theme_color_override("font_color", Color("fff0cb"))
+	sprite_label.add_theme_color_override("font_outline_color", Color("18221c"))
+	sprite_label.add_theme_constant_override("outline_size", 3)
+	sprite.add_child(sprite_label)
+	add_child(sprite)
+	sprite.play()
+	preview_sprites.append(sprite)
+
+
 func _select_map(map_id: int) -> void:
 	if not maps_by_id.has(map_id):
 		push_warning("Map %d is missing from the autotile demo." % map_id)
 		return
 	current_map_id = map_id
 	current_map = maps_by_id[map_id]
+	for sprite in preview_sprites:
+		sprite.visible = map_id == 7
 	animation_frame = 0
 	animation_clock = 0.0
 	has_animated_autotiles = false
@@ -123,6 +180,7 @@ func _draw_map() -> void:
 	var height := int(dimensions[1])
 	var layers: Array = current_map.get("layers", [])
 	var slots: Array = current_map.get("autotile_slots", [])
+	var tileset := _load_texture(str(current_map.get("tileset_asset", "")))
 	for layer_index in range(layers.size()):
 		var layer: Array = layers[layer_index]
 		for y in range(mini(height, layer.size())):
@@ -132,7 +190,10 @@ func _draw_map() -> void:
 				if tile_id == 0:
 					continue
 				var destination := MAP_ORIGIN + Vector2(x * TILE_SIZE, y * TILE_SIZE)
-				if tile_id < 48 or tile_id >= 384:
+				if tile_id >= 384:
+					_draw_tileset_tile(tileset, tile_id, destination)
+					continue
+				if tile_id < 48:
 					draw_rect(Rect2(destination, Vector2.ONE * TILE_SIZE), Color("a83242"))
 					continue
 				var slot := floori(float(tile_id - 48) / 48.0)
@@ -176,6 +237,18 @@ func _draw_map() -> void:
 	)
 
 
+func _draw_tileset_tile(tileset: Texture2D, tile_id: int, destination: Vector2) -> void:
+	if tileset == null:
+		draw_rect(Rect2(destination, Vector2.ONE * TILE_SIZE), Color("a83242"))
+		return
+	var local_id := tile_id - 384
+	var source := Rect2((local_id % 8) * TILE_SIZE, floori(float(local_id) / 8.0) * TILE_SIZE, TILE_SIZE, TILE_SIZE)
+	if source.end.x > tileset.get_width() or source.end.y > tileset.get_height():
+		draw_rect(Rect2(destination, Vector2.ONE * TILE_SIZE), Color("a83242"))
+		return
+	draw_texture_rect_region(tileset, Rect2(destination, Vector2.ONE * TILE_SIZE), source)
+
+
 func _draw_info() -> void:
 	var panel_origin := Vector2(720.0, 130.0)
 	var map_name := str(current_map.get("name", ""))
@@ -192,6 +265,7 @@ func _draw_info() -> void:
 		"1：地图 7    2：地图 9",
 		"3：地图 10   4：地图 11",
 		"水面动画按 4 张横向帧循环。",
+		"地图 7：原始角色素材 + SpriteFrames 动画。",
 	]
 	for index in range(lines.size()):
 		draw_string(

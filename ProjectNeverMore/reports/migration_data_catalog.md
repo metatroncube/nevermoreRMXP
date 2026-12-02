@@ -79,9 +79,12 @@
 | `relations.statistics` | `章节地图关系分析/关系分析统计.json` | None | `—` | `源导出（项目外）` |
 | `assets.reference_statistics` | `原项目素材引用映射/素材引用统计.json` | None | `—` | `源导出（项目外）` |
 | `assets.empty_field_statistics` | `原项目素材引用映射/空素材字段判定统计.json` | None | `—` | `源导出（项目外）` |
-| `runtime.forest_slice` | `ProjectNeverMore/data/forest_slice.json` | 4 | `legacy_map_id+event_id+enemy_id` | `res://data/forest_slice.json` |
-| `runtime.rmxp_event_slice` | `ProjectNeverMore/data/rmxp_event_slice.json` | 4 | `map_id+event_id+page+source_index+common_event_id` | `res://data/rmxp_event_slice.json` |
-| `runtime.autotile_demo` | `ProjectNeverMore/data/rmxp_xp_autotile_demo.json` | 4 | `legacy_map_id+layer+x+y+tile_id` | `res://data/rmxp_xp_autotile_demo.json` |
+| `runtime.database_records` | `ProjectNeverMore/data/rmxp_runtime_database.json` | None | `table_name+legacy_id` | `res://data/rmxp_runtime_database.json` |
+| `runtime.asset_preview_catalog` | `ProjectNeverMore/data/rmxp_asset_preview_catalog.json` | None | `legacy_actor_id+legacy_map_id+legacy_event_id+legacy_enemy_id` | `res://data/rmxp_asset_preview_catalog.json` |
+| `runtime.forest_slice` | `ProjectNeverMore/data/forest_slice.json` | 54 | `legacy_map_id+event_id+enemy_id` | `res://data/forest_slice.json` |
+| `runtime.chapter1_demo_profile` | `ProjectNeverMore/data/chapter1_demo_profile.json` | None | `chapter_root_map_id+start_map_id+actor_id` | `res://data/chapter1_demo_profile.json` |
+| `runtime.rmxp_event_slice` | `ProjectNeverMore/data/rmxp_event_slice.json` | 53 | `map_id+event_id+page+source_index+common_event_id` | `res://data/rmxp_event_slice.json` |
+| `runtime.autotile_demo` | `ProjectNeverMore/data/rmxp_xp_autotile_demo.json` | 54 | `legacy_map_id+layer+x+y+tile_id` | `res://data/rmxp_xp_autotile_demo.json` |
 | `runtime.autotile_shape_mapping` | `ProjectNeverMore/data/rmxp_xp_autotile_mapping.json` | None | `shape` | `res://data/rmxp_xp_autotile_mapping.json` |
 | `runtime.battle_effect_examples` | `ProjectNeverMore/data/battle_effect_examples.json` | None | `effect_type+event_name` | `res://data/battle_effect_examples.json` |
 
@@ -114,8 +117,8 @@
 | `Data/Tilesets.rxdata` | `projected_export` | `maps.tilesets`, `maps.tileset_properties`, `assets.map_tilesets` | Tileset素材名、自动图块槽位与通行属性已投影；不重建原始对象图。 |
 | `Data/Enemies.rxdata` | `projected_export_with_script_audit` | `enemies.catalog`, `enemies.skill_parameters`, `enemies.skill_references`, `enemies.script_overrides`, `enemies.explicit_overrides` | 基础数据库字段与静态识别的脚本覆盖分表保存；动态Ruby计算未必可静态归并。 |
 | `Data/Actors.rxdata, Classes.rxdata, Items.rxdata, Weapons.rxdata, Armors.rxdata, States.rxdata, Troops.rxdata, CommonEvents.rxdata, System.rxdata` | `projected_export` | `database.actors`, `database.classes`, `database.items`, `database.weapons`, `database.armors`, `database.states`, `database.troops`, `database.commonevents`, `database.system` | 原始ID/数组槽位和字段已导出为JSON；Challenge文件另保留为源定位和嵌套载荷。 |
-| `Data/Skills.rxdata` | `not_in_full_database_export` | `enemies.skill_parameters`, `enemies.skill_references` | 当前只有敌人技能使用/参数引用；尚无完整技能数据库对象导出。 |
-| `Data/Animations.rxdata` | `asset_links_only` | `assets.animation_references` | 已有动画ID到素材关联；尚无完整动画帧/目标/时序对象数据库导出。 |
+| `Data/Skills.rxdata` | `parsed_runtime_projection_encoding_unverified` | `database.skills`, `enemies.skill_parameters`, `enemies.skill_references`, `enemies.skill_loadouts` | 保留原数组ID和Marshal字段；字符串编码尚未核验，Ruby名称参数不会执行。 |
+| `Data/Animations.rxdata` | `parsed_runtime_projection_raw_tables_preserved` | `database.animations`, `assets.animation_references` | 保留原始帧/时序Marshal字段和Table十六进制载荷，尚未转换成Godot动画资源。 |
 | `Data/Scripts.rxdata` | `code_not_runtime_export` | `enemies.script_overrides`, `enemies.script_name_candidates`, `enemies.explicit_overrides`, `maps.event_commands` | 仅脚本扫描命中和事件脚本文本审计；未将整个RGSS脚本库转换为Godot运行逻辑。 |
 
 ## Godot数据读取约定

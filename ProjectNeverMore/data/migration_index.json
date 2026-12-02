@@ -188,7 +188,8 @@
         "database.challenge5",
         "database.challenge6",
         "database.challenge7",
-        "database.challenge8"
+        "database.challenge8",
+        "runtime.database_records"
       ]
     },
     {
@@ -211,13 +212,17 @@
         "assets.file_inventory",
         "assets.reference_summary",
         "assets.reference_statistics",
-        "assets.empty_field_statistics"
+        "assets.empty_field_statistics",
+        "runtime.asset_preview_catalog"
       ]
     },
     {
       "group_id": "godot_runtime_products",
       "dataset_ids": [
+        "runtime.database_records",
+        "runtime.asset_preview_catalog",
         "runtime.forest_slice",
+        "runtime.chapter1_demo_profile",
         "runtime.rmxp_event_slice",
         "runtime.autotile_demo",
         "runtime.autotile_shape_mapping",
@@ -4108,12 +4113,48 @@
       "size_bytes": 914
     },
     {
+      "dataset_id": "runtime.database_records",
+      "domain": "database",
+      "source_file": "ProjectNeverMore/data/rmxp_runtime_database.json",
+      "source_format": "JSON",
+      "encoding": "UTF-8",
+      "record_count": null,
+      "primary_key": [
+        "table_name",
+        "legacy_id"
+      ],
+      "godot_resource_path": "res://data/rmxp_runtime_database.json",
+      "availability": "project_runtime_data",
+      "description": "按RMXP原始ID索引的运行时数据库查询表，含Skills/Animations字段投影。",
+      "conversion": "数组槽位不压缩；原字段和动画Table十六进制载荷保留，技能字符串编码尚未核验；敌人额外提供加载后属性与逐敌人技能参数来源。",
+      "notes": []
+    },
+    {
+      "dataset_id": "runtime.asset_preview_catalog",
+      "domain": "asset",
+      "source_file": "ProjectNeverMore/data/rmxp_asset_preview_catalog.json",
+      "source_format": "JSON",
+      "encoding": "UTF-8",
+      "record_count": null,
+      "primary_key": [
+        "legacy_actor_id",
+        "legacy_map_id",
+        "legacy_event_id",
+        "legacy_enemy_id"
+      ],
+      "godot_resource_path": "res://data/rmxp_asset_preview_catalog.json",
+      "availability": "project_runtime_data",
+      "description": "地图7的角色/敌人帧动画素材与原始Actor、敌人、事件ID追溯目录。",
+      "conversion": "演示预览子集；玩家摆放坐标为展示布局，图片和敌人位置连接到原素材映射与地图事件导出。",
+      "notes": []
+    },
+    {
       "dataset_id": "runtime.forest_slice",
       "domain": "prototype",
       "source_file": "ProjectNeverMore/data/forest_slice.json",
       "source_format": "JSON",
       "encoding": "UTF-8",
-      "record_count": 4,
+      "record_count": 54,
       "primary_key": [
         "legacy_map_id",
         "event_id",
@@ -4121,8 +4162,26 @@
       ],
       "godot_resource_path": "res://data/forest_slice.json",
       "availability": "project_runtime_data",
-      "description": "第一章林地可玩切片数据（地图7、9、10、11的部分实体）。",
-      "conversion": "演示子集；原始ID保留，但玩家/技能数值仍是迁移占位值。",
+      "description": "第一章54张地图的碰撞辅助数据与敌人事件ID引用。",
+      "conversion": "不复制敌人属性；名称、属性、技能和Actor字段由数据库仓库按RMXP ID查询。",
+      "notes": []
+    },
+    {
+      "dataset_id": "runtime.chapter1_demo_profile",
+      "domain": "prototype",
+      "source_file": "ProjectNeverMore/data/chapter1_demo_profile.json",
+      "source_format": "JSON",
+      "encoding": "UTF-8",
+      "record_count": null,
+      "primary_key": [
+        "chapter_root_map_id",
+        "start_map_id",
+        "actor_id"
+      ],
+      "godot_resource_path": "res://data/chapter1_demo_profile.json",
+      "availability": "project_runtime_data",
+      "description": "第一章演示的地图/事件/Actor原始ID和运行时起始状态。",
+      "conversion": "场景配置只存引用ID和当前运行状态，不保存敌人/物品/技能数据库副本。",
       "notes": []
     },
     {
@@ -4131,7 +4190,7 @@
       "source_file": "ProjectNeverMore/data/rmxp_event_slice.json",
       "source_format": "JSON",
       "encoding": "UTF-8",
-      "record_count": 4,
+      "record_count": 53,
       "primary_key": [
         "map_id",
         "event_id",
@@ -4141,7 +4200,7 @@
       ],
       "godot_resource_path": "res://data/rmxp_event_slice.json",
       "availability": "project_runtime_data",
-      "description": "地图7、9、10、11及其可达公共事件的静态事件命令子集。",
+      "description": "第一章地图树及其可达公共事件的静态事件命令切片。",
       "conversion": "区分地图事件和公共事件命名空间；脚本字符串只作为审计文本。",
       "notes": []
     },
@@ -4151,7 +4210,7 @@
       "source_file": "ProjectNeverMore/data/rmxp_xp_autotile_demo.json",
       "source_format": "JSON",
       "encoding": "UTF-8",
-      "record_count": 4,
+      "record_count": 54,
       "primary_key": [
         "legacy_map_id",
         "layer",
@@ -4161,8 +4220,8 @@
       ],
       "godot_resource_path": "res://data/rmxp_xp_autotile_demo.json",
       "availability": "project_runtime_data",
-      "description": "地图7、9、10、11的三层Tile ID和自动图块槽位。",
-      "conversion": "仅图块外观演示，不含完整事件碰撞/通行运行时。",
+      "description": "第一章54张地图的三层Tile ID和自动图块槽位。",
+      "conversion": "按Tileset ID和XP形状映射直接引用原素材；碰撞辅助数据在forest_slice。",
       "notes": []
     },
     {
@@ -4261,20 +4320,23 @@
     },
     {
       "source_rxdata": "Data/Skills.rxdata",
-      "status": "not_in_full_database_export",
+      "status": "parsed_runtime_projection_encoding_unverified",
       "datasets": [
+        "database.skills",
         "enemies.skill_parameters",
-        "enemies.skill_references"
+        "enemies.skill_references",
+        "enemies.skill_loadouts"
       ],
-      "note": "当前只有敌人技能使用/参数引用；尚无完整技能数据库对象导出。"
+      "note": "保留原数组ID和Marshal字段；字符串编码尚未核验，Ruby名称参数不会执行。"
     },
     {
       "source_rxdata": "Data/Animations.rxdata",
-      "status": "asset_links_only",
+      "status": "parsed_runtime_projection_raw_tables_preserved",
       "datasets": [
+        "database.animations",
         "assets.animation_references"
       ],
-      "note": "已有动画ID到素材关联；尚无完整动画帧/目标/时序对象数据库导出。"
+      "note": "保留原始帧/时序Marshal字段和Table十六进制载荷，尚未转换成Godot动画资源。"
     },
     {
       "source_rxdata": "Data/Scripts.rxdata",
@@ -4339,8 +4401,8 @@
       "severity": "unsupported_runtime_semantics",
       "summary": "事件指令355/655和动态Ruby逻辑保留原文，但不会由Godot运行器eval。",
       "details": {
-        "event_slice_map_commands": 906,
-        "event_slice_reachable_common_commands": 2865
+        "event_slice_map_commands": 13846,
+        "event_slice_reachable_common_commands": 3024
       },
       "action": "只将所选流程实际需要的脚本行为逐项移植成受控命令/处理器，并保留来源位置。"
     },

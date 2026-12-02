@@ -3,24 +3,93 @@ class_name RMXPEventRunner
 
 const MAX_STEPS := 20000
 const MAX_CALL_DEPTH := 64
+const CommandRegistryScript = preload("res://scripts/events/rmxp_command_registry.gd")
 
 var switches: Dictionary = {}
 var variables: Dictionary = {}
 var self_switches: Dictionary = {}
 var inventory: Dictionary = {}
+var weapons: Dictionary = {}
+var armors: Dictionary = {}
+var gold: int = 0
+var _game_state: Object
 
 var _data: Dictionary = {}
 var _frames: Array[Dictionary] = []
 var _warnings: Array[Dictionary] = []
 var _waiting_kind: String = ""
 var _pending_transfer: Dictionary = {}
+var _pending_input: Dictionary = {}
+var _command_registry
+
+
+func _init() -> void:
+	_command_registry = CommandRegistryScript.new()
+	register_command_handler(108, Callable(self, "_command_comment"))
+	register_command_handler(408, Callable(self, "_command_comment"))
+	register_command_handler(121, Callable(self, "_command_switch"))
+	register_command_handler(122, Callable(self, "_command_variable"))
+	register_command_handler(123, Callable(self, "_command_self_switch"))
+	register_command_handler(126, Callable(self, "_command_item"))
+	register_command_handler(125, Callable(self, "_command_gold"))
+	register_command_handler(127, Callable(self, "_command_weapon"))
+	register_command_handler(128, Callable(self, "_command_armor"))
+	register_command_handler(116, Callable(self, "_command_erase_event"))
+	register_command_handler(355, Callable(self, "_command_ruby_audit"))
+	register_command_handler(655, Callable(self, "_command_ruby_audit"))
 
 
 func load_event_data(data: Dictionary) -> void:
 	_data = data
 
 
-func start_map_event(map_id: int, event_id: int) -> Dictionary:
+func register_command_handler(command_code: int, handler: Callable, replace: bool = true) -> bool:
+	return _command_registry.register(command_code, handler, replace)
+
+
+func unregister_command_handler(command_code: int) -> void:
+	_command_registry.unregister(command_code)
+
+
+func bind_game_state(state: Object) -> void:
+	if state == null:
+		return
+	_game_state = state
+	var shared_switches: Variant = state.get("switches")
+	var shared_variables: Variant = state.get("variables")
+	var shared_self_switches: Variant = state.get("self_switches")
+	var shared_inventory: Variant = state.get("inventory")
+	if shared_switches is Dictionary:
+		switches = shared_switches
+	if shared_variables is Dictionary:
+		variables = shared_variables
+	if shared_self_switches is Dictionary:
+		self_switches = shared_self_switches
+	if shared_inventory is Dictionary:
+		inventory = shared_inventory
+	var shared_weapons: Variant = state.get("weapons")
+	var shared_armors: Variant = state.get("armors")
+	if shared_weapons is Dictionary:
+		weapons = shared_weapons
+	if shared_armors is Dictionary:
+		armors = shared_armors
+	gold = int(state.get("gold"))
+
+
+func get_active_map_event_page(map_id: int, event_id: int) -> Dictionary:
+	var events: Array = _data.get("maps", {}).get(str(map_id), [])
+	for event: Dictionary in events:
+		if int(event.get("event_id", -1)) != event_id:
+			continue
+		var selected_page: Dictionary = {}
+		for page: Dictionary in event.get("pages", []):
+			if _page_conditions_met(map_id, event_id, page.get("conditions", {})):
+				selected_page = page
+		return selected_page
+	return {}
+
+
+func start_map_event(map_id: int, event_id: int, expected_trigger: int = -1) -> Dictionary:
 	_reset_execution()
 	var events: Array = _data.get("maps", {}).get(str(map_id), [])
 	var event: Dictionary = {}
@@ -32,12 +101,11 @@ func start_map_event(map_id: int, event_id: int) -> Dictionary:
 		_warn({}, "Map event was not present in the loaded slice.")
 		return _result("not_found")
 
-	var selected_page: Dictionary = {}
-	for page: Dictionary in event.get("pages", []):
-		if _page_conditions_met(map_id, event_id, page.get("conditions", {})):
-			selected_page = page
+	var selected_page := get_active_map_event_page(map_id, event_id)
 	if selected_page.is_empty():
 		return _result("no_active_page")
+	if expected_trigger >= 0 and int(selected_page.get("trigger", -1)) != expected_trigger:
+		return _result("trigger_mismatch", {"active_trigger": int(selected_page.get("trigger", -1))})
 
 	_push_frame(
 		selected_page.get("commands", []),
@@ -78,6 +146,41 @@ func continue_dialogue() -> Dictionary:
 	return _advance()
 
 
+func continue_wait() -> Dictionary:
+	if _waiting_kind != "wait":
+		return _invalid_resume("There is no wait command pending.")
+	_waiting_kind = ""
+	return _advance()
+
+
+func submit_number_input(value: int) -> Dictionary:
+	if _waiting_kind != "number_input":
+		return _invalid_resume("There is no number input pending.")
+	var variable_id := int(_pending_input.get("variable_id", 0))
+	var digits := int(_pending_input.get("digits", 1))
+	if value < 0 or str(value).length() > digits:
+		return _invalid_resume("Number input exceeds its configured digit count.")
+	variables[variable_id] = value
+	_pending_input.clear()
+	_waiting_kind = ""
+	return _advance()
+
+
+func submit_name_input(name: String) -> Dictionary:
+	if _waiting_kind != "name_input":
+		return _invalid_resume("There is no actor name input pending.")
+	var actor_id := int(_pending_input.get("actor_id", 0))
+	var max_chars := int(_pending_input.get("max_chars", 1))
+	if actor_id <= 0 or name.length() > max_chars:
+		return _invalid_resume("Actor name input is invalid or too long.")
+	if _game_state != null:
+		var names: Dictionary = _game_state.get("actor_name_overrides")
+		names[actor_id] = name
+	_pending_input.clear()
+	_waiting_kind = ""
+	return _advance()
+
+
 func submit_choice(choice_index: int) -> Dictionary:
 	if _waiting_kind != "choice":
 		return _invalid_resume("There is no choice waiting for a selection.")
@@ -102,6 +205,7 @@ func resolve_transfer(handled: bool) -> Dictionary:
 	if not handled:
 		_warn(_pending_transfer, "Transfer target was not applied by the host.")
 	_pending_transfer.clear()
+	_pending_input.clear()
 	_waiting_kind = ""
 	return _advance()
 
@@ -111,6 +215,7 @@ func _reset_execution() -> void:
 	_warnings.clear()
 	_waiting_kind = ""
 	_pending_transfer.clear()
+	_pending_input.clear()
 
 
 func _push_frame(commands: Array, source: Dictionary) -> void:
@@ -177,8 +282,29 @@ func _advance() -> Dictionary:
 					"options": options.duplicate(true),
 					"cancel_type": cancel_type,
 				})
+			103:
+				if params.size() < 2:
+					_warn(source, "Number input command has incomplete parameters.")
+					continue
+				_pending_input = {"variable_id": int(params[0]), "digits": int(params[1])}
+				_waiting_kind = "number_input"
+				return _result("waiting_number_input", {"type": "number_input", "source": source, "variable_id": int(params[0]), "digits": int(params[1])})
+			104:
+				if params.size() < 2:
+					_warn(source, "Name input command has incomplete parameters.")
+					continue
+				_pending_input = {"actor_id": int(params[0]), "max_chars": int(params[1])}
+				_waiting_kind = "name_input"
+				return _result("waiting_name_input", {"type": "name_input", "source": source, "actor_id": int(params[0]), "max_chars": int(params[1])})
+			106:
+				var frames := int(params[0]) if not params.is_empty() else 0
+				_waiting_kind = "wait"
+				return _result("waiting_wait", {"type": "wait", "source": source, "frames": maxi(0, frames)})
+			116:
+				_frames.clear()
+				return _result("event_erased", {"source": source})
 			111:
-				var condition := _evaluate_condition(params)
+				var condition := _evaluate_condition(params, source)
 				var markers := _find_branch_markers(commands, pc, int(command.get("indent", 0)))
 				if not bool(condition.get("known", false)):
 					_warn(source, str(condition.get("reason", "Unsupported conditional branch.")))
@@ -218,14 +344,6 @@ func _advance() -> Dictionary:
 			115:
 				_frames.clear()
 				return _result("aborted")
-			121:
-				_apply_switch_command(params, source)
-			122:
-				_apply_variable_command(params, source)
-			123:
-				_apply_self_switch_command(params, source)
-			126:
-				_apply_item_command(params, source)
 			201:
 				var transfer := _resolve_transfer(params, source)
 				if transfer.is_empty():
@@ -257,17 +375,40 @@ func _advance() -> Dictionary:
 			412:
 				_pop_branch_state(frame, int(command.get("indent", 0)))
 			112:
-				var loop_end := _find_loop_end(commands, pc, int(command.get("indent", 0)))
-				_warn(source, "Loop semantics are not implemented; the entire loop body was skipped.")
-				frame["pc"] = loop_end + 1
-			113, 413:
-				_warn(source, "Orphaned loop-control command was skipped.")
-			108, 408:
 				pass
-			355, 655:
-				_warn(source, "Ruby script text is preserved but never executed.")
+			113:
+				var loop_end := _find_loop_end(commands, pc, int(command.get("indent", 0)))
+				if loop_end < commands.size() - 1:
+					frame["pc"] = loop_end + 1
+				else:
+					_warn(source, "Loop break has no matching loop end.")
+			413:
+				var loop_start := _find_loop_start(commands, pc, int(command.get("indent", 0)))
+				if loop_start >= 0:
+					frame["pc"] = loop_start + 1
+				else:
+					_warn(source, "Loop end has no matching loop start.")
+			118:
+				pass
+			119:
+				var label_name := str(params[0]) if not params.is_empty() else ""
+				var label_index := _find_label(commands, label_name)
+				if label_index >= 0:
+					frame["pc"] = label_index + 1
+				else:
+					_warn(source, "Jump target label '%s' was not found." % label_name)
 			_:
-				_warn(source, "Unsupported RMXP command %d was skipped." % code)
+				var dispatch_result: Dictionary = _command_registry.dispatch(command, {"source": source, "runner": self})
+				if not bool(dispatch_result.get("handled", false)):
+					_warn(source, "Unsupported RMXP command %d was skipped." % code)
+					continue
+				var handler_result: Variant = dispatch_result.get("result")
+				if handler_result is Dictionary and handler_result.has("status"):
+					var status := str(handler_result.get("status", "continue"))
+					if status != "continue":
+						if status.begins_with("waiting_"):
+							_waiting_kind = status.trim_prefix("waiting_")
+						return _result(status, handler_result.get("action", {}))
 
 	return _result("done")
 
@@ -290,7 +431,7 @@ func _page_conditions_met(map_id: int, event_id: int, conditions: Dictionary) ->
 	return true
 
 
-func _evaluate_condition(params: Array) -> Dictionary:
+func _evaluate_condition(params: Array, source: Dictionary = {}) -> Dictionary:
 	if params.is_empty():
 		return {"known": false, "reason": "Conditional branch has no condition type."}
 	var condition_type := int(params[0])
@@ -319,6 +460,13 @@ func _evaluate_condition(params: Array) -> Dictionary:
 			3: return {"known": true, "value": value > operand}
 			4: return {"known": true, "value": value < operand}
 			5: return {"known": true, "value": value != operand}
+	if condition_type == 2 and params.size() >= 3:
+		var letter := str(params[1])
+		if not source.has("map_id") or not source.has("event_id") or letter not in ["A", "B", "C", "D"]:
+			return {"known": false, "reason": "Self-switch condition lacks valid map-event context."}
+		var expected_on := int(params[2]) == 0
+		var actual_on := bool(self_switches.get(_self_switch_key(int(source["map_id"]), int(source["event_id"]), letter), false))
+		return {"known": true, "value": actual_on == expected_on}
 	if condition_type == 12:
 		return {"known": false, "reason": "Ruby script condition was not evaluated."}
 	return {"known": false, "reason": "Conditional branch type %d is unsupported." % condition_type}
@@ -346,7 +494,7 @@ func _apply_variable_command(params: Array, source: Dictionary) -> void:
 	var last_id := int(params[1])
 	var operation := int(params[2])
 	var operand_type := int(params[3])
-	if first_id < 0 or last_id < first_id or operation not in [0, 1, 2]:
+	if first_id < 0 or last_id < first_id or operation not in [0, 1, 2, 3, 4, 5]:
 		_warn(source, "Variable command parameters are outside the supported range.")
 		return
 	if operand_type not in [0, 1]:
@@ -360,6 +508,17 @@ func _apply_variable_command(params: Array, source: Dictionary) -> void:
 			0: current = operand
 			1: current += operand
 			2: current -= operand
+			3: current *= operand
+			4:
+				if operand == 0:
+					_warn(source, "Variable division by zero was skipped.")
+					continue
+				current = int(current / operand)
+			5:
+				if operand == 0:
+					_warn(source, "Variable modulo by zero was skipped.")
+					continue
+				current = current % operand
 		variables[variable_id] = current
 
 
@@ -401,6 +560,78 @@ func _apply_item_command(params: Array, source: Dictionary) -> void:
 		return
 	var current := int(inventory.get(item_id, 0))
 	inventory[item_id] = maxi(0, current + amount if operation == 0 else current - amount)
+
+
+func _apply_gold_command(params: Array, source: Dictionary) -> void:
+	if params.size() < 3:
+		_warn(source, "Gold command has incomplete parameters.")
+		return
+	var amount := int(params[2])
+	if int(params[1]) == 0:
+		gold = maxi(0, gold + amount if int(params[0]) == 0 else gold - amount)
+	elif int(params[1]) == 1:
+		var variable_amount := int(variables.get(amount, 0))
+		gold = maxi(0, gold + variable_amount if int(params[0]) == 0 else gold - variable_amount)
+	else:
+		_warn(source, "Gold operand type is unsupported.")
+		return
+	if _game_state != null:
+		_game_state.set("gold", gold)
+
+
+func _apply_equipment_command(target: Dictionary, params: Array, source: Dictionary, kind: String) -> void:
+	if params.size() < 4:
+		_warn(source, "%s command has incomplete parameters." % kind)
+		return
+	var record_id := int(params[0])
+	var amount := int(params[3])
+	var operand_type := int(params[2])
+	if operand_type == 1:
+		amount = int(variables.get(amount, 0))
+	elif operand_type != 0:
+		_warn(source, "%s operand type is unsupported." % kind)
+		return
+	if record_id <= 0 or amount < 0 or int(params[1]) not in [0, 1]:
+		_warn(source, "%s operation parameters are outside the supported range." % kind)
+		return
+	var count := int(target.get(record_id, 0))
+	target[record_id] = maxi(0, count + amount if int(params[1]) == 0 else count - amount)
+
+
+func _command_comment(_command: Dictionary, _context: Dictionary) -> void:
+	pass
+
+
+func _command_switch(command: Dictionary, _context: Dictionary) -> void:
+	_apply_switch_command(command.get("params", []), _current_source(command))
+
+
+func _command_variable(command: Dictionary, _context: Dictionary) -> void:
+	_apply_variable_command(command.get("params", []), _current_source(command))
+
+
+func _command_self_switch(command: Dictionary, _context: Dictionary) -> void:
+	_apply_self_switch_command(command.get("params", []), _current_source(command))
+
+
+func _command_item(command: Dictionary, _context: Dictionary) -> void:
+	_apply_item_command(command.get("params", []), _current_source(command))
+
+
+func _command_gold(command: Dictionary, _context: Dictionary) -> void:
+	_apply_gold_command(command.get("params", []), _current_source(command))
+
+
+func _command_weapon(command: Dictionary, _context: Dictionary) -> void:
+	_apply_equipment_command(weapons, command.get("params", []), _current_source(command), "Weapon")
+
+
+func _command_armor(command: Dictionary, _context: Dictionary) -> void:
+	_apply_equipment_command(armors, command.get("params", []), _current_source(command), "Armor")
+
+
+func _command_ruby_audit(command: Dictionary, _context: Dictionary) -> void:
+	_warn(_current_source(command), "Ruby script text is preserved but never executed.")
 
 
 func _resolve_transfer(params: Array, source: Dictionary) -> Dictionary:
@@ -481,6 +712,24 @@ func _find_loop_end(commands: Array, start: int, indent: int) -> int:
 		if int(candidate.get("indent", -1)) == indent and int(candidate.get("code", -1)) == 413:
 			return index
 	return commands.size() - 1
+
+
+func _find_loop_start(commands: Array, end: int, indent: int) -> int:
+	for index in range(end - 1, -1, -1):
+		var candidate: Dictionary = commands[index]
+		if int(candidate.get("indent", -1)) == indent and int(candidate.get("code", -1)) == 112:
+			return index
+	return -1
+
+
+func _find_label(commands: Array, label_name: String) -> int:
+	for index in range(commands.size()):
+		var candidate: Dictionary = commands[index]
+		if int(candidate.get("code", -1)) == 118:
+			var params: Array = candidate.get("params", [])
+			if not params.is_empty() and str(params[0]) == label_name:
+				return index
+	return -1
 
 
 func _find_next_choice_marker(commands: Array, start: int, indent: int) -> int:

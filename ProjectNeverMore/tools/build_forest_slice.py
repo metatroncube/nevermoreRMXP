@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build a small, traceable Godot data slice from the existing RMXP exports."""
+"""Build chapter map collision and event-reference data from RMXP exports."""
 
 from __future__ import annotations
 
@@ -7,12 +7,13 @@ import csv
 import json
 from collections import defaultdict
 from pathlib import Path
+from rmxp_chapter import chapter_map_ids
 
 
 ROOT = Path(__file__).resolve().parents[2]
 PROJECT = ROOT / "ProjectNeverMore"
 OUT = PROJECT / "data" / "forest_slice.json"
-MAP_IDS = {7, 9, 10, 11}
+MAP_IDS = set(chapter_map_ids(ROOT / "地图数据导出" / "地图概览.csv"))
 
 
 def rows(path: Path) -> list[dict[str, str]]:
@@ -33,7 +34,7 @@ def main() -> None:
     tile_rows = rows(ROOT / "地图数据导出" / "地图图块.csv")
     tile_properties = rows(ROOT / "地图数据导出" / "图块属性.csv")
     command_rows = rows(ROOT / "地图数据导出" / "地图事件指令.csv")
-    enemy_rows = {integer(r["怪物ID"]): r for r in rows(ROOT / "敌人数据导出" / "敌人基础属性.csv")}
+    enemy_ids = {integer(r["怪物ID"]) for r in rows(ROOT / "敌人数据导出" / "敌人基础属性.csv")}
     appearance_rows = rows(ROOT / "原项目素材引用映射" / "敌人地图角色形象映射.csv")
 
     events_by_map: dict[int, dict[int, dict[str, str]]] = defaultdict(dict)
@@ -107,40 +108,32 @@ def main() -> None:
         transfers_for_map = transfers[map_id]
         reserved = {tuple(t["cell"]) for t in transfers_for_map}
         entities = []
-        enemy_count = 0
-        pickup_count = 0
         for event_id, event in sorted(events_by_map[map_id].items()):
             name = event["事件名"]
             x, y = integer(event["X"]), integer(event["Y"])
-            if name.startswith("怪物") and enemy_count < 2:
+            if name.startswith("怪物"):
                 enemy_id = integer(name.removeprefix("怪物"))
-                if enemy_id not in enemy_rows:
+                if enemy_id not in enemy_ids:
                     continue
                 appearance = appearance_by_event.get((map_id, event_id), {})
-                enemy = enemy_rows[enemy_id]
                 entities.append({
                     "event_id": event_id,
                     "kind": "enemy",
-                    "name": enemy["怪物名"],
                     "enemy_id": enemy_id,
                     "cell": [x, y],
                     "sprite": appearance.get("角色素材名", ""),
+                    "sprite_asset": "res://assets/Graphics/%s" % appearance.get("角色素材路径", ""),
                     "sprite_row": integer(appearance.get("精灵表形象行", "0")),
-                    "hp": max(1, integer(enemy.get("Load后生命") or enemy.get("基础生命"), 24)),
-                    "attack": max(1, integer(enemy.get("Load后攻击") or enemy.get("基础攻击"), 4)),
-                    "defense": max(0, integer(enemy.get("Load后防御") or enemy.get("基础防御"), 0)),
-                    "source": f"Map{map_id}:event{event_id} ({name})",
+                    "source_event_id": event_id,
                 })
-                enemy_count += 1
-            elif name.startswith(("血瓶", "红宝石", "蓝宝石", "黄钥匙", "生命上限")) and pickup_count < 2:
+            elif name.startswith(("血瓶", "红宝石", "蓝宝石", "黄钥匙", "生命上限")):
                 entities.append({
                     "event_id": event_id,
                     "kind": "pickup",
                     "name": name,
                     "cell": [x, y],
-                    "source": f"Map{map_id}:event{event_id} ({name})",
+                    "source_event_id": event_id,
                 })
-                pickup_count += 1
 
         # The original collision table has a few mismatches around events. Keep all
         # event/portal locations reachable in this demo while preserving other walls.
@@ -167,22 +160,12 @@ def main() -> None:
         })
 
     payload = {
-        "schema_version": 1,
-        "source": "RMXP exported CSV snapshot",
-        "player": {"name": "贾斯汀", "hp": 100, "attack": 16, "defense": 4,
-                   "sprite": "res://assets/Graphics/Characters/001-Fighter01.png"},
-        "skills": [
-            {
-                "id": "forest_pulse",
-                "legacy_id": None,
-                "name": "林息",
-                "target": "single_enemy",
-                "focus_cost": 1,
-                "effects": [{"type": "damage", "power": 6}],
-            }
-        ],
+        "schema_version": 2,
+        "source": "Chapter map IDs follow descendants of MapInfos chapter root 130; object data is referenced by original RMXP IDs.",
+        "chapter_id": 130,
+        "player": {"legacy_actor_id": 1, "profile_path": "res://data/chapter1_demo_profile.json"},
         "maps": output_maps,
-        "slice_goal": {"type": "discover_map", "map_id": 11},
+        "map_count": len(output_maps),
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

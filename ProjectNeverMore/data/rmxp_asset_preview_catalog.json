@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "description": "Godot preview catalog; source PNGs remain unchanged and are referenced in place.",
+  "preview_map_id": 7,
+  "map_data_path": "res://data/rmxp_xp_autotile_demo.json",
+  "sprite_frames_factory": "res://scripts/rmxp_sprite_frames.gd",
+  "frame_cycle": [
+    0,
+    1,
+    2,
+    1
+  ],
+  "direction_rows": {
+    "down": 0,
+    "left": 1,
+    "right": 2,
+    "up": 3
+  },
+  "player": {
+    "legacy_actor_id": 1,
+    "name": "贾斯汀",
+    "source_export": "原项目素材引用映射/对象素材引用.csv",
+    "source_field": "@character_name",
+    "source_asset": "Graphics/Characters/主角.png",
+    "asset_path": "res://assets/Graphics/Characters/主角.png",
+    "cell": [
+      12,
+      6
+    ],
+    "position_note": "展示位置为预览布局；图像引用来自Actor数据库映射。",
+    "frame_columns": 4,
+    "frame_rows": 4
+  },
+  "enemies": [
+    {
+      "legacy_enemy_id": 3,
+      "name": "软泥怪",
+      "legacy_map_id": 7,
+      "legacy_event_id": 5,
+      "event_name": "怪物003",
+      "cell": [
+        9,
+        6
+      ],
+      "source_export": "原项目素材引用映射/敌人地图角色形象映射.csv",
+      "source_asset": "Graphics/Characters/Monster01-04.png",
+      "asset_path": "res://assets/Graphics/Characters/Monster01-04.png",
+      "sprite_row": 0,
+      "frame_columns": 4,
+      "frame_rows": 4,
+      "mapping_source": "事件名 怪物<ID> + ★EnemyReady.rb 的 new_enemy() / $fleicon"
+    },
+    {
+      "legacy_enemy_id": 5,
+      "name": "荷依米战士",
+      "legacy_map_id": 7,
+      "legacy_event_id": 2,
+      "event_name": "怪物005",
+      "cell": [
+        14,
+        6
+      ],
+      "source_export": "原项目素材引用映射/敌人地图角色形象映射.csv",
+      "source_asset": "Graphics/Characters/Monster01-02.png",
+      "asset_path": "res://assets/Graphics/Characters/Monster01-02.png",
+      "sprite_row": 0,
+      "frame_columns": 4,
+      "frame_rows": 4,
+      "mapping_source": "事件名 怪物<ID> + ★EnemyReady.rb 的 new_enemy() / $fleicon"
+    }
+  ],
+  "map": {
+    "legacy_map_id": 7,
+    "name": "寂静之森外围",
+    "tileset_id": 4,
+    "tileset_asset": "res://assets/Graphics/Tilesets/003-Forest01.png",
+    "tileset_source_export": "地图数据导出/图块集.csv",
+    "autotile_source_rule": "Tile ID = 48 + autotile_slot * 48 + shape; source layout is stored in rmxp_xp_autotile_mapping.json.",
+    "static_tile_source_rule": "Tile ID >= 384; source atlas cell = (tile_id - 384) in an 8-column, 32px grid.",
+    "size_cells": [
+      20,
+      15
+    ],
+    "tile_size_px": 32
+  }
+}

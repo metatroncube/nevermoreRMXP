@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="ProjectNeverMore"
-run/main_scene="res://forest_slice.tscn"
+run/main_scene="res://chapter1_full_demo.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 

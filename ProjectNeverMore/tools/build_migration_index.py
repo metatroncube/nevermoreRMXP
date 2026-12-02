@@ -362,12 +362,18 @@ def build_index() -> dict[str, Any]:
         })
 
     product_defs = [
-        ("runtime.forest_slice", "prototype", "data/forest_slice.json", "第一章林地可玩切片数据（地图7、9、10、11的部分实体）。",
-         ["legacy_map_id", "event_id", "enemy_id"], "演示子集；原始ID保留，但玩家/技能数值仍是迁移占位值。"),
-        ("runtime.rmxp_event_slice", "event", "data/rmxp_event_slice.json", "地图7、9、10、11及其可达公共事件的静态事件命令子集。",
+        ("runtime.database_records", "database", "data/rmxp_runtime_database.json", "按RMXP原始ID索引的运行时数据库查询表，含Skills/Animations字段投影。",
+         ["table_name", "legacy_id"], "数组槽位不压缩；原字段和动画Table十六进制载荷保留，技能字符串编码尚未核验；敌人额外提供加载后属性与逐敌人技能参数来源。"),
+        ("runtime.asset_preview_catalog", "asset", "data/rmxp_asset_preview_catalog.json", "地图7的角色/敌人帧动画素材与原始Actor、敌人、事件ID追溯目录。",
+         ["legacy_actor_id", "legacy_map_id", "legacy_event_id", "legacy_enemy_id"], "演示预览子集；玩家摆放坐标为展示布局，图片和敌人位置连接到原素材映射与地图事件导出。"),
+        ("runtime.forest_slice", "prototype", "data/forest_slice.json", "第一章54张地图的碰撞辅助数据与敌人事件ID引用。",
+         ["legacy_map_id", "event_id", "enemy_id"], "不复制敌人属性；名称、属性、技能和Actor字段由数据库仓库按RMXP ID查询。"),
+        ("runtime.chapter1_demo_profile", "prototype", "data/chapter1_demo_profile.json", "第一章演示的地图/事件/Actor原始ID和运行时起始状态。",
+         ["chapter_root_map_id", "start_map_id", "actor_id"], "场景配置只存引用ID和当前运行状态，不保存敌人/物品/技能数据库副本。"),
+        ("runtime.rmxp_event_slice", "event", "data/rmxp_event_slice.json", "第一章地图树及其可达公共事件的静态事件命令切片。",
          ["map_id", "event_id", "page", "source_index", "common_event_id"], "区分地图事件和公共事件命名空间；脚本字符串只作为审计文本。"),
-        ("runtime.autotile_demo", "map", "data/rmxp_xp_autotile_demo.json", "地图7、9、10、11的三层Tile ID和自动图块槽位。",
-         ["legacy_map_id", "layer", "x", "y", "tile_id"], "仅图块外观演示，不含完整事件碰撞/通行运行时。"),
+        ("runtime.autotile_demo", "map", "data/rmxp_xp_autotile_demo.json", "第一章54张地图的三层Tile ID和自动图块槽位。",
+         ["legacy_map_id", "layer", "x", "y", "tile_id"], "按Tileset ID和XP形状映射直接引用原素材；碰撞辅助数据在forest_slice。"),
         ("runtime.autotile_shape_mapping", "map", "data/rmxp_xp_autotile_mapping.json", "48种XP自动图块形状的四象限源图区域映射。",
          ["shape"], "每个shape映射四个象限；动画时长并非导出数据可确认字段。"),
         ("runtime.battle_effect_examples", "battle", "data/battle_effect_examples.json", "持续状态、多目标、被动和战后回调的扩展示例配置。",
@@ -402,8 +408,8 @@ def build_index() -> dict[str, Any]:
         {"source_rxdata": "Data/Tilesets.rxdata", "status": "projected_export", "datasets": ["maps.tilesets", "maps.tileset_properties", "assets.map_tilesets"], "note": "Tileset素材名、自动图块槽位与通行属性已投影；不重建原始对象图。"},
         {"source_rxdata": "Data/Enemies.rxdata", "status": "projected_export_with_script_audit", "datasets": ["enemies.catalog", "enemies.skill_parameters", "enemies.skill_references", "enemies.script_overrides", "enemies.explicit_overrides"], "note": "基础数据库字段与静态识别的脚本覆盖分表保存；动态Ruby计算未必可静态归并。"},
         {"source_rxdata": "Data/Actors.rxdata, Classes.rxdata, Items.rxdata, Weapons.rxdata, Armors.rxdata, States.rxdata, Troops.rxdata, CommonEvents.rxdata, System.rxdata", "status": "projected_export", "datasets": ["database.actors", "database.classes", "database.items", "database.weapons", "database.armors", "database.states", "database.troops", "database.commonevents", "database.system"], "note": "原始ID/数组槽位和字段已导出为JSON；Challenge文件另保留为源定位和嵌套载荷。"},
-        {"source_rxdata": "Data/Skills.rxdata", "status": "not_in_full_database_export", "datasets": ["enemies.skill_parameters", "enemies.skill_references"], "note": "当前只有敌人技能使用/参数引用；尚无完整技能数据库对象导出。"},
-        {"source_rxdata": "Data/Animations.rxdata", "status": "asset_links_only", "datasets": ["assets.animation_references"], "note": "已有动画ID到素材关联；尚无完整动画帧/目标/时序对象数据库导出。"},
+        {"source_rxdata": "Data/Skills.rxdata", "status": "parsed_runtime_projection_encoding_unverified", "datasets": ["database.skills", "enemies.skill_parameters", "enemies.skill_references", "enemies.skill_loadouts"], "note": "保留原数组ID和Marshal字段；字符串编码尚未核验，Ruby名称参数不会执行。"},
+        {"source_rxdata": "Data/Animations.rxdata", "status": "parsed_runtime_projection_raw_tables_preserved", "datasets": ["database.animations", "assets.animation_references"], "note": "保留原始帧/时序Marshal字段和Table十六进制载荷，尚未转换成Godot动画资源。"},
         {"source_rxdata": "Data/Scripts.rxdata", "status": "code_not_runtime_export", "datasets": ["enemies.script_overrides", "enemies.script_name_candidates", "enemies.explicit_overrides", "maps.event_commands"], "note": "仅脚本扫描命中和事件脚本文本审计；未将整个RGSS脚本库转换为Godot运行逻辑。"},
     ]
     event_product = read_json(PROJECT / "data" / "rmxp_event_slice.json")

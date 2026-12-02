@@ -7,6 +7,10 @@ var max_hp: int = 1
 var hp: int = 1
 var attack: int = 1
 var defense: int = 0
+var magic_defense: int = 0
+var agility: int = 0
+var speed: int = 0
+var source_attributes: Dictionary = {}
 var status_effects: Array[Dictionary] = []
 
 
@@ -18,6 +22,20 @@ func configure(definition: Dictionary) -> void:
 	hp = clampi(int(definition.get("current_hp", max_hp)), 0, max_hp)
 	attack = maxi(0, int(definition.get("attack", 0)))
 	defense = maxi(0, int(definition.get("defense", 0)))
+	magic_defense = maxi(0, int(definition.get("magic_defense", 0)))
+	agility = maxi(0, int(definition.get("agility", 0)))
+	speed = maxi(0, int(definition.get("speed", agility)))
+	source_attributes = definition.get("source_attributes", {}).duplicate(true)
+	var rmxp_attributes: Variant = definition.get("attributes", {})
+	if rmxp_attributes is Dictionary:
+		max_hp = maxi(1, int(rmxp_attributes.get("hp", max_hp)))
+		hp = clampi(int(definition.get("current_hp", max_hp)), 0, max_hp)
+		attack = maxi(0, int(rmxp_attributes.get("attack", attack)))
+		defense = maxi(0, int(rmxp_attributes.get("defense", defense)))
+		magic_defense = maxi(0, int(rmxp_attributes.get("magic_defense", magic_defense)))
+		agility = maxi(0, int(rmxp_attributes.get("agility", agility)))
+		speed = maxi(0, int(rmxp_attributes.get("speed", speed)))
+		source_attributes = rmxp_attributes.duplicate(true)
 
 
 func apply_damage(amount: int) -> int:

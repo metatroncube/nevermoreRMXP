@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Export an auditable event slice and command-coverage report for maps 7, 9, 10, and 11."""
+"""Export an auditable event slice and command-coverage report for the chapter-one map slice."""
 
 from __future__ import annotations
 
@@ -7,23 +7,26 @@ import csv
 import json
 from collections import Counter, defaultdict
 from pathlib import Path
+from rmxp_chapter import chapter_map_ids
 
 
 ROOT = Path(__file__).resolve().parents[2]
 PROJECT = ROOT / "ProjectNeverMore"
-MAP_IDS = (7, 9, 10, 11)
+MAP_IDS = chapter_map_ids(ROOT / "地图数据导出" / "地图概览.csv")
 COMMAND_NAMES = {
     0: "结束/空指令",
     101: "显示文字",
     102: "显示选项",
     103: "数值输入",
     104: "姓名输入",
+    106: "等待",
     105: "等待",
     108: "注释",
     111: "条件分歧",
     112: "循环",
     113: "循环中断",
     115: "事件中止",
+    116: "删除事件",
     117: "调用公共事件",
     118: "标签",
     119: "跳转标签",
@@ -47,8 +50,8 @@ COMMAND_NAMES = {
     655: "脚本续行",
 }
 IMPLEMENTED_COMMANDS = {
-    0, 101, 102, 108, 111, 115, 117, 121, 122, 123, 126, 201,
-    401, 402, 403, 404, 408, 411, 412,
+    0, 101, 102, 103, 104, 106, 108, 111, 112, 113, 115, 116, 117, 118, 119, 121, 122,
+    123, 125, 126, 127, 128, 201, 401, 402, 403, 404, 408, 411, 412, 413,
 }
 
 
@@ -87,7 +90,7 @@ def command_record(
         "source_index": index,
         "indent": indent,
         "code": code,
-        "command_type": command_type or COMMAND_NAMES.get(code, f"未知指令 {code}"),
+        "command_type": COMMAND_NAMES.get(code, command_type or f"未知指令 {code}"),
         "params": params,
         "source_text": source_text,
     }
@@ -310,7 +313,7 @@ def main() -> None:
                 "armor_ids": sorted(deps.get("armors", set())),
                 "has_script_string": code in (355, 655),
                 "implementation_status": (
-                    "switch_variable_conditions_only"
+                    "switch_variable_self_switch_conditions"
                     if code == 111
                     else "implemented"
                     if code in IMPLEMENTED_COMMANDS
@@ -330,6 +333,23 @@ def main() -> None:
     }
     map_event_rows = read_csv(exports / "地图事件.csv")
     map_page_rows = read_csv(exports / "地图事件页面.csv")
+    appearance_rows = read_csv(ROOT / "原项目素材引用映射" / "敌人地图角色形象映射.csv")
+    appearance_by_event = {
+        (int(row["地图ID"]), int(row["事件ID"])): {
+            "enemy_id": int(row["敌人ID"]),
+            "asset_name": row.get("角色素材名", ""),
+            "asset_path": (
+                "res://assets/Graphics/%s" % row.get("角色素材路径", "")
+                if row.get("角色素材路径", "")
+                else ""
+            ),
+            "row": int(row.get("精灵表形象行", 0) or 0),
+            "direction": int(row.get("事件方向", 2) or 2),
+            "source": row.get("映射来源", ""),
+        }
+        for row in appearance_rows
+        if row.get("地图ID", "").isdigit() and row.get("事件ID", "").isdigit()
+    }
     event_metadata: dict[tuple[int, int], dict[str, object]] = {}
     for row in map_event_rows:
         map_id = int(row["地图ID"])
@@ -355,6 +375,12 @@ def main() -> None:
             "page": page,
             "trigger": int(row["触发方式"]),
             "conditions": parse_page_conditions(row["出现条件"], where),
+            "graphic": json.loads(row.get("角色图像", "{}") or "{}"),
+            "movement_type": int(row.get("移动类型", 0) or 0),
+            "movement_speed": int(row.get("移动速度", 3) or 3),
+            "movement_frequency": int(row.get("移动频度", 3) or 3),
+            "through": str(row.get("穿透", "False")).lower() == "true",
+            "always_on_top": str(row.get("常时置顶", "False")).lower() == "true",
             "commands": [],
         }
 
@@ -384,6 +410,7 @@ def main() -> None:
         if event_entry is None:
             raise ValueError(f"Missing event metadata at Map{map_id}:event{event_id}")
         event_entry["pages"].append(page_entry)
+        event_entry["appearance"] = appearance_by_event.get((map_id, event_id), {})
     for (map_id, event_id), event_entry in sorted(event_metadata.items()):
         maps_output.setdefault(str(map_id), []).append(event_entry)
     for events in maps_output.values():
@@ -477,7 +504,7 @@ def main() -> None:
     slice_path.write_text(json.dumps(map_payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     markdown = [
-        "# RMXP 地图 7、9、10、11 事件指令覆盖",
+        f"# RMXP 地图 {', '.join(map(str, MAP_IDS))} 事件指令覆盖",
         "",
         f'- 地图事件命令：**{len(map_commands)}** 条。',
         f'- 直接调用公共事件：**{", ".join(map(str, sorted(direct_calls)))}**。',
@@ -508,7 +535,7 @@ def main() -> None:
         )
     markdown.extend([
         "",
-        "覆盖状态中的 `logged_safe_skip` 表示保留来源位置并记录后跳过；Ruby 脚本和未知命令绝不求值。条件分歧仅执行开关/变量条件，其他条件跳过整个分支及其否则段；循环整段跳过。",
+        "覆盖状态中的 `logged_safe_skip` 表示保留来源位置并记录后跳过；Ruby 脚本和未知命令绝不求值。条件分歧支持开关、变量和独立开关；循环由步数上限保护，等待/输入由会话恢复。",
         "",
         "## 依赖汇总",
         "",
